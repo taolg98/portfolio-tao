@@ -254,7 +254,7 @@ lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
 lb.addEventListener('close', () => { v.pause(); v.removeAttribute('src'); v.load(); if (!calme) joue(demo); });
 
 // Légende de la bande démo, calée sur l'image
-const plans = [[0.0, "La crevette géante", "VFX avec l’IA"], [0.875, "Doc Gynéco", "Warner Music France"], [2.75, "IAM", "Warner Music France"], [4.167, "Rohff", "Warner Music France"], [5.458, "Diam’s", "Warner Music France"], [7.292, "Merch Diam’s", "Warner Music France"], [8.208, "Et les autres", "Une vingtaine en 2026"], [10.25, "La course des zombies", "VFX avec l’IA"], [10.875, "La crevette géante", "VFX avec l’IA"]];
+const plans = [[0.0, "La crevette géante", "VFX avec l’IA"], [0.875, "Doc Gynéco", "Warner Music France"], [2.75, "IAM", "Warner Music France"], [5.875, "Rohff", "Warner Music France"], [7.167, "Diam’s", "Warner Music France"], [8.917, "Merch Diam’s", "Warner Music France"], [9.75, "Et les autres", "Warner, VFX et montage"], [12.75, "La course des zombies", "VFX avec l’IA"], [13.375, "La crevette géante", "VFX avec l’IA"]];
 let dernier = -1;
 (function suit() {
   let i = plans.length - 1;
