@@ -58,7 +58,7 @@ section{padding-block:clamp(56px,8vw,112px)}
 .chiffres p{margin-top:14px;font-size:19px;line-height:1.45;color:#d2d2d2;max-width:30ch}
 .suite,.intro{font-size:20px;line-height:1.5;color:var(--soft);max-width:60ch}
 .suite{margin-top:36px}.intro{margin-top:20px}
-.montage{padding-top:0}
+.premiere{padding-top:0}
 .etapes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
 .etapes img{width:100%;height:auto;border-radius:12px}
 
@@ -70,6 +70,8 @@ section{padding-block:clamp(56px,8vw,112px)}
 .sombre .info{color:#b5b5b5}
 .sombre .media{background:#222}
 .sombre .grille{margin-top:0}
+.large{margin-bottom:clamp(36px,5vw,64px)}
+.large .media{aspect-ratio:16/9}
 .sombre :focus-visible{outline-color:#fff}
 .vues .media{aspect-ratio:4/5}
 
@@ -82,7 +84,7 @@ dialog{margin:auto;padding:0;border:0;background:none;color:#fff;max-width:100vw
 dialog::backdrop{background:rgba(0,0,0,.9)}
 .lb{display:flex;flex-direction:column;gap:14px;align-items:center;padding:12px}
 .lb-haut{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:18px;font-weight:600}
-.lb video{height:min(calc(100dvh - 156px),calc((100vw - 24px)*16/9));aspect-ratio:9/16;border-radius:16px;background:#000}
+.lb video{--r:.5625;height:min(calc(100dvh - 156px),calc((100vw - 24px)/var(--r)));aspect-ratio:var(--r);border-radius:16px;background:#000}
 .lb button{padding:10px 18px;border-radius:99px;background:#333;font-size:15px;font-weight:600}
 .lb button:hover{background:#4a4a4a}
 .lb button[aria-pressed=true]{background:#fff;color:#111}
@@ -115,8 +117,8 @@ dialog::backdrop{background:rgba(0,0,0,.9)}
 
 <nav><div class="wrap">
   <strong>Tao Le Gia</strong>
+  <a class="lien" href="#warner">Warner</a>
   <a class="lien" href="#vfx">VFX IA</a>
-  <a class="lien" href="#motion">Motion design</a>
   <a class="lien" href="#montage">Montage</a>
   <a class="lien" href="#reseaux">Réseaux sociaux</a>
   <a class="btn dark" href="mailto:tao.legia.pro@gmail.com">Me contacter</a>
@@ -126,33 +128,16 @@ dialog::backdrop{background:rgba(0,0,0,.9)}
 <header class="hero"><div class="wrap">
   <div>
     <h1>Créateur vidéo, de&nbsp;l’idée aux&nbsp;vues.</h1>
-    <p>Je filme, je monte, j’anime et j’ajoute des VFX avec l’IA. Pour <b>Warner Music France</b> et pour mes propres comptes.</p>
+    <p>Doc Gynéco, Diam’s, IAM, Téléphone&nbsp;: je crée leurs vidéos de sortie pour <b>Warner Music France</b>. Je filme, je monte, j’anime et j’ajoute des VFX avec l’IA.</p>
     <div class="actions">
-      <button type="button" class="btn dark" data-titre="Trois exemples" data-videos="campagnes/vfx-crevette.mp4;VFX IA|campagnes/doc-gyneco.mp4;Motion et IA|campagnes/vfx-blob.mp4;1,9 M de vues">Voir 3 vidéos avec le son</button>
-      <a class="btn light" href="#vfx">Tous les travaux</a>
+      <button type="button" class="btn dark" data-titre="Trois exemples" data-videos="campagnes/doc-gyneco.mp4;Doc Gynéco|campagnes/diams.mp4;Diam’s|campagnes/vfx-crevette.mp4;VFX IA">Voir 3 vidéos avec le son</button>
+      <a class="btn light" href="#warner">Tous les travaux</a>
     </div>
   </div>
-  <video class="demo" id="demo" poster="campagnes/demo.jpg" src="campagnes/demo.mp4" autoplay muted loop playsinline aria-label="Bande démo : VFX IA, puis pochettes d’albums, puis montage"></video>
+  <video class="demo" id="demo" poster="campagnes/demo.jpg" src="campagnes/demo.mp4" autoplay muted loop playsinline aria-label="Bande démo : vidéos pour Warner Music France, puis VFX IA, puis montage"></video>
 </div></header>
 
-<section class="sombre" id="vfx"><div class="wrap">
-  <div class="vfx">
-    <div>
-      <h2>VFX avec l’IA, sur de vrais plans</h2>
-      <p>Je filme en vrai, puis j’ajoute en IA ce qu’on ne peut pas filmer : une créature, une explosion, un décor détruit. Ici, je joue, je filme et je monte un combat contre une crevette géante.</p>
-      <button type="button" class="btn clair" data-titre="Le combat" data-videos="campagnes/vfx-crevette.mp4">Voir le combat avec le son</button>
-    </div>
-    <button type="button" class="tuile" aria-label="Voir le combat contre la crevette géante" data-titre="Le combat" data-videos="campagnes/vfx-crevette.mp4"><span class="media"><img src="campagnes/vfx-crevette.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/vfx-crevette-apercu.mp4"></video></span></button>
-  </div>
-  <div class="grille">
-    <button type="button" class="tuile" data-titre="La souris capitaine" data-videos="campagnes/vfx-bateau.mp4"><span class="media"><img src="campagnes/vfx-bateau.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/vfx-bateau-apercu.mp4"></video></span><span class="nom">La souris capitaine</span><span class="info">Au jardin du Luxembourg</span></button>
-    <button type="button" class="tuile" data-titre="Le blobfish" data-videos="campagnes/vfx-blob.mp4"><span class="media"><img src="campagnes/vfx-blob.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/vfx-blob-apercu.mp4"></video></span><span class="nom">Le blobfish</span><span class="info">1,9 M de vues</span></button>
-    <button type="button" class="tuile" data-titre="Le smilodon, le dinosaure et le dragon" data-videos="campagnes/vfx-smilo.mp4;Smilodon|campagnes/vfx-dragon.mp4;Dragon|campagnes/vfx-diplo.mp4;Dinosaure"><span class="media"><img src="campagnes/vfx-smilo.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/vfx-smilo-apercu.mp4"></video><span class="nb">3 vidéos</span></span><span class="nom">Le smilodon et ses amis</span><span class="info">Jusqu’à 1,9 M de vues</span></button>
-    <button type="button" class="tuile" data-titre="Le vol pour Hanoï" data-videos="campagnes/vfx-avion.mp4"><span class="media"><img src="campagnes/vfx-avion.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/vfx-avion-apercu.mp4"></video></span><span class="nom">Le vol pour Hanoï</span><span class="info">Accident d’avion simulé</span></button>
-  </div>
-</div></section>
-
-<section id="motion"><div class="wrap">
+<section id="warner" class="premiere"><div class="wrap">
   <h2>Motion design pour Warner Music France</h2>
   <div class="phare">
     <button type="button" class="tuile" aria-label="Voir la vidéo Doc Gynéco" data-titre="Doc Gynéco" data-videos="campagnes/doc-gyneco.mp4"><span class="media"><img src="campagnes/doc-gyneco.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/doc-gyneco-apercu.mp4"></video></span></button>
@@ -169,19 +154,41 @@ dialog::backdrop{background:rgba(0,0,0,.9)}
     </div>
   </div>
   <div class="grille">
+    <button type="button" class="tuile" data-titre="Diam’s" data-videos="campagnes/diams.mp4"><span class="media"><img src="campagnes/diams.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/diams-apercu.mp4"></video></span><span class="nom">Diam’s</span><span class="info">Double vinyle or</span></button>
     <button type="button" class="tuile" data-titre="IAM" data-videos="campagnes/iam-spot.mp4;Précommande|campagnes/iam-demain.mp4;Sortie demain|campagnes/iam-disponible.mp4;Disponible"><span class="media"><img src="campagnes/iam-spot.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/iam-spot-apercu.mp4"></video><span class="nb">3 vidéos</span></span><span class="nom">IAM</span><span class="info">Campagne en 3 vidéos</span></button>
-    <button type="button" class="tuile" data-titre="Diam’s" data-videos="campagnes/diams.mp4"><span class="media"><img src="campagnes/diams.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/diams-apercu.mp4"></video></span><span class="nom">Diam’s</span><span class="info">Vinyle et merchandising</span></button>
     <button type="button" class="tuile" data-titre="Rohff" data-videos="campagnes/rohff.mp4"><span class="media"><img src="campagnes/rohff.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/rohff-apercu.mp4"></video></span><span class="nom">Rohff</span><span class="info">Réédition des 25 ans</span></button>
-    <button type="button" class="tuile" data-titre="Hostile Hip Hop" data-videos="campagnes/hostile.mp4"><span class="media"><img src="campagnes/hostile.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/hostile-apercu.mp4"></video></span><span class="nom">Hostile Hip Hop</span><span class="info">Compilation des 30 ans</span></button>
+    <button type="button" class="tuile" data-titre="Téléphone" data-videos="campagnes/telephone-couleur.mp4;Vinyles couleur|campagnes/telephone-rappels.mp4;Rappels"><span class="media"><img src="campagnes/telephone-couleur.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/telephone-couleur-apercu.mp4"></video><span class="nb">2 vidéos</span></span><span class="nom">Téléphone</span><span class="info">Vinyles couleur et Rappels</span></button>
+    <button type="button" class="tuile" data-titre="Véronique Sanson" data-videos="campagnes/sanson.mp4"><span class="media"><img src="campagnes/sanson.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/sanson-apercu.mp4"></video></span><span class="nom">Véronique Sanson</span><span class="info">Vancouver, 50 ans</span></button>
+    <button type="button" class="tuile" data-titre="Michel Polnareff" data-videos="campagnes/polnareff.mp4"><span class="media"><img src="campagnes/polnareff.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/polnareff-apercu.mp4"></video></span><span class="nom">Michel Polnareff</span><span class="info">Réédition de l’album de 1974</span></button>
+    <button type="button" class="tuile" data-titre="Renaud" data-videos="campagnes/renaud.mp4"><span class="media"><img src="campagnes/renaud.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/renaud-apercu.mp4"></video></span><span class="nom">Renaud</span><span class="info">Pochette animée, 236 000 vues</span></button>
+    <button type="button" class="tuile" data-titre="Sheila" data-videos="campagnes/sheila.mp4"><span class="media"><img src="campagnes/sheila.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/sheila-apercu.mp4"></video></span><span class="nom">Sheila</span><span class="info">Au Zénith 85, vinyle couleur</span></button>
   </div>
-  <p class="suite">Une vingtaine de vidéos en 2026, aussi pour Téléphone, Véronique Sanson, Gilbert Bécaud, Michel Polnareff et MC Solaar.</p>
+  <p class="suite">Une vingtaine de vidéos en 2026, aussi pour MC Solaar, Gilbert Bécaud, Jeanne Mas, Yann Tiersen et la compilation Hostile Hip Hop.</p>
+</div></section>
+
+<section class="sombre" id="vfx"><div class="wrap">
+  <div class="vfx">
+    <div>
+      <h2>VFX avec l’IA, sur de vrais plans</h2>
+      <p>Je filme en vrai, puis j’ajoute en IA ce qu’on ne peut pas filmer : une créature, une explosion, un décor détruit. Ici, je joue, je filme et je monte un combat contre une crevette géante.</p>
+      <button type="button" class="btn clair" data-titre="Le combat" data-videos="campagnes/vfx-crevette.mp4">Voir le combat avec le son</button>
+    </div>
+    <button type="button" class="tuile" aria-label="Voir le combat contre la crevette géante" data-titre="Le combat" data-videos="campagnes/vfx-crevette.mp4"><span class="media"><img src="campagnes/vfx-crevette.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/vfx-crevette-apercu.mp4"></video></span></button>
+  </div>
+  <button type="button" class="tuile large" data-titre="La course" data-videos="campagnes/vfx-zombies.mp4"><span class="media"><img src="campagnes/vfx-zombies.jpg" alt="" loading="lazy" width="1600" height="900"><video muted loop playsinline preload="none" data-src="campagnes/vfx-zombies-apercu.mp4"></video></span><span class="nom">La course des zombies</span><span class="info">Plan vraiment tourné, lumière refaite et zombies ajoutés</span></button>
+  <div class="grille">
+    <button type="button" class="tuile" data-titre="La souris capitaine" data-videos="campagnes/vfx-bateau.mp4"><span class="media"><img src="campagnes/vfx-bateau.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/vfx-bateau-apercu.mp4"></video></span><span class="nom">La souris capitaine</span><span class="info">Au jardin du Luxembourg</span></button>
+    <button type="button" class="tuile" data-titre="Le blobfish" data-videos="campagnes/vfx-blob.mp4"><span class="media"><img src="campagnes/vfx-blob.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/vfx-blob-apercu.mp4"></video></span><span class="nom">Le blobfish</span><span class="info">1,9 M de vues</span></button>
+    <button type="button" class="tuile" data-titre="Le smilodon, le dinosaure et le dragon" data-videos="campagnes/vfx-smilo.mp4;Smilodon|campagnes/vfx-dragon.mp4;Dragon|campagnes/vfx-diplo.mp4;Dinosaure"><span class="media"><img src="campagnes/vfx-smilo.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/vfx-smilo-apercu.mp4"></video><span class="nb">3 vidéos</span></span><span class="nom">Le smilodon et ses amis</span><span class="info">Jusqu’à 1,9 M de vues</span></button>
+    <button type="button" class="tuile" data-titre="Le vol pour Hanoï" data-videos="campagnes/vfx-avion.mp4"><span class="media"><img src="campagnes/vfx-avion.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/vfx-avion-apercu.mp4"></video></span><span class="nom">Le vol pour Hanoï</span><span class="info">Accident d’avion simulé</span></button>
+  </div>
 </div></section>
 
 <section class="montage" id="montage"><div class="wrap">
   <h2>Montage d’edits, de clips et d’événements</h2>
   <div class="grille vues">
+    <a class="tuile" href="https://www.tiktok.com/@bangrzfr/video/7349234439219694880?lang=fr" target="_blank" rel="noopener"><span class="media"><img src="campagnes/vues-aya.jpg" alt="" loading="lazy" width="640" height="800"><video muted loop playsinline preload="none" data-src="campagnes/vues-aya-apercu.mp4"></video></span><span class="nom">Aya Nakamura</span><span class="info">Vidéo pour Bangrz, 153 000 vues</span></a>
     <a class="tuile" href="https://www.instagram.com/p/DLdGhehiI0s/" target="_blank" rel="noopener"><span class="media"><img src="campagnes/vues-brad.jpg" alt="" loading="lazy" width="640" height="800"><video muted loop playsinline preload="none" data-src="campagnes/vues-brad-apercu.mp4"></video></span><span class="nom">Brad Pitt et Tom Cruise</span><span class="info">Edit, 8,9 M de vues</span></a>
-    <a class="tuile" href="https://www.instagram.com/reel/DIT4eY6NER_/" target="_blank" rel="noopener"><span class="media"><img src="campagnes/vues-tron.jpg" alt="" loading="lazy" width="640" height="800"><video muted loop playsinline preload="none" data-src="campagnes/vues-tron-apercu.mp4"></video></span><span class="nom">Tron, 1982 à 2025</span><span class="info">Edit, 3,3 M de vues</span></a>
     <a class="tuile" href="https://www.youtube.com/watch?v=khQJB-26yi8" target="_blank" rel="noopener"><span class="media"><img src="campagnes/vues-swift.jpg" alt="" loading="lazy" width="640" height="800"><video muted loop playsinline preload="none" data-src="campagnes/vues-swift-apercu.mp4"></video></span><span class="nom">Swift Guad</span><span class="info">Clip réalisé et monté, 1,1 M de vues</span></a>
     <a class="tuile" href="https://www.instagram.com/reel/C9XBdTVI8qF/" target="_blank" rel="noopener"><span class="media"><img src="campagnes/vues-ardentes.jpg" alt="" loading="lazy" width="640" height="800"><video muted loop playsinline preload="none" data-src="campagnes/vues-ardentes-apercu.mp4"></video></span><span class="nom">Festival Les Ardentes</span><span class="info">Récap du premier jour</span></a>
   </div>
@@ -230,6 +237,7 @@ document.querySelectorAll('[data-videos]').forEach(el => el.addEventListener('cl
   }) : []));
   demo.pause(); lb.showModal(); charge(liste[0][0], parts.firstElementChild);
 }));
+v.addEventListener('loadedmetadata', () => v.style.setProperty('--r', v.videoWidth / v.videoHeight));
 $('fermer').onclick = () => lb.close();
 lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
 lb.addEventListener('close', () => { v.pause(); v.removeAttribute('src'); v.load(); if (!calme) joue(demo); });
@@ -246,7 +254,7 @@ else {
   const vu = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? lance(e.target) : arrete(e.target)), { threshold: .6 });
   document.querySelectorAll('.tuile').forEach(t => {
     const p = t.querySelector('video');
-    if (!souris || t.closest('.phare, .vfx')) return vu.observe(p);
+    if (!souris || t.closest('.phare, .vfx, .large') || t.matches('.large')) return vu.observe(p);
     t.addEventListener('pointerenter', () => lance(p));
     t.addEventListener('focus', () => lance(p));
     t.addEventListener('pointerleave', () => { arrete(p); p.classList.remove('on'); });
