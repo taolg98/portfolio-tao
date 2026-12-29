@@ -248,7 +248,7 @@ lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
 lb.addEventListener('close', () => { v.pause(); v.removeAttribute('src'); v.load(); if (!calme) joue(demo); });
 
 // Légende de la bande démo, calée sur l'image
-const plans = [[0.0, "Doc Gynéco", "Warner Music France"], [2.375, "Michel Polnareff", "Warner Music France"], [3.167, "Étienne Daho", "Warner Music France"], [4.25, "IAM", "Warner Music France"], [5.167, "Rohff", "Warner Music France"], [6.292, "Diam’s", "Warner Music France"], [7.792, "Sheila", "Warner Music France"], [8.167, "Rohff", "Warner Music France"], [8.5, "Véronique Sanson", "Warner Music France"], [8.833, "Doc Gynéco", "Warner Music France"], [9.333, "La crevette géante", "VFX avec l’IA"], [9.875, "Le blobfish", "VFX avec l’IA"], [10.583, "La souris capitaine", "VFX avec l’IA"], [11.333, "La course des zombies", "VFX avec l’IA"], [12.083, "La crevette géante", "VFX avec l’IA"]];
+const plans = [[0.0, "Doc Gynéco", "Warner Music France"], [2.375, "Michel Polnareff", "Warner Music France"], [3.167, "Étienne Daho", "Warner Music France"], [4.25, "IAM", "Warner Music France"], [5.167, "Rohff", "Warner Music France"], [6.292, "Diam’s", "Warner Music France"], [7.625, "Sheila", "Warner Music France"], [8.125, "Rohff", "Warner Music France"], [8.583, "Véronique Sanson", "Warner Music France"], [9.042, "Doc Gynéco", "Warner Music France"], [10.042, "La crevette géante", "VFX avec l’IA"], [10.583, "Le blobfish", "VFX avec l’IA"], [11.292, "La souris capitaine", "VFX avec l’IA"], [12.042, "La course des zombies", "VFX avec l’IA"], [12.792, "La crevette géante", "VFX avec l’IA"]];
 let dernier = -1;
 (function suit() {
   let i = plans.length - 1;
