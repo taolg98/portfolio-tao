@@ -2,1128 +2,234 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tao Le Gia, créateur vidéo IA et motion</title>
-<meta name="description" content="Vidéos courtes, motion et IA pour la musique et le divertissement. Campagnes pour Warner Music France : Doc Gynéco, IAM, Diam’s.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tao Le Gia, vidéos motion et IA pour la musique</title>
+<meta name="description" content="Créateur vidéo à Paris. Campagnes d’albums pour Warner Music France : Doc Gynéco, IAM, Diam’s, Rohff.">
+<meta property="og:title" content="Tao Le Gia, vidéos motion et IA pour la musique">
+<meta property="og:description" content="Campagnes d’albums pour Warner Music France : Doc Gynéco, IAM, Diam’s, Rohff.">
+<meta property="og:image" content="https://portfolio-tao.vercel.app/campagnes/demo.jpg">
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* ═══════════════════════════════════════════════
-   LIGHT MODE PREMIUM — Variable System
-   ═══════════════════════════════════════════════ */
-:root {
-  /* Backgrounds */
-  --bg-primary:#fafafa;
-  --bg-pure:#fff;
-  --bg-warm:#f7f7f5;
-  --bg-surface:#fff;
-  --bg-surface-hover:#f2f2f0;
-  --bg-elevated:#fff;
-  --bg-card:#fff;
+@font-face{font-family:Bricolage;src:url(fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+:root{--ink:#111;--soft:#5c5c5c;--line:#e4e4e4;--pad:clamp(20px,5vw,72px)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font:400 18px/1.5 Bricolage,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+img,video{display:block}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:12px}
+h1,h2,h3{font-weight:700;letter-spacing:-.03em;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,60px)}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:var(--pad)}
+.btn{display:inline-block;padding:15px 26px;border-radius:99px;font-weight:600;font-size:17px;line-height:1.2;text-decoration:none;white-space:nowrap;transition:background .2s}
+.btn.dark{background:var(--ink);color:#fff}.btn.dark:hover{background:#3a3a3a}
+.btn.light{background:#efefef}.btn.light:hover{background:#dfdfdf}
 
-  /* Surfaces & borders */
-  --surface-1:#f5f5f3;
-  --surface-2:#eeeeec;
-  --surface-3:#e5e5e3;
-  --surface-hover:#f0f0ee;
-  --border-light:rgba(0,0,0,.06);
-  --border-mid:rgba(0,0,0,.08);
-  --border-strong:rgba(0,0,0,.12);
+nav{position:sticky;top:0;z-index:5;background:#fff}
+nav .wrap{display:flex;align-items:center;gap:32px;height:76px}
+nav strong{font-size:20px;letter-spacing:-.02em;margin-right:auto}
+nav .lien{text-decoration:none;font-size:17px}
+nav .lien:hover{text-decoration:underline;text-underline-offset:5px}
+nav .btn{padding:12px 20px;font-size:16px}
 
-  /* Text */
-  --text-primary:#1a1a1a;
-  --text-secondary:#4a4a4a;
-  --text-tertiary:#6e6e73;
-  --text-muted:#8e8e93;
-  --text-faint:#aeaeb2;
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,6vw,96px);align-items:center;padding-block:12px 88px}
+.hero h1{font-size:clamp(46px,7vw,104px);font-weight:800;letter-spacing:-.045em;line-height:.94}
+.hero p{margin:28px 0 34px;font-size:clamp(19px,1.7vw,23px);line-height:1.42;max-width:32ch;color:var(--soft)}
+.hero p b{color:var(--ink);font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.demo{height:min(calc(100svh - 120px),820px);aspect-ratio:9/16;border-radius:24px;object-fit:cover;background:#111}
 
-  /* Legacy mapping for components */
-  --black-pure:#000;
-  --black-deep:#fafafa;
-  --black-rich:#f5f5f3;
-  --black-soft:#f0f0ee;
-  --grey-dark:#d1d1d1;
-  --grey-mid:#8e8e93;
-  --grey-light:#6e6e73;
-  --grey-bright:#4a4a4a;
-  --white-pure:#1a1a1a;
-  --white-primary:#1a1a1a;
-  --white-soft:#2d2d2d;
-  --white-dim:#3a3a3a;
+section{padding-block:clamp(56px,8vw,112px)}
+.media{display:block;position:relative;overflow:hidden;border-radius:18px;background:#111;aspect-ratio:9/16}
+.media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.media video{opacity:0;transition:opacity .25s}
+.media video.on{opacity:1}
+.nb{position:absolute;left:12px;bottom:12px;background:#fff;border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600}
 
-  /* Fonts */
-  --font-display:'Inter Tight',-apple-system,sans-serif;
-  --font-body:'Instrument Sans',-apple-system,sans-serif;
+.phare{padding-top:0}
+.phare .wrap{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:center}
+.phare .tuile{width:100%}
+.phare p{margin:20px 0 28px;font-size:20px;line-height:1.5;max-width:44ch}
+.etapes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
+.etapes img{width:100%;height:auto;border-radius:12px}
 
-  /* Easings */
-  --ease-apple:cubic-bezier(.25,.46,.45,.94);
-  --ease-out:cubic-bezier(.16,1,.3,1);
-  --ease-smooth:cubic-bezier(.4,0,0,1);
+.grille{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 18px;margin-top:44px;align-items:start}
+.tuile{display:block;text-decoration:none}
+.nom{display:block;margin-top:14px;font-size:20px;font-weight:600;letter-spacing:-.015em;line-height:1.25}
+.info{display:block;color:var(--soft);font-size:16px;line-height:1.4;margin-top:2px}
+.campagnes{padding-top:0}
 
-  /* Spacing */
-  --section-pad:clamp(100px,12vh,160px);
-  --side-pad:clamp(24px,5vw,80px);
+.resultats{background:#111;color:#fff}
+.resultats .info{color:#b5b5b5}
+.chiffres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,88px);margin-bottom:64px}
+.chiffres b{display:block;font-size:clamp(52px,8vw,116px);font-weight:800;letter-spacing:-.05em;line-height:.95}
+.chiffres p{margin-top:16px;font-size:20px;line-height:1.45;max-width:34ch;color:#d2d2d2}
+.vues{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.vues .media{aspect-ratio:4/5;background:#222}
+.resultats :focus-visible{outline-color:#fff}
+
+.contact .wrap{display:grid;gap:28px;justify-items:start}
+.contact p{font-size:20px;color:var(--soft);max-width:44ch}
+.mail{font-size:clamp(22px,4.4vw,56px);font-weight:700;letter-spacing:-.035em;text-underline-offset:.14em;text-decoration-thickness:.06em}
+footer{padding-block:0 40px;color:var(--soft);font-size:16px}
+
+dialog{margin:auto;padding:0;border:0;background:none;color:#fff;max-width:100vw;max-height:100dvh}
+dialog::backdrop{background:rgba(0,0,0,.9)}
+.lb{display:flex;flex-direction:column;gap:14px;align-items:center;padding:12px}
+.lb-haut{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:18px;font-weight:600}
+.lb video{height:min(calc(100dvh - 156px),calc((100vw - 24px)*16/9));aspect-ratio:9/16;border-radius:16px;background:#000}
+.lb button{padding:10px 18px;border-radius:99px;background:#333;font-size:15px;font-weight:600}
+.lb button:hover{background:#4a4a4a}
+.lb button[aria-pressed=true]{background:#fff;color:#111}
+.lb :focus-visible{outline-color:#fff;outline-offset:2px;border-radius:99px}
+#parts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#parts:empty{display:none}
+
+@media(max-width:900px){
+  .grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}
 }
-
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--surface-3) var(--bg-primary)}
-body{font-family:var(--font-body);background:var(--bg-primary);color:var(--text-primary);-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.6;font-weight:400}
-::selection{background:var(--text-primary);color:var(--bg-pure)}
-a{color:inherit;text-decoration:none}
-img{display:block;max-width:100%}
-
-/* Subtle noise texture — lighter for white mode */
-body::after{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.012;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-repeat:repeat;background-size:256px 256px}
-
-/* ═══════════════════════════════════════════════
-   NAV — Light Mode
-   ═══════════════════════════════════════════════ */
-nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:28px var(--side-pad);display:flex;justify-content:space-between;align-items:center;transition:all .7s var(--ease-smooth)}
-nav.scrolled{padding:18px var(--side-pad);background:rgba(250,250,250,.85);backdrop-filter:blur(40px) saturate(180%);-webkit-backdrop-filter:blur(40px) saturate(180%);border-bottom:1px solid var(--border-light);box-shadow:0 1px 3px rgba(0,0,0,.04)}
-.nav-logo{font-family:var(--font-display);font-weight:700;font-size:16px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-primary);opacity:0;transform:translateY(-8px);transition:all .6s var(--ease-out)}
-nav.scrolled .nav-logo{opacity:1;transform:translateY(0)}
-.nav-links{display:flex;gap:40px;list-style:none}
-.nav-links a{font-family:var(--font-display);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);transition:color .5s var(--ease-apple);position:relative}
-.nav-links a::after{content:'';position:absolute;bottom:-6px;left:0;right:0;height:1px;background:var(--text-primary);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease-out)}
-.nav-links a:hover{color:var(--text-primary)}
-.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
-
-/* ═══════════════════════════════════════════════
-   REVEAL SYSTEM — unchanged logic
-   ═══════════════════════════════════════════════ */
-.reveal{opacity:0;transform:translateY(50px);transition:opacity 1s var(--ease-smooth),transform 1s var(--ease-smooth);will-change:opacity,transform}
-.reveal.visible{opacity:1;transform:translateY(0)}
-.reveal-d1{transition-delay:.08s}.reveal-d2{transition-delay:.16s}.reveal-d3{transition-delay:.24s}.reveal-d4{transition-delay:.32s}.reveal-d5{transition-delay:.4s}
-.stagger-group.visible .stagger-child{opacity:1;transform:translateY(0)}
-.stagger-child{opacity:0;transform:translateY(30px);transition:opacity .8s var(--ease-smooth),transform .8s var(--ease-smooth)}
-.stagger-child:nth-child(1){transition-delay:.05s}.stagger-child:nth-child(2){transition-delay:.12s}.stagger-child:nth-child(3){transition-delay:.19s}.stagger-child:nth-child(4){transition-delay:.26s}.stagger-child:nth-child(5){transition-delay:.33s}.stagger-child:nth-child(6){transition-delay:.4s}
-
-/* ═══════════════════════════════════════════════
-   HERO — Cinematic Light
-   
-   3-layer depth system:
-   Layer 0: Videos — vivid, saturated, alive
-   Layer 1: Vignette + depth gradient — edges fade,
-            center stays open = cinematic focus
-   Layer 2: Frosted reading zone — localized blur
-            behind text only, not the whole wall
-   Layer 3: Text content — crisp dark type
-   ═══════════════════════════════════════════════ */
-.hero{
-  min-height:100vh;
-  display:flex;flex-direction:column;
-  justify-content:center;align-items:center;
-  text-align:center;
-  padding:120px var(--side-pad) 80px;
-  position:relative;
-  overflow:hidden;
-  background:#f0f0ee;
+@media(max-width:760px){
+  nav .wrap{height:66px}nav .lien{display:none}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:28px;padding-block:14px 64px}
+  .hero h1{font-size:clamp(42px,12.6vw,64px)}
+  .hero p{margin:16px 0 20px;font-size:18px;max-width:none}
+  .hero .btn{padding:13px 20px;font-size:16px}
+  .hero .btn.light{display:none}
+  .demo{width:100%;height:auto}
+  .phare .wrap{grid-template-columns:minmax(0,1fr)}
+  .etapes{gap:8px;margin-top:28px}
+  .chiffres{grid-template-columns:minmax(0,1fr);margin-bottom:48px}
+  .vues{gap:10px}.vues .nom{font-size:17px}.vues .info{font-size:14px}
+  .nom{font-size:18px}.info{font-size:15px}
 }
-
-/* ── Layer 0: Video wall — let them breathe ── */
-.hero-video-wall{
-  position:absolute;inset:0;
-  display:flex;gap:10px;justify-content:center;padding:0 10px;
-  z-index:0;
-  opacity:0;
-  animation:wallFadeIn 2s 0.5s var(--ease-smooth) forwards;
-}
-@keyframes wallFadeIn{to{opacity:1}}
-
-.hero-video-col{
-  display:flex;flex-direction:column;gap:10px;
-  width:calc((100% - 40px) / 5);
-  min-width:160px;max-width:240px;flex-shrink:0;
-}
-.hero-video-col .col-inner{
-  display:flex;flex-direction:column;gap:10px;
-  animation:scrollUp var(--scroll-speed, 30s) linear infinite;
-}
-@keyframes scrollUp{0%{transform:translateY(0)}100%{transform:translateY(-50%)}}
-.hero-video-col:nth-child(1) .col-inner{animation-duration:35s}
-.hero-video-col:nth-child(2) .col-inner{animation-duration:28s;animation-delay:-8s}
-.hero-video-col:nth-child(3) .col-inner{animation-duration:32s;animation-delay:-4s}
-.hero-video-col:nth-child(4) .col-inner{animation-duration:26s;animation-delay:-12s}
-.hero-video-col:nth-child(5) .col-inner{animation-duration:38s;animation-delay:-6s}
-
-/* Videos: punchy but not aggressive */
-.hero-video-col video{
-  width:100%;
-  aspect-ratio:9/16;
-  object-fit:cover;
-  border-radius:14px;
-  display:block;
-  background:#e5e5e3;
-  filter:brightness(.92) contrast(1.05) saturate(1.1);
-  box-shadow:0 2px 16px rgba(0,0,0,.08);
-}
-
-/* ── Layer 1: Cinematic vignette overlay ──
-   Heavy fade on edges, lighter in center.
-   Bottom melts into the page background.
-   No blur here — the videos stay sharp through the center. */
-.hero-video-overlay{
-  position:absolute;inset:0;z-index:1;
-  background:
-    /* Vignette — darkened edges for depth */
-    radial-gradient(ellipse 70% 65% at 50% 48%,
-      transparent 0%,
-      rgba(240,240,238,.35) 55%,
-      rgba(240,240,238,.75) 75%,
-      rgba(240,240,238,.95) 90%,
-      #f0f0ee 100%
-    ),
-    /* Top fade — clean nav zone */
-    linear-gradient(180deg,
-      rgba(240,240,238,.85) 0%,
-      rgba(240,240,238,.15) 18%,
-      transparent 35%,
-      transparent 60%,
-      rgba(240,240,238,.6) 82%,
-      #f0f0ee 100%
-    );
-  pointer-events:none;
-}
-
-/* ── Layer 2: White reading surface ──
-   A solid white pill behind the text content.
-   Soft rounded shape, feathered with box-shadow.
-   This creates a "floating card" effect —
-   the text pops with full contrast while
-   videos live around it. */
-.hero::before{
-  content:'';
-  position:absolute;
-  top:50%;left:50%;
-  transform:translate(-50%,-50%);
-  width:min(660px, 88vw);
-  height:min(540px, 68vh);
-  z-index:1;
-  background:rgba(255,255,255,.88);
-  border-radius:48px;
-  /* Multi-layered shadow for depth + feathered edge */
-  box-shadow:
-    0 0 60px 40px rgba(255,255,255,.7),
-    0 0 120px 80px rgba(240,240,238,.5),
-    0 0 200px 120px rgba(240,240,238,.3);
-  pointer-events:none;
-}
-
-/* ── Layer 3: Text content ── */
-.hero-label,.hero-stat-line,.hero-stat-label,.hero-divider,.hero-tagline,.hero-byline,.hero-cta,.hero-availability,.scroll-hint{
-  position:relative;z-index:2;
-}
-
-.hero-label{
-  font-family:var(--font-display);font-size:14px;font-weight:500;
-  letter-spacing:.18em;text-transform:uppercase;
-  color:var(--text-muted);margin-bottom:28px;
-}
-.hero-stat-line{display:flex;align-items:baseline;gap:14px;margin-bottom:16px}
-.hero-number{
-  font-family:var(--font-display);font-size:clamp(64px,9vw,120px);font-weight:900;
-  color:#000;line-height:.85;letter-spacing:-.05em;
-}
-.hero-suffix{
-  font-family:var(--font-display);font-size:clamp(20px,2.5vw,36px);font-weight:300;
-  color:var(--text-tertiary);letter-spacing:-.01em;
-  align-self:flex-end;padding-bottom:.1em;
-}
-.hero-stat-label{
-  font-family:var(--font-display);font-size:13px;font-weight:400;
-  letter-spacing:.08em;text-transform:uppercase;
-  color:var(--text-muted);margin-bottom:56px;
-}
-.hero-divider{display:none}
-.hero-tagline{
-  font-family:var(--font-display);font-size:clamp(18px,2.2vw,28px);font-weight:600;
-  line-height:1.45;letter-spacing:-.01em;
-  color:#000;max-width:520px;margin-bottom:12px;
-}
-.hero-tagline .em{color:var(--text-muted);font-weight:400}
-.hero-byline{display:flex;align-items:center;gap:14px;margin-bottom:48px}
-.hero-byline-name{
-  font-family:var(--font-display);font-size:12px;font-weight:600;
-  letter-spacing:.16em;text-transform:uppercase;color:var(--text-secondary);
-}
-.hero-byline-dot{width:3px;height:3px;border-radius:50%;background:var(--surface-3)}
-.hero-byline-location{
-  font-family:var(--font-display);font-size:12px;font-weight:400;
-  letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);
-}
-.hero-cta{
-  display:inline-flex;align-items:center;gap:10px;
-  font-family:var(--font-display);font-size:12px;font-weight:600;
-  letter-spacing:.14em;text-transform:uppercase;
-  color:#fff;padding:18px 44px;
-  border:none;border-radius:100px;
-  transition:all .5s var(--ease-out);cursor:pointer;
-  background:#000;
-}
-.hero-cta:hover{
-  background:#1a1a1a;
-  transform:translateY(-2px);
-  box-shadow:0 8px 32px rgba(0,0,0,.15);
-}
-.hero-cta .arrow{display:inline-block;transition:transform .4s var(--ease-out)}
-.hero-cta:hover .arrow{transform:translateY(3px)}
-
-.hero-availability{
-  display:inline-flex;align-items:center;gap:6px;
-  font-family:var(--font-display);font-size:10px;font-weight:500;
-  letter-spacing:.12em;text-transform:uppercase;
-  color:var(--text-muted);margin-top:16px;
-}
-.hero-availability-dot{width:5px;height:5px;border-radius:50%;background:#34d399;animation:avail-pulse 2.4s ease infinite}
-@keyframes avail-pulse{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.3)}}
-
-.scroll-hint{position:absolute;bottom:48px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px}
-.scroll-line{width:1px;height:48px;position:relative;overflow:hidden}
-.scroll-line::after{content:'';position:absolute;top:-100%;left:0;width:100%;height:100%;background:linear-gradient(to bottom,transparent,var(--text-faint),transparent);animation:scroll-drop 2.2s var(--ease-apple) infinite}
-@keyframes scroll-drop{0%{top:-100%}100%{top:200%}}
-
-/* Mobile: no video wall, clean fallback */
-@media(max-width:540px){
-  .hero-video-wall{display:none}
-  .hero-video-overlay{display:none}
-  .hero::before{display:none}
-  .hero{background:var(--bg-primary)}
-}
-
-/* ═══════════════════════════════════════════════
-   DIVIDER & SECTION LABEL — Light
-   ═══════════════════════════════════════════════ */
-.divider{width:100%;max-width:1200px;margin:0 auto;height:1px;background:linear-gradient(90deg,transparent 0%,var(--border-light) 50%,transparent 100%)}
-.section-label{font-family:var(--font-display);font-size:11px;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--text-muted);margin-bottom:48px;display:flex;align-items:center;gap:16px}
-.section-label::before{content:'';width:28px;height:1px;background:var(--surface-3)}
-.section-label.centered{justify-content:center}
-.section-label.centered::after{content:'';width:28px;height:1px;background:var(--surface-3)}
-
-/* ═══════════════════════════════════════════════
-   WORKS — Light Mode
-   ═══════════════════════════════════════════════ */
-.works{padding:var(--section-pad) var(--side-pad);max-width:1400px;margin:0 auto}
-.works-header{text-align:center;margin-bottom:72px}
-.works-header h2{font-family:var(--font-display);font-size:clamp(28px,3.5vw,48px);font-weight:800;letter-spacing:-.025em;margin-bottom:12px;color:var(--text-primary)}
-.works-header p{font-size:16px;color:var(--text-tertiary);font-weight:400}
-.tabs{display:flex;justify-content:center;gap:6px;margin-bottom:56px;flex-wrap:wrap}
-.tab-btn{font-family:var(--font-display);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:11px 26px;border-radius:100px;border:1px solid var(--border-light);background:transparent;color:var(--text-muted);cursor:pointer;transition:all .5s var(--ease-out);position:relative}
-.tab-btn:hover{border-color:var(--border-strong);color:var(--text-secondary)}
-.tab-btn.active{background:var(--text-primary);color:var(--bg-pure);border-color:var(--text-primary);font-weight:600}
-.tab-btn .tab-count{font-size:10px;font-weight:500;color:var(--text-faint);margin-left:6px;transition:color .5s}
-.tab-btn.active .tab-count{color:rgba(255,255,255,.5)}
-.cat-panel{display:none}.cat-panel.active{display:block}.cat-panel.is-entering{animation:panelIn .5s var(--ease-smooth) both}
-@keyframes panelIn{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:translateY(0)}}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-
-/* Cards stay dark — cinematic */
-.card{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:9/12;background:#141414;cursor:pointer;transition:transform .6s var(--ease-out),box-shadow .6s var(--ease-out);box-shadow:0 4px 24px rgba(0,0,0,.08)}
-.card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.15)}
-.card.is-hidden{display:none}
-.card.is-revealing{display:block;animation:cardReveal .7s var(--ease-out) both}
-@keyframes cardReveal{0%{opacity:0;transform:translateY(24px) scale(.97)}100%{opacity:1;transform:translateY(0) scale(1)}}
-.card-bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .8s var(--ease-out),filter .8s var(--ease-out);filter:brightness(.55) saturate(.85);z-index:1}
-.card:hover .card-bg{transform:scale(1.06);filter:brightness(.7) saturate(1)}
-.card-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55) saturate(.85);transition:transform .8s var(--ease-out),filter .8s var(--ease-out);z-index:1}
-.card:hover .card-video{transform:scale(1.06);filter:brightness(.7) saturate(1)}
-.card-gradient{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.4) 35%,rgba(0,0,0,.05) 60%,transparent 100%);z-index:2;pointer-events:none}
-.card-content{position:absolute;bottom:0;left:0;right:0;padding:28px;transform:translateY(6px);transition:transform .6s var(--ease-out);z-index:3}
-.card:hover .card-content{transform:translateY(0)}
-.card-ext{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.08);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;font-size:14px;opacity:0;transform:translateY(6px) scale(.9);transition:all .5s var(--ease-out);z-index:4;color:#fff}
-.card:hover .card-ext{opacity:1;transform:translateY(0) scale(1)}
-.card-ext:hover{background:rgba(255,255,255,.15)}
-.card-cat{font-family:var(--font-display);font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:8px}
-.card-title{font-family:var(--font-display);font-size:16px;font-weight:700;line-height:1.3;margin-bottom:10px;letter-spacing:-.01em;color:#fff}
-.card-stats{display:flex;gap:16px;flex-wrap:wrap}
-.card-stat{font-size:12px;color:rgba(255,255,255,.4);font-weight:400}
-.card-stat b{color:rgba(255,255,255,.85);font-weight:600}
-
-.show-more-wrap{display:flex;justify-content:center;margin-top:36px}
-.show-more-wrap.no-overflow{display:none}
-.show-more-btn{font-family:var(--font-display);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-tertiary);background:transparent;border:1px solid var(--border-light);border-radius:100px;padding:14px 36px;cursor:pointer;transition:all .5s var(--ease-out);display:inline-flex;align-items:center;gap:10px}
-.show-more-btn:hover{color:var(--text-primary);border-color:var(--border-strong);background:var(--surface-1);transform:translateY(-1px)}
-.show-more-btn .btn-icon{display:inline-flex;transition:transform .4s var(--ease-out)}
-.show-more-btn:hover .btn-icon{transform:translateY(2px)}
-.show-more-btn.is-expanded .btn-icon{transform:rotate(180deg)}
-.show-more-btn.is-expanded:hover .btn-icon{transform:rotate(180deg) translateY(2px)}
-
-/* ═══════════════════════════════════════════════
-   PROOF — Light Mode
-   ═══════════════════════════════════════════════ */
-.proof{padding:var(--section-pad) var(--side-pad);max-width:1200px;margin:0 auto}
-.proof-shell{position:relative;border-radius:28px;background:var(--bg-pure);border:1px solid var(--border-light);box-shadow:0 1px 3px rgba(0,0,0,.04),0 8px 40px rgba(0,0,0,.04);overflow:hidden}
-.proof-shell::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 15% 0%, rgba(0,0,0,.01), transparent 40%),radial-gradient(ellipse at 85% 100%, rgba(0,0,0,.008), transparent 35%);pointer-events:none;z-index:0}
-.proof-top{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end;padding:36px 36px 0}
-.proof-narrative{max-width:580px}
-.proof-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;margin-bottom:24px;border-radius:999px;font-family:var(--font-display);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--text-tertiary);background:var(--surface-1);border:1px solid var(--border-light)}
-.proof-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--text-primary);animation:dot-pulse 2.4s ease infinite}
-@keyframes dot-pulse{0%,100%{opacity:.3;transform:scale(1)}50%{opacity:1;transform:scale(1.3)}}
-.proof-title{font-family:var(--font-display);font-size:clamp(26px,3.5vw,46px);font-weight:800;line-height:1.1;letter-spacing:-.03em;margin-bottom:18px;color:var(--text-primary)}
-.proof-title .thin{font-weight:300;color:var(--text-tertiary)}
-.proof-context{font-size:15px;font-weight:400;color:var(--text-tertiary);line-height:1.75;max-width:520px}
-.proof-hero-metric{text-align:right;padding-bottom:12px;position:relative}
-.proof-hero-number{font-family:var(--font-display);font-size:clamp(56px,7vw,88px);font-weight:900;color:var(--text-primary);line-height:.85;letter-spacing:-.05em;position:relative}
-.proof-hero-number::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:200px;height:120px;background:radial-gradient(ellipse,rgba(0,0,0,.03),transparent 70%);pointer-events:none;z-index:-1}
-.proof-hero-unit{font-family:var(--font-display);font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);margin-top:10px}
-.proof-metrics{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin:32px 0 0;background:var(--border-light)}
-.metric{padding:28px 24px;background:var(--bg-pure);transition:background .5s var(--ease-apple);text-align:center}
-.metric:hover{background:var(--surface-1)}
-.metric-kicker{font-family:var(--font-display);font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);margin-bottom:12px}
-.metric-number{font-family:var(--font-display);font-size:clamp(26px,2.8vw,38px);font-weight:800;color:var(--text-primary);line-height:1;letter-spacing:-.03em;margin-bottom:6px}
-.metric-label{font-family:var(--font-display);font-size:10px;color:var(--text-tertiary);letter-spacing:.06em;text-transform:uppercase;font-weight:500}
-.proof-compare{position:relative;z-index:1;padding:28px 36px 32px}
-.compare-label{font-family:var(--font-display);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--text-muted);margin-bottom:20px}
-.compare-row{display:flex;flex-direction:column;gap:14px}
-.compare-bar{display:grid;grid-template-columns:140px 1fr auto;align-items:center;gap:16px}
-.compare-bar-label{font-family:var(--font-display);font-size:12px;font-weight:500;color:var(--text-tertiary);letter-spacing:.02em}
-.compare-bar-track{height:6px;border-radius:100px;background:var(--surface-2);overflow:hidden;position:relative}
-.compare-bar-fill{height:100%;border-radius:100px;background:var(--text-primary);transform-origin:left;transform:scaleX(0);transition:transform 1.8s var(--ease-out)}
-.compare-bar-fill.animated{transform:scaleX(1)}
-.compare-bar--dim .compare-bar-fill{background:var(--surface-3)}
-.compare-bar-value{font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--text-secondary);min-width:50px;text-align:right;letter-spacing:-.01em}
-.compare-bar--bright .compare-bar-value{color:var(--text-primary)}
-.proof-insight{position:relative;z-index:1;margin:24px 36px 36px;padding:20px 24px;border-radius:14px;background:var(--surface-1);border:1px solid var(--border-light);display:flex;align-items:center;gap:14px}
-.proof-insight-icon{flex-shrink:0;width:18px;height:18px;color:var(--text-muted)}
-.proof-insight p{font-size:13px;line-height:1.65;color:var(--text-tertiary)}
-.proof-insight strong{color:var(--text-primary);font-weight:600}
-@media(max-width:768px){.proof-shell{border-radius:22px}.proof-top{grid-template-columns:1fr;gap:24px;padding:28px 24px 0}.proof-hero-metric{text-align:left;padding-bottom:0}.proof-hero-number{font-size:clamp(48px,12vw,68px)}.proof-metrics{grid-template-columns:1fr}.proof-compare{padding:24px 24px 28px}.compare-bar{grid-template-columns:100px 1fr auto;gap:12px}.proof-insight{margin:0 24px 28px;gap:10px}}
-
-.proof-2{padding:0 var(--side-pad) var(--section-pad);max-width:1200px;margin:0 auto}
-.proof-2 .proof-shell{margin-top:0}
-
-/* ═══════════════════════════════════════════════
-   METHOD — Light Mode
-   ═══════════════════════════════════════════════ */
-.method{padding:var(--section-pad) var(--side-pad);max-width:900px;margin:0 auto}
-.method-header{text-align:center;margin-bottom:80px}
-.method-header h2{font-family:var(--font-display);font-size:clamp(28px,3.5vw,48px);font-weight:800;letter-spacing:-.03em;margin-bottom:14px;color:var(--text-primary)}
-.method-header p{font-size:16px;color:var(--text-tertiary);max-width:440px;margin:0 auto;line-height:1.7}
-.mc-timeline{position:relative;padding-left:48px}
-.mc-timeline::before{content:'';position:absolute;left:11px;top:8px;bottom:8px;width:1px;background:linear-gradient(to bottom,var(--border-strong),var(--border-light) 50%,transparent)}
-.mc-node{position:relative;padding:0 0 56px}
-.mc-node:last-child{padding-bottom:0}
-.mc-node::before{content:'';position:absolute;left:-48px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--bg-primary);border:2px solid var(--border-mid);transition:border-color .5s var(--ease-out), box-shadow .5s var(--ease-out);z-index:1}
-.mc-node::after{content:'';position:absolute;left:-41px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--surface-3);transition:background .5s var(--ease-out), transform .5s var(--ease-out);z-index:2}
-.mc-node:hover::before{border-color:var(--text-primary);box-shadow:0 0 20px rgba(0,0,0,.06)}
-.mc-node:hover::after{background:var(--text-primary);transform:scale(1.2)}
-.mc-node-phase{font-family:var(--font-display);font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px}
-.mc-node-title{font-family:var(--font-display);font-size:clamp(20px,2.5vw,28px);font-weight:700;letter-spacing:-.02em;margin-bottom:14px;line-height:1.2;color:var(--text-primary)}
-.mc-node-desc{font-size:15px;color:var(--text-tertiary);line-height:1.75;max-width:540px;margin-bottom:18px}
-.mc-node-tags{display:flex;flex-wrap:wrap;gap:8px}
-.mc-tag{font-family:var(--font-display);font-size:11px;font-weight:500;letter-spacing:.06em;color:var(--text-tertiary);padding:6px 14px;background:var(--surface-1);border:1px solid var(--border-light);border-radius:100px;transition:all .4s var(--ease-out)}
-.mc-tag:hover{background:var(--surface-2);border-color:var(--border-mid);color:var(--text-primary)}
-.mc-result{position:relative;margin-top:48px;padding:24px 28px;border-radius:16px;background:var(--surface-1);border:1px solid var(--border-light);margin-left:-48px}
-.mc-result p{font-size:14px;color:var(--text-tertiary);line-height:1.7}
-.mc-result strong{color:var(--text-primary);font-weight:600}
-@media(max-width:600px){.mc-timeline{padding-left:36px}.mc-timeline::before{left:7px}.mc-node::before{left:-36px;width:16px;height:16px}.mc-node::after{left:-31px;top:12px;width:6px;height:6px}.mc-result{margin-left:-36px}}
-
-/* ═══════════════════════════════════════════════
-   CLIPPING STRATEGY — Light Mode
-   ═══════════════════════════════════════════════ */
-.clipping{padding:var(--section-pad) var(--side-pad);max-width:1200px;margin:0 auto}
-.clipping-header{text-align:center;margin-bottom:clamp(72px,8vh,120px)}
-.clipping-header h2{font-family:var(--font-display);font-size:clamp(32px,4.5vw,56px);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:20px;color:var(--text-primary)}
-.clipping-header h2 .thin{font-weight:300;color:var(--text-tertiary)}
-.clipping-header p{font-size:clamp(15px,1.2vw,17px);color:var(--text-tertiary);max-width:520px;margin:0 auto;line-height:1.75}
-
-.clip-problem{display:grid;grid-template-columns:1fr 1fr;gap:1px;border-radius:24px;overflow:hidden;margin-bottom:clamp(64px,7vh,100px);background:var(--border-light)}
-.clip-problem-card{padding:clamp(32px,3.5vw,52px);background:var(--bg-pure);position:relative;transition:background .6s var(--ease-apple)}
-.clip-problem-card:hover{background:var(--surface-1)}
-.clip-problem-icon{width:44px;height:44px;border-radius:12px;background:var(--surface-1);border:1px solid var(--border-light);display:flex;align-items:center;justify-content:center;margin-bottom:24px;color:var(--text-tertiary);transition:all .5s var(--ease-out)}
-.clip-problem-card:hover .clip-problem-icon{background:var(--surface-2);border-color:var(--border-mid);color:var(--text-primary)}
-.clip-problem-kicker{font-family:var(--font-display);font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--text-muted);margin-bottom:14px}
-.clip-problem-title{font-family:var(--font-display);font-size:clamp(18px,2vw,24px);font-weight:700;letter-spacing:-.02em;margin-bottom:14px;line-height:1.25;color:var(--text-primary)}
-.clip-problem-text{font-size:14px;color:var(--text-tertiary);line-height:1.75;max-width:400px}
-
-.clip-flow{margin-bottom:clamp(64px,7vh,100px)}
-.clip-flow-inner{position:relative;border-radius:24px;background:var(--bg-pure);border:1px solid var(--border-light);padding:clamp(40px,4vw,64px) clamp(32px,3vw,56px);overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.03)}
-.clip-flow-inner::before{content:'';position:absolute;top:-60%;left:50%;transform:translateX(-50%);width:500px;height:400px;background:radial-gradient(ellipse, rgba(0,0,0,.015), transparent 70%);pointer-events:none}
-.clip-flow-label{text-align:center;font-family:var(--font-display);font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--text-muted);margin-bottom:clamp(36px,4vh,56px);position:relative;z-index:1}
-.clip-flow-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;z-index:1}
-.clip-flow-step{text-align:center;position:relative;padding:0 12px}
-.clip-flow-step:not(:last-child)::after{content:'';position:absolute;top:28px;right:-2px;width:calc(100% - 56px);height:1px;background:linear-gradient(90deg, var(--border-light), var(--border-mid), var(--border-light));transform:translateX(50%)}
-.clip-flow-dot{width:56px;height:56px;border-radius:16px;background:var(--surface-1);border:1px solid var(--border-light);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:20px;transition:all .5s var(--ease-out);color:var(--text-tertiary)}
-.clip-flow-step:hover .clip-flow-dot{background:var(--surface-2);border-color:var(--border-mid);transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.06);color:var(--text-primary)}
-.clip-flow-step-title{font-family:var(--font-display);font-size:14px;font-weight:700;letter-spacing:-.01em;margin-bottom:8px;color:var(--text-primary)}
-.clip-flow-step-desc{font-size:12px;color:var(--text-muted);line-height:1.6}
-
-.clip-process{margin-bottom:clamp(64px,7vh,100px)}
-.clip-process-label{text-align:center;font-family:var(--font-display);font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--text-muted);margin-bottom:clamp(36px,4vh,48px)}
-.clip-process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border-light);border-radius:20px;overflow:hidden}
-.clip-step{position:relative;padding:clamp(32px,3vw,44px);background:var(--bg-pure);transition:all .6s var(--ease-apple);overflow:hidden}
-.clip-step:first-child{border-radius:20px 0 0 20px}
-.clip-step:last-child{border-radius:0 20px 20px 0}
-.clip-step:hover{background:var(--surface-1)}
-.clip-step::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg, transparent, var(--border-mid), transparent);opacity:0;transition:opacity .6s var(--ease-apple)}
-.clip-step:hover::before{opacity:1}
-.clip-step-number{font-family:var(--font-display);font-size:48px;font-weight:900;color:rgba(0,0,0,.04);line-height:1;letter-spacing:-.04em;margin-bottom:24px;transition:color .6s var(--ease-apple)}
-.clip-step:hover .clip-step-number{color:rgba(0,0,0,.07)}
-.clip-step-title{font-family:var(--font-display);font-size:clamp(18px,1.8vw,22px);font-weight:700;letter-spacing:-.02em;margin-bottom:14px;line-height:1.2;color:var(--text-primary)}
-.clip-step-desc{font-size:14px;color:var(--text-tertiary);line-height:1.75;margin-bottom:20px}
-.clip-step-tags{display:flex;flex-wrap:wrap;gap:6px}
-.clip-step-tag{font-family:var(--font-display);font-size:10px;font-weight:500;letter-spacing:.06em;color:var(--text-tertiary);padding:5px 12px;background:var(--surface-1);border:1px solid var(--border-light);border-radius:100px;transition:all .4s var(--ease-out)}
-.clip-step-tag:hover{background:var(--surface-2);border-color:var(--border-mid)}
-
-.clip-impact{position:relative;border-radius:24px;background:var(--bg-pure);border:1px solid var(--border-light);box-shadow:0 1px 3px rgba(0,0,0,.04),0 8px 40px rgba(0,0,0,.04);overflow:hidden;margin-bottom:clamp(48px,5vh,72px)}
-.clip-impact::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 20% 0%, rgba(0,0,0,.015), transparent 45%),radial-gradient(ellipse at 80% 100%, rgba(0,0,0,.01), transparent 40%);pointer-events:none}
-.clip-impact-inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;padding:clamp(36px,4vw,56px)}
-.clip-impact-text h3{font-family:var(--font-display);font-size:clamp(22px,2.8vw,36px);font-weight:800;letter-spacing:-.03em;line-height:1.15;margin-bottom:16px;color:var(--text-primary)}
-.clip-impact-text h3 .thin{font-weight:300;color:var(--text-tertiary)}
-.clip-impact-text p{font-size:15px;color:var(--text-tertiary);line-height:1.75;max-width:480px}
-.clip-impact-visual{text-align:center;min-width:200px}
-.clip-impact-equation{display:flex;flex-direction:column;align-items:center;gap:8px}
-.clip-eq-item{font-family:var(--font-display);font-weight:700;letter-spacing:-.02em;line-height:1}
-.clip-eq-from{font-size:clamp(16px,1.5vw,20px);color:var(--text-muted)}
-.clip-eq-arrow{font-size:18px;color:var(--surface-3);margin:4px 0}
-.clip-eq-to{font-size:clamp(44px,5vw,64px);font-weight:900;color:var(--text-primary);position:relative}
-.clip-eq-to::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:160px;height:100px;background:radial-gradient(ellipse,rgba(0,0,0,.03),transparent 70%);pointer-events:none;z-index:-1}
-.clip-eq-unit{font-family:var(--font-display);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);margin-top:8px}
-.clip-cta-block{text-align:center}
-.clip-cta-text{font-family:var(--font-display);font-size:clamp(16px,1.6vw,20px);font-weight:500;color:var(--text-tertiary);margin-bottom:28px;line-height:1.5}
-.clip-cta-text strong{color:var(--text-primary);font-weight:600}
-
-@media(max-width:900px){.clip-process-grid{grid-template-columns:1fr;border-radius:20px}.clip-step{border-radius:0!important}.clip-step:first-child{border-radius:20px 20px 0 0!important}.clip-step:last-child{border-radius:0 0 20px 20px!important}}
-@media(max-width:768px){.clip-problem{grid-template-columns:1fr}.clip-flow-steps{grid-template-columns:repeat(2,1fr);gap:24px}.clip-flow-step:not(:last-child)::after{display:none}.clip-impact-inner{grid-template-columns:1fr;text-align:center}.clip-impact-text p{margin:0 auto}.clip-impact-visual{min-width:unset}}
-@media(max-width:540px){.clip-flow-steps{grid-template-columns:1fr;gap:20px}}
-
-/* ═══════════════════════════════════════════════
-   CONTACT — Light Mode
-   ═══════════════════════════════════════════════ */
-.contact{padding:var(--section-pad) var(--side-pad) 80px;text-align:center;position:relative}
-.contact::before{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:900px;height:400px;background:radial-gradient(ellipse at center bottom,rgba(0,0,0,.015) 0%,transparent 70%);pointer-events:none}
-.contact h2{font-family:var(--font-display);font-size:clamp(32px,4.5vw,60px);font-weight:800;margin-bottom:16px;line-height:1.1;letter-spacing:-.03em;color:var(--text-primary)}
-.contact>p{font-size:16px;color:var(--text-tertiary);font-weight:400;margin-bottom:48px;max-width:380px;margin-left:auto;margin-right:auto;line-height:1.7}
-.cta-primary{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-display);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--bg-pure);background:var(--text-primary);padding:20px 52px;border-radius:100px;border:none;cursor:pointer;transition:all .5s var(--ease-out);text-decoration:none}
-.cta-primary:hover{transform:translateY(-3px);box-shadow:0 16px 60px rgba(0,0,0,.12);background:#000}
-.contact-meta{display:flex;justify-content:center;gap:40px;margin-top:48px;flex-wrap:wrap}
-.contact-item{font-family:var(--font-display);font-size:12px;color:var(--text-muted);letter-spacing:.04em;display:flex;align-items:center;gap:8px;transition:color .4s var(--ease-apple)}
-.contact-item:hover{color:var(--text-primary)}
-.contact-item svg{opacity:.4;transition:opacity .4s}
-.contact-item:hover svg{opacity:.8}
-footer{padding:40px var(--side-pad);text-align:center;font-family:var(--font-display);font-size:11px;color:var(--surface-3);letter-spacing:.06em}
-
-/* ═══════════════════════════════════════════════
-   CAMPAGNES
-   ═══════════════════════════════════════════════ */
-.camp{padding:var(--section-pad) var(--side-pad);max-width:1400px;margin:0 auto}
-.camp-header{text-align:center;margin-bottom:64px}
-.camp-header .section-label{margin-bottom:32px}
-.camp-header h2{font-family:var(--font-display);font-size:clamp(28px,3.5vw,48px);font-weight:800;letter-spacing:-.025em;line-height:1.15;margin-bottom:16px;text-wrap:balance}
-.camp-header p{font-size:16px;color:var(--text-tertiary);max-width:600px;margin:0 auto;line-height:1.7;text-wrap:pretty}
-.camp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 16px;align-items:start}
-.camp-item{display:block;width:100%;padding:0;border:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
-.camp-media{display:block;position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#141414;box-shadow:0 4px 24px rgba(0,0,0,.08);transition:transform .6s var(--ease-out),box-shadow .6s var(--ease-out)}
-.camp-item:hover .camp-media{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.15)}
-.camp-media img,.camp-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.camp-media video{opacity:0;transition:opacity .5s}
-.camp-media video.on{opacity:1}
-.camp-count{position:absolute;bottom:12px;left:12px;padding:5px 11px;border-radius:100px;background:rgba(0,0,0,.65);color:#fff;font-family:var(--font-display);font-size:12px;font-weight:600}
-.camp-name{display:block;margin-top:16px;font-family:var(--font-display);font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.3}
-.camp-desc{display:block;margin-top:4px;font-size:14px;color:var(--text-tertiary);line-height:1.5}
-.camp-item:focus-visible{outline:2px solid var(--text-primary);outline-offset:4px;border-radius:16px}
-.camp-others{margin-top:56px;text-align:center;font-size:15px;color:var(--text-tertiary);line-height:1.7;text-wrap:balance}
-.camp-others strong{color:var(--text-primary);font-weight:600}
-.lb{margin:auto;padding:0;border:0;background:none;color:#fff;max-width:100vw;max-height:100dvh;overflow:visible}
-.lb::backdrop{background:rgba(0,0,0,.88)}
-.lb-inner{display:flex;flex-direction:column;align-items:center;gap:14px;padding:12px}
-.lb-head{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%}
-.lb-title{font-family:var(--font-display);font-size:16px;font-weight:700}
-.lb button{font-family:var(--font-display);font-size:13px;font-weight:600;color:#fff;background:rgba(255,255,255,.14);border:0;border-radius:100px;padding:11px 18px;cursor:pointer}
-.lb button:hover{background:rgba(255,255,255,.24)}
-.lb button:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:100px}
-.lb button[aria-pressed="true"]{background:#fff;color:#000}
-.lb video{display:block;height:min(calc(100dvh - 160px),calc((100vw - 24px)*16/9));aspect-ratio:9/16;border-radius:14px;background:#000}
-.lb-parts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.lb-parts:empty{display:none}
-@media(max-width:540px){.lb .lb-parts button{padding:10px 13px;font-size:12px}}
-@media(max-width:900px){.camp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}}
-@media(prefers-reduced-motion:reduce){.camp-item:hover .camp-media{transform:none}}
-
-.nav-cta{font-family:var(--font-display);font-size:13px;font-weight:600;color:#fff;background:#000;border-radius:100px;padding:11px 20px;white-space:nowrap;transition:background .3s}
-.nav-cta:hover{background:#333}
-.case{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center;max-width:1100px;margin:0 auto clamp(64px,9vh,104px)}
-.case-play{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);padding:12px 22px;border-radius:100px;background:#fff;color:#000;font-family:var(--font-display);font-size:14px;font-weight:600;white-space:nowrap}
-.case .camp-count{bottom:auto;top:12px}
-.case h3{font-family:var(--font-display);font-size:clamp(28px,3.2vw,42px);font-weight:800;letter-spacing:-.025em;line-height:1.1}
-.case-sub{margin-top:8px;font-size:17px;color:var(--text-tertiary)}
-.case dl{margin:28px 0 32px;display:grid;gap:16px}
-.case dl div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px}
-.case dt{font-family:var(--font-display);font-size:15px;font-weight:700}
-.case dd{font-size:16px;color:var(--text-secondary);line-height:1.6;max-width:52ch}
-.case-stills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-@media(max-width:540px){.case-stills:not(:has(figure:nth-child(4))){grid-template-columns:repeat(3,minmax(0,1fr))}}
-.case-stills img{width:100%;height:auto;border-radius:10px}
-.case-stills figcaption{margin-top:8px;font-size:13px;color:var(--text-tertiary);line-height:1.35}
-.camp-sub{font-family:var(--font-display);font-size:24px;font-weight:700;letter-spacing:-.02em;margin-bottom:24px;text-align:center}
-.camp-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
-@media(max-width:1100px){.camp-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:900px){.nav-links{display:none}.case{grid-template-columns:minmax(0,1fr)}.case .camp-item{max-width:340px;margin:0 auto}}
-@media(max-width:540px){.camp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.case dl div{grid-template-columns:minmax(0,1fr);gap:2px}.nav-cta{padding:10px 16px}}
-
-/* ═══════════════════════════════════════════════
-   RESPONSIVE
-   ═══════════════════════════════════════════════ */
-@media(max-width:1024px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}}
-@media(max-width:768px){.nav-links{gap:24px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.card{aspect-ratio:9/13}}
-@media(max-width:540px){.grid{grid-template-columns:1fr;gap:12px}.card{aspect-ratio:9/12}.nav-links{display:none}.contact-meta{flex-direction:column;align-items:center;gap:16px}.tabs{gap:4px}.tab-btn{padding:9px 16px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
 
-<!-- ═══════════════════════════════════════
-     NAV — Updated order
-     ═══════════════════════════════════════ -->
-<nav id="nav">
-  <div class="nav-logo">Tao Le Gia</div>
-  <ul class="nav-links">
-    <li><a href="#campagnes">Campagnes</a></li>
-    <li><a href="#proof">Résultats</a></li>
-    <li><a href="#works">Travaux</a></li>
-    <li><a href="#method">Méthode</a></li>
-    <li><a href="#clipping">Clipping</a></li>
-  </ul>
-  <a href="mailto:tao.legia.pro@gmail.com" class="nav-cta">Me contacter</a>
-</nav>
+<nav><div class="wrap">
+  <strong>Tao Le Gia</strong>
+  <a class="lien" href="#travaux">Travaux</a>
+  <a class="lien" href="#resultats">Résultats</a>
+  <a class="btn dark" href="mailto:tao.legia.pro@gmail.com">Me contacter</a>
+</div></nav>
 
-<!-- ═══════════════════════════════════════
-     HERO — Dark island (unchanged content)
-     ═══════════════════════════════════════ -->
-<section class="hero" id="hero">
-  <div class="hero-video-wall" aria-hidden="true">
-    <div class="hero-video-col"><div class="col-inner">
-      <video autoplay muted loop playsinline preload="metadata"><source src="videos/bradtom.mp4" type="video/mp4"></video>
-      <video autoplay muted loop playsinline preload="metadata"><source src="videos/Stromae.mp4" type="video/mp4"></video>
-      <video autoplay muted loop playsinline preload="metadata"><source src="videos/etienne.mp4" type="video/mp4"></video>
-      <video autoplay muted loop playsinline preload="metadata"><source src="videos/bradtom.mp4" type="video/mp4"></video>
-      <video autoplay muted loop playsinline preload="metadata"><source src="videos/Stromae.mp4" type="video/mp4"></video>
-      <video autoplay muted loop playsinline preload="metadata"><source src="videos/etienne.mp4" type="video/mp4"></video>
-    </div></div>
-    <div class="hero-video-col"><div class="col-inner">
-      <video autoplay muted loop playsinline preload="metadata"><source src="videos/pierreniney.mp4" type="video/mp4"></video>
-      <video autoplay muted loop playsinline preload="metadata"><source src="videos/renaud_dessin.mp4" type="video/mp4"></video>
-      <video autoplay muted loop playsinline preload="metadata"><source src="videos/50Cent.mp4" type="video/mp4"></video>
-      <video autoplay muted loop playsinline preload="metadata"><source src="videos/pierreniney.mp4" type="video/mp4"></video>
-      <video autoplay muted loop playsinline preload="metadata"><source src="videos/renaud_dessin.mp4" type="video/mp4"></video>
-      <video autoplay muted loop playsinline preload="metadata"><source src="videos/50Cent.mp4" type="video/mp4"></video>
-    </div></div>
-    <div class="hero-video-col"><div class="col-inner">
-      <video autoplay muted loop playsinline preload="metadata"><source src="videos/Tron.mp4" type="video/mp4"></video>
-      <video autoplay muted loop playsinline preload="metadata"><source src="videos/ayanakamura.mp4" type="video/mp4"></video>
-      <video autoplay muted loop playsinline preload="metadata"><source src="videos/bozambo.mp4" type="video/mp4"></video>
-      <video autoplay muted loop playsinline preload="metadata"><source src="videos/Tron.mp4" type="video/mp4"></video>
-      <video autoplay muted loop playsinline preload="metadata"><source src="videos/ayanakamura.mp4" type="video/mp4"></video>
-      <video autoplay muted loop playsinline preload="metadata"><source src="videos/bozambo.mp4" type="video/mp4"></video>
-    </div></div>
-    <div class="hero-video-col"><div class="col-inner">
-      <video autoplay muted loop playsinline preload="metadata"><source src="videos/swiftguad.mp4" type="video/mp4"></video>
-      <video autoplay muted loop playsinline preload="metadata"><source src="videos/KIDS.mp4" type="video/mp4"></video>
-      <video autoplay muted loop playsinline preload="metadata"><source src="videos/BradPittInterview.mp4" type="video/mp4"></video>
-      <video autoplay muted loop playsinline preload="metadata"><source src="videos/swiftguad.mp4" type="video/mp4"></video>
-      <video autoplay muted loop playsinline preload="metadata"><source src="videos/KIDS.mp4" type="video/mp4"></video>
-      <video autoplay muted loop playsinline preload="metadata"><source src="videos/BradPittInterview.mp4" type="video/mp4"></video>
-    </div></div>
-    <div class="hero-video-col"><div class="col-inner">
-      <video autoplay muted loop playsinline preload="metadata"><source src="videos/burnaboy.mp4" type="video/mp4"></video>
-      <video autoplay muted loop playsinline preload="metadata"><source src="videos/stgermain_balle.mp4" type="video/mp4"></video>
-      <video autoplay muted loop playsinline preload="metadata"><source src="videos/RenaudAdios.mp4" type="video/mp4"></video>
-      <video autoplay muted loop playsinline preload="metadata"><source src="videos/burnaboy.mp4" type="video/mp4"></video>
-      <video autoplay muted loop playsinline preload="metadata"><source src="videos/stgermain_balle.mp4" type="video/mp4"></video>
-      <video autoplay muted loop playsinline preload="metadata"><source src="videos/RenaudAdios.mp4" type="video/mp4"></video>
-    </div></div>
-  </div>
-  <div class="hero-video-overlay"></div>
-  <div class="hero-label reveal reveal-d1">Créateur vidéo IA & motion</div>
-  <div class="hero-stat-line reveal reveal-d2">
-    <span class="hero-number count-up" data-target="80" data-suffix="">0</span>
-    <span class="hero-suffix">millions de vues</span>
-  </div>
-  <div class="hero-stat-label reveal reveal-d3">En formats courts · TikTok & Instagram</div>
-  <div class="hero-divider reveal reveal-d3"></div>
-  <h1 class="hero-tagline reveal reveal-d4">
-    Je crée des vidéos courtes, motion et IA, <span class="em">pour la musique et le divertissement.</span>
-  </h1>
-  <div class="hero-byline reveal reveal-d4">
-    <span class="hero-byline-name">Tao Le Gia</span>
-    <span class="hero-byline-dot"></span>
-    <span class="hero-byline-location">Paris</span>
-  </div>
-  <a href="#campagnes" class="hero-cta reveal reveal-d5">Voir le travail <span class="arrow">↓</span></a>
-  <div class="hero-availability reveal reveal-d5">
-    <span class="hero-availability-dot"></span>
-    Disponible
-  </div>
-  <div class="scroll-hint"><div class="scroll-line"></div></div>
-</section>
-
-<!-- ═══════════════════════════════════════
-     CAMPAGNES DE SORTIE D'ALBUMS
-     ═══════════════════════════════════════ -->
-<div class="divider"></div>
-
-<section class="camp" id="campagnes">
-  <div class="camp-header">
-    <div class="section-label centered reveal">Campagnes</div>
-    <h2 class="reveal reveal-d1">Campagnes de sortie d'albums</h2>
-    <p class="reveal reveal-d2">En 2026, une vingtaine de vidéos commandées par Warner Music France pour des rééditions, des best of et du merchandising.</p>
-  </div>
-  <article class="case">
-    <button type="button" class="camp-item" aria-label="Voir la vidéo Doc Gynéco" data-title="Doc Gynéco" data-videos="campagnes/doc-gyneco.mp4;">
-      <span class="camp-media"><img src="campagnes/doc-gyneco.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/doc-gyneco-apercu.mp4" aria-hidden="true" tabindex="-1"></video><span class="case-play">Voir la vidéo</span></span>
-    </button>
-    <div class="case-body">
-      <h3>Doc Gynéco</h3>
-      <p class="case-sub">Première Consultation, 30 ans</p>
-      <dl><div><dt>Demande</dt><dd>Annoncer la réédition de l’album en picture disc.</dd></div><div><dt>Idée</dt><dd>Faire revivre la chambre de la pochette, avec des personnages à grosse tête qui se succèdent jusqu’à l’arrivée du disque.</dd></div><div><dt>Mon rôle</dt><dd>Tout, du concept au montage.</dd></div><div><dt>Fabrication</dt><dd>Chambre recréée en IA, puis les personnages, animation sous Seedance, montage.</dd></div></dl>
-      <div class="case-stills"><figure><img src="campagnes/doc-gyneco-1.jpg" alt="" loading="lazy" width="360" height="640"><figcaption>Les personnages</figcaption></figure><figure><img src="campagnes/doc-gyneco-2.jpg" alt="" loading="lazy" width="360" height="640"><figcaption>La mise en scène</figcaption></figure><figure><img src="campagnes/doc-gyneco-3.jpg" alt="" loading="lazy" width="360" height="640"><figcaption>Le titre</figcaption></figure><figure><img src="campagnes/doc-gyneco-4.jpg" alt="" loading="lazy" width="360" height="640"><figcaption>Le disque</figcaption></figure></div>
-    </div>
-  </article>
-  <article class="case">
-    <button type="button" class="camp-item" aria-label="Voir les 3 vidéos IAM" data-title="IAM" data-videos="campagnes/iam-spot.mp4;Précommande|campagnes/iam-demain.mp4;Sortie demain|campagnes/iam-disponible.mp4;Disponible">
-      <span class="camp-media"><img src="campagnes/iam-spot.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/iam-spot-apercu.mp4" aria-hidden="true" tabindex="-1"></video><span class="camp-count">3 vidéos</span><span class="case-play">Voir les 3 vidéos</span></span>
-    </button>
-    <div class="case-body">
-      <h3>IAM</h3>
-      <p class="case-sub">Hors Norme, best of 1991–2026</p>
-      <dl><div><dt>Demande</dt><dd>Accompagner la sortie du best of, de la précommande au jour J.</dd></div><div><dt>Idée</dt><dd>Animer l’univers de la pochette et le décliner en trois vidéos, une par étape.</dd></div><div><dt>Mon rôle</dt><dd>Animation, habillage et montage des trois vidéos.</dd></div></dl>
-      <div class="case-stills"><figure><img src="campagnes/iam-1.jpg" alt="" loading="lazy" width="360" height="640"><figcaption>Précommande</figcaption></figure><figure><img src="campagnes/iam-2.jpg" alt="" loading="lazy" width="360" height="640"><figcaption>La veille</figcaption></figure><figure><img src="campagnes/iam-3.jpg" alt="" loading="lazy" width="360" height="640"><figcaption>Le jour J</figcaption></figure></div>
-    </div>
-  </article>
-  <h3 class="camp-sub">Autres campagnes</h3>
-  <div class="camp-grid">
-    <button type="button" class="camp-item" data-title="Diam’s" data-videos="campagnes/diams.mp4;">
-      <span class="camp-media"><img src="campagnes/diams.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/diams-apercu.mp4" aria-hidden="true" tabindex="-1"></video></span>
-      <span class="camp-name">Diam’s</span>
-      <span class="camp-desc">Dans ma bulle, 20 ans, vinyle et merchandising</span>
-    </button>
-    <button type="button" class="camp-item" data-title="Hostile Hip Hop" data-videos="campagnes/hostile.mp4;">
-      <span class="camp-media"><img src="campagnes/hostile.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/hostile-apercu.mp4" aria-hidden="true" tabindex="-1"></video></span>
-      <span class="camp-name">Hostile Hip Hop</span>
-      <span class="camp-desc">La compilation, 30 ans, picture disc</span>
-    </button>
-    <button type="button" class="camp-item" data-title="Rohff" data-videos="campagnes/rohff.mp4;">
-      <span class="camp-media"><img src="campagnes/rohff.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/rohff-apercu.mp4" aria-hidden="true" tabindex="-1"></video></span>
-      <span class="camp-name">Rohff</span>
-      <span class="camp-desc">La Vie avant la mort, 25 ans, vinyle</span>
-    </button>
-    <button type="button" class="camp-item" data-title="Téléphone" data-videos="campagnes/telephone-rappels.mp4;Rappels|campagnes/telephone-couleur.mp4;Vinyles couleur">
-      <span class="camp-media"><img src="campagnes/telephone-rappels.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/telephone-rappels-apercu.mp4" aria-hidden="true" tabindex="-1"></video><span class="camp-count">2 vidéos</span></span>
-      <span class="camp-name">Téléphone</span>
-      <span class="camp-desc">Rappels et albums studio en vinyle couleur</span>
-    </button>
-    <button type="button" class="camp-item" data-title="Gilbert Bécaud" data-videos="campagnes/becaud.mp4;">
-      <span class="camp-media"><img src="campagnes/becaud.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/becaud-apercu.mp4" aria-hidden="true" tabindex="-1"></video></span>
-      <span class="camp-name">Gilbert Bécaud</span>
-      <span class="camp-desc">La vie c’est comme une bande dessinée, inédit</span>
-    </button>
-    <button type="button" class="camp-item" data-title="Véronique Sanson" data-videos="campagnes/sanson.mp4;">
-      <span class="camp-media"><img src="campagnes/sanson.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/sanson-apercu.mp4" aria-hidden="true" tabindex="-1"></video></span>
-      <span class="camp-name">Véronique Sanson</span>
-      <span class="camp-desc">Vancouver, 50 ans, éditions vinyle</span>
-    </button>
-  </div>
-  <p class="camp-others">Et aussi <strong>Michel Polnareff, MC Solaar, Sheila, Jeanne Mas et Yann Tiersen</strong>.</p>
-</section>
-
-<dialog class="lb" id="lightbox" aria-labelledby="lbTitle">
-  <div class="lb-inner">
-    <div class="lb-head"><span class="lb-title" id="lbTitle"></span><button type="button" id="lbClose">Fermer</button></div>
-    <video id="lbVideo" controls playsinline></video>
-    <div class="lb-parts" id="lbParts"></div>
-  </div>
-</dialog>
-
-<!-- ═══════════════════════════════════════
-     1. TRAVAUX — Now first after hero
-     ═══════════════════════════════════════ -->
-<div class="divider"></div>
-
-<!-- PROOF 1 — Bangrzfr -->
-<section class="proof" id="proof">
-  <div class="section-label reveal">Résultats</div>
-  <div class="proof-shell reveal">
-    <div class="proof-top">
-      <div class="proof-narrative">
-        <div class="proof-badge"><span class="proof-badge-dot"></span>3 mois de mission</div>
-        <h2 class="proof-title reveal reveal-d1">Bangrzfr <span class="thin">× Warner Music France</span></h2>
-        <p class="proof-context reveal reveal-d2">Relancer la présence TikTok d'un média musical majeur. Carte blanche pour créer des contenus originaux pensés pour la plateforme, en parallèle des reposts Instagram.</p>
-      </div>
-      <div class="proof-hero-metric reveal reveal-d3">
-        <div class="proof-hero-number"><span class="count-up" data-target="10.2" data-suffix="M" data-decimals="1">0</span></div>
-        <div class="proof-hero-unit">Vues cumulées</div>
-      </div>
-    </div>
-    <div class="proof-metrics stagger-group reveal">
-      <div class="metric stagger-child"><div class="metric-kicker">Croissance</div><div class="metric-number"><span class="count-up" data-target="30" data-prefix="+" data-suffix="k">0</span></div><div class="metric-label">Nouveaux abonnés</div></div>
-      <div class="metric stagger-child"><div class="metric-kicker">Volume</div><div class="metric-number"><span class="count-up" data-target="40">0</span></div><div class="metric-label">Créations originales</div></div>
-      <div class="metric stagger-child"><div class="metric-kicker">Impact</div><div class="metric-number"><span class="count-up" data-target="20" data-prefix="×">0</span></div><div class="metric-label">Vs reposts Instagram</div></div>
-    </div>
-    <div class="proof-compare reveal" id="proofCompare">
-      <div class="compare-label">Performance comparée</div>
-      <div class="compare-row">
-        <div class="compare-bar compare-bar--dim"><span class="compare-bar-label">103 Reposts</span><div class="compare-bar-track"><div class="compare-bar-fill" data-width="5"></div></div><span class="compare-bar-value">1.1M</span></div>
-        <div class="compare-bar compare-bar--bright"><span class="compare-bar-label">40 Originaux</span><div class="compare-bar-track"><div class="compare-bar-fill" data-width="100"></div></div><span class="compare-bar-value">10.2M</span></div>
-      </div>
-    </div>
-    <div class="proof-insight reveal">
-      <svg class="proof-insight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
-      <p>Le contenu natif, <strong>pensé pour la plateforme</strong>, surpasse systématiquement le recyclage. Moins de volume, <strong>20× plus d'impact</strong>.</p>
+<main>
+<header class="hero"><div class="wrap">
+  <div>
+    <h1>Je donne vie aux pochettes d’albums.</h1>
+    <p>Vidéos courtes en motion et IA. En 2026, une vingtaine pour <b>Warner Music France</b>&nbsp;: Doc Gynéco, IAM, Diam’s, Rohff…</p>
+    <div class="actions">
+      <button type="button" class="btn dark" data-titre="Doc Gynéco" data-videos="campagnes/doc-gyneco.mp4">Voir Doc Gynéco avec le son</button>
+      <a class="btn light" href="#travaux">Tous les travaux</a>
     </div>
   </div>
-</section>
+  <video class="demo" id="demo" poster="campagnes/demo.jpg" src="campagnes/demo.mp4" autoplay muted loop playsinline aria-label="Bande démo : extraits de campagnes d’albums"></video>
+</div></header>
 
-<!-- PROOF 2 — Sevenandseries -->
-<section class="proof-2" id="proof2">
-  <div class="proof-shell reveal">
-    <div class="proof-top">
-      <div class="proof-narrative">
-        <div class="proof-badge"><span class="proof-badge-dot"></span>Projet personnel · 12 mois</div>
-        <h2 class="proof-title reveal reveal-d1">@sevenandseries</h2>
-        <p class="proof-context reveal reveal-d2">Compte Instagram cinéma lancé de zéro. Direction éditoriale, création de contenus, branding, traduction. La quasi-totalité de la croissance est organique. Seul investissement publicitaire : 500€ sur l'ensemble du projet, avec un coût par abonné très performant.</p>
-      </div>
-      <div class="proof-hero-metric reveal reveal-d3">
-        <div class="proof-hero-number"><span class="count-up" data-target="50" data-suffix="M+">0</span></div>
-        <div class="proof-hero-unit">Vues en 12 mois</div>
-      </div>
-    </div>
-    <div class="proof-metrics stagger-group reveal">
-      <div class="metric stagger-child"><div class="metric-kicker">Audience</div><div class="metric-number"><span class="count-up" data-target="76" data-suffix="k">0</span></div><div class="metric-label">Abonnés</div></div>
-      <div class="metric stagger-child"><div class="metric-kicker">Budget pub</div><div class="metric-number"><span class="count-up" data-target="500" data-suffix="€">0</span></div><div class="metric-label">CPA très faible</div></div>
-      <div class="metric stagger-child"><div class="metric-kicker">Croissance</div><div class="metric-number">95%+</div><div class="metric-label">Organique</div></div>
-    </div>
-    <div class="proof-insight reveal">
-      <svg class="proof-insight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.58-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.39a4.493 4.493 0 00-1.757 4.306 4.493 4.493 0 004.306-1.758M16.5 9a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/></svg>
-      <p>500€ de budget pub pour 76k abonnés et 50M de vues. Le bon contenu réduit le coût d'acquisition, les ads amplifient ce qui performe déjà.</p>
+<section class="phare" id="travaux"><div class="wrap">
+  <button type="button" class="tuile" aria-label="Voir la vidéo Doc Gynéco" data-titre="Doc Gynéco" data-videos="campagnes/doc-gyneco.mp4">
+    <span class="media"><img src="campagnes/doc-gyneco.jpg" alt="" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/doc-gyneco-apercu.mp4"></video></span>
+  </button>
+  <div>
+    <h2>Doc Gynéco, 30 ans de Première Consultation</h2>
+    <p>J’ai tout fait, de l’idée au montage : la chambre de la pochette recréée en IA, les personnages, puis l’animation sous Seedance.</p>
+    <button type="button" class="btn dark" data-titre="Doc Gynéco" data-videos="campagnes/doc-gyneco.mp4">Voir la vidéo</button>
+    <div class="etapes">
+      <img src="campagnes/doc-gyneco-1.jpg" alt="Personnage à grosse tête dans la chambre" loading="lazy" width="360" height="640">
+      <img src="campagnes/doc-gyneco-2.jpg" alt="Deux personnages mis en scène" loading="lazy" width="360" height="640">
+      <img src="campagnes/doc-gyneco-3.jpg" alt="Apparition du titre Première Consultation" loading="lazy" width="360" height="640">
+      <img src="campagnes/doc-gyneco-4.jpg" alt="Présentation du picture disc" loading="lazy" width="360" height="640">
     </div>
   </div>
-</section>
+</div></section>
 
-<div class="divider"></div>
-
-<section class="works" id="works">
-  <div class="works-header">
-    <div class="section-label centered reveal">Travaux</div>
-    <p class="reveal reveal-d1">Chaque contenu est un format court pensé pour performer.</p>
+<section class="campagnes"><div class="wrap">
+  <h2>D’autres sorties d’albums</h2>
+  <div class="grille">
+    <button type="button" class="tuile" data-titre="IAM" data-videos="campagnes/iam-spot.mp4;Précommande|campagnes/iam-demain.mp4;Sortie demain|campagnes/iam-disponible.mp4;Disponible"><span class="media"><img src="campagnes/iam-spot.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/iam-spot-apercu.mp4"></video><span class="nb">3 vidéos</span></span><span class="nom">IAM</span><span class="info">Hors Norme, campagne en 3 vidéos</span></button>
+    <button type="button" class="tuile" data-titre="Diam’s" data-videos="campagnes/diams.mp4"><span class="media"><img src="campagnes/diams.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/diams-apercu.mp4"></video></span><span class="nom">Diam’s</span><span class="info">Dans ma bulle, 20 ans</span></button>
+    <button type="button" class="tuile" data-titre="Rohff" data-videos="campagnes/rohff.mp4"><span class="media"><img src="campagnes/rohff.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/rohff-apercu.mp4"></video></span><span class="nom">Rohff</span><span class="info">La Vie avant la mort, 25 ans</span></button>
+    <button type="button" class="tuile" data-titre="Hostile Hip Hop" data-videos="campagnes/hostile.mp4"><span class="media"><img src="campagnes/hostile.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/hostile-apercu.mp4"></video></span><span class="nom">Hostile Hip Hop</span><span class="info">La compilation, 30 ans</span></button>
+    <button type="button" class="tuile" data-titre="Renaud" data-videos="campagnes/renaud.mp4"><span class="media"><img src="campagnes/renaud.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/renaud-apercu.mp4"></video></span><span class="nom">Renaud</span><span class="info">Pochette animée, 236&nbsp;000&nbsp;vues</span></button>
+    <button type="button" class="tuile" data-titre="Véronique Sanson" data-videos="campagnes/sanson.mp4"><span class="media"><img src="campagnes/sanson.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/sanson-apercu.mp4"></video></span><span class="nom">Véronique Sanson</span><span class="info">Vancouver, 50 ans</span></button>
+    <button type="button" class="tuile" data-titre="Téléphone" data-videos="campagnes/telephone-rappels.mp4;Rappels|campagnes/telephone-couleur.mp4;Vinyles couleur"><span class="media"><img src="campagnes/telephone-rappels.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/telephone-rappels-apercu.mp4"></video><span class="nb">2 vidéos</span></span><span class="nom">Téléphone</span><span class="info">Rappels et vinyles couleur</span></button>
+    <button type="button" class="tuile" data-titre="Gilbert Bécaud" data-videos="campagnes/becaud.mp4"><span class="media"><img src="campagnes/becaud.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/becaud-apercu.mp4"></video></span><span class="nom">Gilbert Bécaud</span><span class="info">Titre inédit</span></button>
   </div>
-  <div class="tabs reveal">
-    <button class="tab-btn active" data-panel="selection">Sélection<span class="tab-count">6</span></button>
-    <button class="tab-btn" data-panel="edits">Edits<span class="tab-count">9</span></button>
-    <button class="tab-btn" data-panel="animation">Animation & IA<span class="tab-count">9</span></button>
+</div></section>
+
+<section class="resultats" id="resultats"><div class="wrap">
+  <div class="chiffres">
+    <div><b>10,2 M</b><p>de vues en 3 mois sur TikTok avec 40 vidéos pour Bangrz, le média musical de Warner Music France.</p></div>
+    <div><b>76 000</b><p>abonnés en un an pour @sevenandseries, le média cinéma que j’ai lancé de zéro sur Instagram.</p></div>
   </div>
-
-  <!-- PANEL: SELECTION -->
-  <div class="cat-panel active is-entering" id="panel-selection" data-limit="6">
-    <div class="grid">
-      <div class="card"><video class="card-video" autoplay muted loop playsinline preload="metadata"><source src="videos/bradtom.mp4" type="video/mp4"></video><div class="card-gradient"></div><a href="https://www.instagram.com/p/DLdGhehiI0s/" target="_blank" class="card-ext">↗</a><div class="card-content"><div class="card-cat">Edit · Sevenandseries</div><div class="card-title">Brad Pitt & Tom Cruise</div><div class="card-stats"><span class="card-stat"><b>8.9M</b> vues</span></div></div></div>
-      <div class="card"><video class="card-video" autoplay muted loop playsinline preload="metadata"><source src="videos/pierreniney.mp4" type="video/mp4"></video><div class="card-gradient"></div><a href="https://www.instagram.com/reel/DCj5rqcC4AK/" target="_blank" class="card-ext">↗</a><div class="card-content"><div class="card-cat">Edit · Sevenandseries</div><div class="card-title">Pierre Niney, Le Comte De Monte-Cristo</div><div class="card-stats"><span class="card-stat"><b>453k</b> vues</span></div></div></div>
-      <div class="card"><video class="card-video" autoplay muted loop playsinline preload="metadata"><source src="videos/burnaboy.mp4" type="video/mp4"></video><div class="card-gradient"></div><a href="https://www.tiktok.com/@bangrzfr/video/7372594849746390304?lang=fr" target="_blank" class="card-ext">↗</a><div class="card-content"><div class="card-cat">Activation · Bangrzfr</div><div class="card-title">Burna Boy</div><div class="card-stats"><span class="card-stat"><b>25.7k</b> vues</span></div></div></div>
-      <div class="card"><video class="card-video" autoplay muted loop playsinline preload="metadata"><source src="videos/swiftguad.mp4" type="video/mp4"></video><div class="card-gradient"></div><a href="https://www.youtube.com/watch?v=khQJB-26yi8" target="_blank" class="card-ext">↗</a><div class="card-content"><div class="card-cat">Clip · Réalisateur</div><div class="card-title">Swift Guad, Petit Monstre</div><div class="card-stats"><span class="card-stat"><b>1.1M</b> vues</span></div></div></div>
-      <div class="card"><video class="card-video" autoplay muted loop playsinline preload="metadata"><source src="videos/ayanakamura.mp4" type="video/mp4"></video><div class="card-gradient"></div><a href="https://www.tiktok.com/@bangrzfr/video/7349234439219694880?lang=fr" target="_blank" class="card-ext">↗</a><div class="card-content"><div class="card-cat">Activation · Bangrzfr</div><div class="card-title">Aya Nakamura, Hype ft. Ayra Starr</div><div class="card-stats"><span class="card-stat"><b>153.2k</b> vues</span></div></div></div>
-      <div class="card"><video class="card-video" autoplay muted loop playsinline preload="metadata"><source src="videos/Jour1Ardentes.mp4" type="video/mp4"></video><div class="card-gradient"></div><a href="https://www.instagram.com/reel/C9XBdTVI8qF/" target="_blank" class="card-ext">↗</a><div class="card-content"><div class="card-cat">Événement · Bangrzfr</div><div class="card-title">Les Ardentes, Recap Jour 1</div><div class="card-stats"><span class="card-stat"><b>34.7k</b> vues</span></div></div></div>
-    </div>
-    <div class="show-more-wrap"><button class="show-more-btn"><span class="btn-label">Voir plus</span><span class="btn-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span></button></div>
+  <div class="vues">
+    <a class="tuile" href="https://www.instagram.com/p/DLdGhehiI0s/" target="_blank" rel="noopener"><span class="media"><img src="campagnes/vues-brad.jpg" alt="" loading="lazy" width="640" height="800"><video muted loop playsinline preload="none" data-src="campagnes/vues-brad-apercu.mp4"></video></span><span class="nom">8,9 M de vues</span><span class="info">Brad Pitt et Tom Cruise, edit</span></a>
+    <a class="tuile" href="https://www.instagram.com/reel/DIT4eY6NER_/" target="_blank" rel="noopener"><span class="media"><img src="campagnes/vues-tron.jpg" alt="" loading="lazy" width="640" height="800"><video muted loop playsinline preload="none" data-src="campagnes/vues-tron-apercu.mp4"></video></span><span class="nom">3,3 M de vues</span><span class="info">Tron de 1982 à 2025, edit</span></a>
+    <a class="tuile" href="https://www.youtube.com/watch?v=khQJB-26yi8" target="_blank" rel="noopener"><span class="media"><img src="campagnes/vues-swift.jpg" alt="" loading="lazy" width="640" height="800"><video muted loop playsinline preload="none" data-src="campagnes/vues-swift-apercu.mp4"></video></span><span class="nom">1,1 M de vues</span><span class="info">Swift Guad, clip que j’ai réalisé</span></a>
   </div>
+</div></section>
 
-  <!-- PANEL: EDITS -->
-  <div class="cat-panel" id="panel-edits" data-limit="6">
-    <div class="grid">
-      <div class="card"><video class="card-video" autoplay muted loop playsinline preload="metadata"><source src="videos/Tron.mp4" type="video/mp4"></video><div class="card-gradient"></div><a href="https://www.instagram.com/reel/DIT4eY6NER_/" target="_blank" class="card-ext">↗</a><div class="card-content"><div class="card-cat">Edit · Sevenandseries</div><div class="card-title">Tron (1982–2025)</div><div class="card-stats"><span class="card-stat"><b>3.3M</b></span></div></div></div>
-      <div class="card"><video class="card-video" autoplay muted loop playsinline preload="metadata"><source src="videos/BradPittInterview.mp4" type="video/mp4"></video><div class="card-gradient"></div><a href="https://www.instagram.com/reel/DLU6lTVibwT/" target="_blank" class="card-ext">↗</a><div class="card-content"><div class="card-cat">Edit · Sevenandseries</div><div class="card-title">Brad Pitt, Interview</div><div class="card-stats"><span class="card-stat"><b>492k</b> vues</span></div></div></div>
-      <div class="card"><video class="card-video" autoplay muted loop playsinline preload="metadata"><source src="videos/neuf_films.mp4" type="video/mp4"></video><div class="card-gradient"></div><a href="https://www.instagram.com/p/C-tzXFEopI8/?img_index=1" target="_blank" class="card-ext">↗</a><div class="card-content"><div class="card-cat">Edit · Sevenandseries</div><div class="card-title">9 Films incontournables des années 80</div><div class="card-stats"><span class="card-stat"><b>181k</b></span></div></div></div>
-      <div class="card"><video class="card-video" autoplay muted loop playsinline preload="metadata"><source src="videos/AlbumEminem_50Cent.mp4" type="video/mp4"></video><div class="card-gradient"></div><a href="https://www.tiktok.com/@bangrzfr/video/7348518653777743136?lang=fr" target="_blank" class="card-ext">↗</a><div class="card-content"><div class="card-cat">Edit · Bangrzfr</div><div class="card-title">Album Eminem</div><div class="card-stats"><span class="card-stat"><b>1.9M</b></span></div></div></div>
-      <div class="card"><video class="card-video" autoplay muted loop playsinline preload="metadata"><source src="videos/50Cent.mp4" type="video/mp4"></video><div class="card-gradient"></div><a href="https://www.tiktok.com/@bangrzfr/video/7354486864608382241?lang=fr" target="_blank" class="card-ext">↗</a><div class="card-content"><div class="card-cat">Edit · Bangrzfr</div><div class="card-title">50 Cent, Prank</div><div class="card-stats"><span class="card-stat"><b>3.3M</b></span></div></div></div>
-      <div class="card"><video class="card-video" autoplay muted loop playsinline preload="metadata"><source src="videos/Stromae.mp4" type="video/mp4"></video><div class="card-gradient"></div><a href="https://www.instagram.com/reel/DCw9pDyCluZ/" target="_blank" class="card-ext">↗</a><div class="card-content"><div class="card-cat">Lyrics · Sevenandseries</div><div class="card-title">Stromae & Pomme, Ma Meilleure Ennemie</div><div class="card-stats"><span class="card-stat"><b>882k</b></span></div></div></div>
-      <div class="card"><video class="card-video" autoplay muted loop playsinline preload="metadata"><source src="videos/DenzelInterview.mp4" type="video/mp4"></video><div class="card-gradient"></div><a href="https://www.instagram.com/reel/DCw9pDyCluZ/" target="_blank" class="card-ext">↗</a><div class="card-content"><div class="card-cat">Interview · Sevenandseries</div><div class="card-title">Denzel Washington, Gladiator II</div><div class="card-stats"><span class="card-stat"><b>11k</b></span></div></div></div>
-      <div class="card"><video class="card-video" autoplay muted loop playsinline preload="metadata"><source src="videos/InterviewFave.mp4" type="video/mp4"></video><div class="card-gradient"></div><a href="https://www.instagram.com/reel/DCw9pDyCluZ/" target="_blank" class="card-ext">↗</a><div class="card-content"><div class="card-cat">Interview · Bangrzfr</div><div class="card-title">Fave, Les Ardentes</div><div class="card-stats"><span class="card-stat"><b>26.2k</b></span></div></div></div>
-      <div class="card"><video class="card-video" autoplay muted loop playsinline preload="metadata"><source src="videos/ViggoMortensenInterviews.mp4" type="video/mp4"></video><div class="card-gradient"></div><a href="https://www.instagram.com/reel/DJKMJnJC76q/" target="_blank" class="card-ext">↗</a><div class="card-content"><div class="card-cat">Interview · Sevenandseries</div><div class="card-title">Viggo Mortensen</div><div class="card-stats"><span class="card-stat"><b>9k</b></span></div></div></div>
-    </div>
-    <div class="show-more-wrap"><button class="show-more-btn"><span class="btn-label">Voir plus</span><span class="btn-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span></button></div>
-  </div>
+<section class="contact" id="contact"><div class="wrap">
+  <h2>Une sortie à préparer ?</h2>
+  <p>Je suis basé à Paris, disponible en freelance ou en CDI.</p>
+  <a class="mail" href="mailto:tao.legia.pro@gmail.com">tao.legia.pro@gmail.com</a>
+</div></section>
+</main>
+<footer><div class="wrap">© 2026 Tao Le Gia · <a href="https://www.instagram.com/sevenandseries/" target="_blank" rel="noopener">@sevenandseries</a></div></footer>
 
-  <!-- PANEL: ANIMATION & IA -->
-  <div class="cat-panel" id="panel-animation" data-limit="6">
-    <div class="grid">
-      <div class="card"><video class="card-video" autoplay muted loop playsinline preload="metadata"><source src="videos/etienne.mp4" type="video/mp4"></video><div class="card-gradient"></div><a href="https://www.instagram.com/p/DO0sdpODsce/" target="_blank" class="card-ext">↗</a><div class="card-content"><div class="card-cat">Animation · Clip</div><div class="card-title">Etienne Daho, Animation Pochette</div><div class="card-stats"><span class="card-stat"><b>150k</b></span></div></div></div>
-      <div class="card"><video class="card-video" autoplay muted loop playsinline preload="metadata"><source src="videos/bozambo.mp4" type="video/mp4"></video><div class="card-gradient"></div><a href="https://www.instagram.com/p/DRCUh-SCGwW/" target="_blank" class="card-ext">↗</a><div class="card-content"><div class="card-cat">Animation pochette</div><div class="card-title">St Germain, Animation Pochette</div><div class="card-stats"><span class="card-stat"><b>10.6k</b></span></div></div></div>
-      <div class="card"><video class="card-video" autoplay muted loop playsinline preload="metadata"><source src="videos/KIDS.mp4" type="video/mp4"></video><div class="card-gradient"></div><a href="https://www.instagram.com/p/DRT3LrAjUzT/" target="_blank" class="card-ext">↗</a><div class="card-content"><div class="card-cat">Animation pochette</div><div class="card-title">Kids United, Animation Pochette</div><div class="card-stats"><span class="card-stat"><b>42.2k</b></span></div></div></div>
-      <div class="card"><video class="card-video" autoplay muted loop playsinline preload="metadata"><source src="videos/renaud_dessin.mp4" type="video/mp4"></video><div class="card-gradient"></div><a href="https://www.instagram.com/p/DR4vVQ9AjRa/" target="_blank" class="card-ext">↗</a><div class="card-content"><div class="card-cat">Animation & IA</div><div class="card-title">Renaud, Animation Pochette</div><div class="card-stats"><span class="card-stat"><b>236k</b></span></div></div></div>
-      <div class="card"><video class="card-video" autoplay muted loop playsinline preload="metadata"><source src="videos/marron.mp4" type="video/mp4"></video><div class="card-gradient"></div><div class="card-content"><div class="card-cat">Animation & IA</div><div class="card-title">Studio Monotype, Design & Animation</div><div class="card-stats"><span class="card-stat"><b>3.8k</b></span></div></div></div>
-      <div class="card"><video class="card-video" autoplay muted loop playsinline preload="metadata"><source src="videos/stgermain_balle.mp4" type="video/mp4"></video><div class="card-gradient"></div><a href="https://www.instagram.com/p/DSZzjv6jAUk/" target="_blank" class="card-ext">↗</a><div class="card-content"><div class="card-cat">Animation pochette</div><div class="card-title">St Germain, Pochette animée</div><div class="card-stats"><span class="card-stat"><b>15.2k</b></span></div></div></div>
-      <div class="card"><video class="card-video" autoplay muted loop playsinline preload="metadata"><source src="videos/RenaudAdios.mp4" type="video/mp4"></video><div class="card-gradient"></div><a href="https://www.youtube.com/watch?v=8TUU8mll-68" target="_blank" class="card-ext">↗</a><div class="card-content"><div class="card-cat">Animation & IA</div><div class="card-title">Renaud, Animation Pochette</div><div class="card-stats"><span class="card-stat"><b>28k</b></span></div></div></div>
-      <div class="card"><video class="card-video" autoplay muted loop playsinline preload="metadata"><source src="videos/vert.mp4" type="video/mp4"></video><div class="card-gradient"></div><div class="card-content"><div class="card-cat">Animation</div><div class="card-title">Studio Monotype, Design & Animation</div><div class="card-stats"><span class="card-stat"><b>2k</b></span></div></div></div>
-      <div class="card"><video class="card-video" autoplay muted loop playsinline preload="metadata"><source src="videos/silver_surfeur.mp4" type="video/mp4"></video><div class="card-gradient"></div><a href="https://www.instagram.com/p/DNCy2l6iNIM/" target="_blank" class="card-ext">↗</a><div class="card-content"><div class="card-cat">Animation</div><div class="card-title">Silver Surfer, Design & Animation</div><div class="card-stats"><span class="card-stat"><b>—</b></span></div></div></div>
-    </div>
-    <div class="show-more-wrap"><button class="show-more-btn"><span class="btn-label">Voir plus</span><span class="btn-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span></button></div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- ═══════════════════════════════════════
-     3. MÉTHODE
-     ═══════════════════════════════════════ -->
-<section class="method" id="method">
-  <div class="method-header">
-    <div class="section-label centered reveal">Approche</div>
-    <h2 class="reveal reveal-d1">Un système, pas un coup de chance.</h2>
-    <p class="reveal reveal-d2">Chaque contenu viral est le résultat d'un processus rigoureux.</p>
-  </div>
-  <div class="mc-timeline reveal reveal-d2">
-    <div class="mc-node">
-      <div class="mc-node-phase">Phase 01 · Avant de créer</div>
-      <h3 class="mc-node-title">Comprendre ce qui fonctionne pour vous</h3>
-      <p class="mc-node-desc">Audit de vos contenus, de votre audience et de vos concurrents. Je cartographie les formats qui performent, les hooks qui retiennent, et les angles morts que personne n'exploite.</p>
-      <div class="mc-node-tags"><span class="mc-tag">Audit contenus</span><span class="mc-tag">Analyse concurrence</span><span class="mc-tag">Data rétention</span></div>
-    </div>
-    <div class="mc-node">
-      <div class="mc-node-phase">Phase 02 · Création</div>
-      <h3 class="mc-node-title">Arrêter le scroll en 3 secondes</h3>
-      <p class="mc-node-desc">Hook, écriture, direction artistique, montage. Chaque contenu est calibré pour capter immédiatement et retenir jusqu'à la fin. Le format est natif, pas recyclé.</p>
-      <div class="mc-node-tags"><span class="mc-tag">Hooks</span><span class="mc-tag">Montage</span><span class="mc-tag">Direction artistique</span><span class="mc-tag">Contenus natifs</span></div>
-    </div>
-    <div class="mc-node">
-      <div class="mc-node-phase">Phase 03 · Post-publication</div>
-      <h3 class="mc-node-title">Chaque post nourrit le suivant</h3>
-      <p class="mc-node-desc">Analyse des rétentions seconde par seconde, des partages, des saves. Les données du post N alimentent la stratégie du post N+1. C'est un cycle, pas une to-do list.</p>
-      <div class="mc-node-tags"><span class="mc-tag">Rétention / sec</span><span class="mc-tag">Partages</span><span class="mc-tag">Itération</span></div>
-    </div>
-    <div class="mc-result"><p><strong>Résultat :</strong> un système où chaque contenu est meilleur que le précédent. Pas de viralité accidentelle. Une progression mesurable.</p></div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- ═══════════════════════════════════════
-     4. CLIPPING STRATEGY
-     ═══════════════════════════════════════ -->
-<section class="clipping" id="clipping">
-  <div class="clipping-header">
-    <div class="section-label centered reveal">Clipping Strategy</div>
-    <h2 class="reveal reveal-d1">Transformer vos contenus longs<br><span class="thin">en formats viraux.</span></h2>
-    <p class="reveal reveal-d2">Vos interviews, podcasts et émissions contiennent des dizaines de moments forts. Mon travail : les identifier, les transformer, et les amplifier.</p>
-  </div>
-
-  <div class="clip-problem stagger-group reveal">
-    <div class="clip-problem-card stagger-child">
-      <div class="clip-problem-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 9v4m0 4h.01M3.6 9h16.8M5.8 3h12.4a2 2 0 011.98 1.72l1.6 12.8A2 2 0 0119.8 19.5H4.2a2 2 0 01-1.98-1.98l1.6-12.8A2 2 0 015.8 3z"/></svg></div>
-      <div class="clip-problem-kicker">Le problème</div>
-      <h3 class="clip-problem-title">Des heures de contenu, sous-exploitées</h3>
-      <p class="clip-problem-text">Les médias, podcasts et labels produisent des heures de contenu long chaque semaine. Mais moins de 5% est reformaté pour les réseaux sociaux. Un potentiel de visibilité massive reste inexploité.</p>
-    </div>
-    <div class="clip-problem-card stagger-child">
-      <div class="clip-problem-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
-      <div class="clip-problem-kicker">L'opportunité</div>
-      <h3 class="clip-problem-title">Le clipping change la donne</h3>
-      <p class="clip-problem-text">Chaque interview, chaque émission contient des moments forts prêts à performer seuls. Le clipping transforme un contenu long en une machine à visibilité sur TikTok, Instagram et YouTube Shorts.</p>
-    </div>
-  </div>
-
-  <div class="clip-flow reveal">
-    <div class="clip-flow-inner">
-      <div class="clip-flow-label">Le pipeline de clipping</div>
-      <div class="clip-flow-steps">
-        <div class="clip-flow-step"><div class="clip-flow-dot"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="5 3 19 12 5 21 5 3"/></svg></div><div class="clip-flow-step-title">Contenu long</div><div class="clip-flow-step-desc">Interview, podcast, live, conférence</div></div>
-        <div class="clip-flow-step"><div class="clip-flow-dot"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div><div class="clip-flow-step-title">Moments forts</div><div class="clip-flow-step-desc">Punchlines, émotions, révélations</div></div>
-        <div class="clip-flow-step"><div class="clip-flow-dot"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="2"/><path d="M7 2v20M17 2v20M2 12h20"/></svg></div><div class="clip-flow-step-title">Formats courts</div><div class="clip-flow-step-desc">Montage natif, hooks, sous-titres</div></div>
-        <div class="clip-flow-step"><div class="clip-flow-dot"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><div class="clip-flow-step-title">Viralité</div><div class="clip-flow-step-desc">Distribution multi-plateforme</div></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="clip-process reveal">
-    <div class="clip-process-label">Méthode en 3 phases</div>
-    <div class="clip-process-grid stagger-group">
-      <div class="clip-step stagger-child"><div class="clip-step-number">01</div><h3 class="clip-step-title">Identifier</h3><p class="clip-step-desc">Visionnage intégral. Repérage des moments à fort potentiel viral : émotion, punchline, tension, révélation. Chaque moment est évalué sur son hook power et sa shareability.</p><div class="clip-step-tags"><span class="clip-step-tag">Visionnage</span><span class="clip-step-tag">Hook scoring</span><span class="clip-step-tag">Sélection</span></div></div>
-      <div class="clip-step stagger-child"><div class="clip-step-number">02</div><h3 class="clip-step-title">Transformer</h3><p class="clip-step-desc">Chaque clip est monté en format natif pour la plateforme cible. Hook visuel dès la première seconde, rythme serré, sous-titrage, direction artistique cohérente avec l'identité de la marque.</p><div class="clip-step-tags"><span class="clip-step-tag">Montage natif</span><span class="clip-step-tag">Hooks</span><span class="clip-step-tag">Sous-titrage</span><span class="clip-step-tag">DA</span></div></div>
-      <div class="clip-step stagger-child"><div class="clip-step-number">03</div><h3 class="clip-step-title">Amplifier</h3><p class="clip-step-desc">Publication optimisée par plateforme, analyse des rétentions, itération. Les données de chaque clip nourrissent les suivants. L'objectif : un système qui progresse à chaque publication.</p><div class="clip-step-tags"><span class="clip-step-tag">Multi-plateforme</span><span class="clip-step-tag">Rétention</span><span class="clip-step-tag">Itération data</span></div></div>
-    </div>
-  </div>
-
-  <div class="clip-impact reveal">
-    <div class="clip-impact-inner">
-      <div class="clip-impact-text">
-        <h3>1 interview.<br><span class="thin">Jusqu'à 30 formats viraux.</span></h3>
-        <p>Un seul contenu long, correctement clippé, peut générer des millions de vues et nourrir vos réseaux pendant des semaines. Le clipping n'est pas du recyclage — c'est de la stratégie de distribution.</p>
-      </div>
-      <div class="clip-impact-visual">
-        <div class="clip-impact-equation">
-          <span class="clip-eq-item clip-eq-from">1 contenu long</span>
-          <span class="clip-eq-arrow">↓</span>
-          <span class="clip-eq-item clip-eq-to"><span class="count-up" data-target="30" data-suffix="">0</span></span>
-          <span class="clip-eq-unit">Clips optimisés</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="clip-cta-block reveal">
-    <p class="clip-cta-text">Vous avez du contenu long qui dort ?<br><strong>Transformons-le en levier de visibilité.</strong></p>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- ═══════════════════════════════════════
-     5. CONTACT
-     ═══════════════════════════════════════ -->
-<section class="contact" id="contact">
-  <div class="section-label centered reveal">Contact</div>
-  <h2 class="reveal reveal-d1">Un projet ?<br>Parlons-en.</h2>
-  <p class="reveal reveal-d2">Disponible en CDI ou en freelance. Discutons de ce que les formats courts peuvent faire pour votre marque.</p>
-  <a href="mailto:tao.legia.pro@gmail.com" class="cta-primary reveal reveal-d3">Me contacter</a>
-  <div class="contact-meta reveal reveal-d4">
-    <a href="https://www.instagram.com/sevenandseries/" target="_blank" class="contact-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>@sevenandseries</a>
-    <a href="mailto:tao.legia.pro@gmail.com" class="contact-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 4l10 8 10-8"/></svg>tao.legia.pro@gmail.com</a>
-    <span class="contact-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Paris, France</span>
-  </div>
-</section>
-
-<footer>© 2026 Tao Le Gia</footer>
+<dialog id="lb" aria-labelledby="lbTitre"><div class="lb">
+  <div class="lb-haut"><span id="lbTitre"></span><button type="button" id="fermer">Fermer</button></div>
+  <video id="lbVideo" controls playsinline></video>
+  <div id="parts"></div>
+</div></dialog>
 
 <script>
-// ── Reveal ──
-const io = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.classList.add('visible');
-      e.target.querySelectorAll('.count-up').forEach(startCount);
-      if (e.target.classList.contains('count-up')) startCount(e.target);
-      if (e.target.id === 'proofCompare' || e.target.querySelector('.compare-bar-fill')) {
-        e.target.querySelectorAll('.compare-bar-fill').forEach((bar, i) => {
-          setTimeout(() => {
-            bar.style.transform = `scaleX(${bar.dataset.width / 100})`;
-            bar.classList.add('animated');
-          }, 300 + i * 250);
-        });
-      }
-      io.unobserve(e.target);
-    }
-  });
-}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-document.querySelectorAll('.reveal, .stagger-group').forEach(el => io.observe(el));
+const $ = id => document.getElementById(id), lb = $('lb'), v = $('lbVideo'), parts = $('parts'), demo = $('demo');
+const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const joue = m => m.play().catch(() => {});
 
-const compareEl = document.getElementById('proofCompare');
-if (compareEl) io.observe(compareEl);
-
-// ── Counters ──
-function startCount(el) {
-  if (el.dataset.done) return;
-  el.dataset.done = '1';
-  const target = parseFloat(el.dataset.target), prefix = el.dataset.prefix || '', suffix = el.dataset.suffix || '', dec = parseInt(el.dataset.decimals) || 0, dur = 2200, t0 = performance.now();
-  const ease = t => t === 1 ? 1 : 1 - Math.pow(2, -12 * t);
-  (function tick(now) {
-    const p = Math.min((now - t0) / dur, 1);
-    el.textContent = prefix + (target * ease(p)).toFixed(dec) + suffix;
-    if (p < 1) requestAnimationFrame(tick);
-  })(t0);
+// Lecteur
+function charge(src, b) {
+  parts.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  v.src = src; joue(v);
 }
+document.querySelectorAll('[data-videos]').forEach(el => el.addEventListener('click', () => {
+  const liste = el.dataset.videos.split('|').map(x => x.split(';'));
+  $('lbTitre').textContent = el.dataset.titre;
+  parts.replaceChildren(...(liste.length > 1 ? liste.map(([src, nom]) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = nom; b.onclick = () => charge(src, b);
+    return b;
+  }) : []));
+  demo.pause(); lb.showModal(); charge(liste[0][0], parts.firstElementChild);
+}));
+$('fermer').onclick = () => lb.close();
+lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+lb.addEventListener('close', () => { v.pause(); v.removeAttribute('src'); v.load(); if (!calme) joue(demo); });
 
-// ── Nav ──
-addEventListener('scroll', () => { document.getElementById('nav').classList.toggle('scrolled', scrollY > 60) }, { passive: true });
-
-// ── TABS ──
-const tabs = document.querySelectorAll('.tab-btn');
-const panels = document.querySelectorAll('.cat-panel');
-tabs.forEach(tab => {
-  tab.addEventListener('click', () => {
-    const targetId = 'panel-' + tab.dataset.panel;
-    tabs.forEach(t => t.classList.remove('active'));
-    tab.classList.add('active');
-    panels.forEach(p => {
-      if (p.id === targetId) {
-        p.classList.add('active');
-        p.classList.remove('is-entering');
-        void p.offsetWidth;
-        p.classList.add('is-entering');
-      } else {
-        p.classList.remove('active', 'is-entering');
-      }
-    });
-    resetShowMore(document.getElementById(targetId));
-  });
-});
-
-// ── SHOW MORE ──
-function initShowMore(panel) {
-  const cards = Array.from(panel.querySelector('.grid').querySelectorAll('.card'));
-  const limit = parseInt(panel.dataset.limit) || 6;
-  const btn = panel.querySelector('.show-more-btn');
-  const wrap = panel.querySelector('.show-more-wrap');
-  const label = btn.querySelector('.btn-label');
-  if (cards.length <= limit) wrap.classList.add('no-overflow');
-  else wrap.classList.remove('no-overflow');
-  cards.forEach((c, i) => { if (i >= limit) c.classList.add('is-hidden'); else c.classList.remove('is-hidden', 'is-revealing'); });
-  label.textContent = 'Voir plus';
-  btn.classList.remove('is-expanded');
-  btn._expanded = false;
-  btn.onclick = () => {
-    if (!btn._expanded) {
-      cards.filter(c => c.classList.contains('is-hidden')).forEach((card, i) => {
-        card.classList.remove('is-hidden');
-        card.classList.add('is-revealing');
-        card.style.animationDelay = `${i * 0.06}s`;
-        card.addEventListener('animationend', () => { card.classList.remove('is-revealing'); card.style.animationDelay = ''; }, { once: true });
-      });
-      label.textContent = 'Voir moins'; btn.classList.add('is-expanded'); btn._expanded = true;
-    } else {
-      cards.forEach((c, i) => { if (i >= limit) { c.style.transition = 'opacity .4s var(--ease-smooth), transform .4s var(--ease-smooth)'; c.style.opacity = '0'; c.style.transform = 'translateY(12px) scale(.97)'; setTimeout(() => { c.classList.add('is-hidden'); c.style.opacity = ''; c.style.transform = ''; c.style.transition = ''; }, 420); } });
-      label.textContent = 'Voir plus'; btn.classList.remove('is-expanded'); btn._expanded = false;
-      setTimeout(() => { document.getElementById('works').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 450);
-    }
+// Aperçus : au survol avec une souris, à l'écran au doigt
+if (calme) { demo.removeAttribute('autoplay'); demo.pause(); demo.controls = true; }
+else {
+  const lance = p => {
+    if (!p.src) { p.src = p.dataset.src; p.addEventListener('playing', () => p.classList.add('on')); }
+    joue(p);
   };
+  const arrete = p => { p.pause(); };
+  const souris = matchMedia('(hover: hover)').matches;
+  const vu = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? lance(e.target) : arrete(e.target)), { threshold: .6 });
+  document.querySelectorAll('.tuile').forEach(t => {
+    const p = t.querySelector('video');
+    if (!souris || t.closest('.phare')) return vu.observe(p);
+    t.addEventListener('pointerenter', () => lance(p));
+    t.addEventListener('focus', () => lance(p));
+    t.addEventListener('pointerleave', () => { arrete(p); p.classList.remove('on'); });
+    t.addEventListener('blur', () => { arrete(p); p.classList.remove('on'); });
+    p.addEventListener('play', () => { if (p.readyState > 2) p.classList.add('on'); });
+  });
+  new IntersectionObserver(([e]) => e.isIntersecting && !lb.open ? joue(demo) : demo.pause()).observe(demo);
 }
-function resetShowMore(panel) {
-  const cards = Array.from(panel.querySelector('.grid').querySelectorAll('.card'));
-  const limit = parseInt(panel.dataset.limit) || 6;
-  const btn = panel.querySelector('.show-more-btn');
-  const label = btn.querySelector('.btn-label');
-  cards.forEach((c, i) => { c.style.opacity = ''; c.style.transform = ''; c.style.transition = ''; c.classList.remove('is-revealing'); if (i >= limit) c.classList.add('is-hidden'); else c.classList.remove('is-hidden'); });
-  label.textContent = 'Voir plus'; btn.classList.remove('is-expanded'); btn._expanded = false;
-}
-panels.forEach(initShowMore);
-
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-  a.addEventListener('click', e => { e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-});
-// ── Vidéos en boucle : lecture seulement à l'écran ──
-(() => {
-  const vis = new IntersectionObserver(es => es.forEach(({ target, isIntersecting }) => {
-    if (isIntersecting) target.play().catch(() => {}); else target.pause();
-  }));
-  document.querySelectorAll('video[autoplay]').forEach(v => vis.observe(v));
-})();
-
-// ── CAMPAGNES : aperçus et lecteur ──
-(() => {
-  const lb = document.getElementById('lightbox'), v = document.getElementById('lbVideo'), parts = document.getElementById('lbParts');
-  const previews = document.querySelectorAll('.camp-media video');
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const seen = new IntersectionObserver(es => es.forEach(({ target: p, isIntersecting }) => {
-      if (!isIntersecting) return p.pause();
-      if (!p.src) { p.src = p.dataset.src; p.addEventListener('playing', () => p.classList.add('on'), { once: true }); }
-      p.play().catch(() => {});
-    }), { threshold: 0.25 });
-    previews.forEach(p => seen.observe(p));
-  }
-  const load = (src, btn) => {
-    parts.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === btn));
-    v.src = src;
-    v.play().catch(() => {});
-  };
-  document.querySelectorAll('.camp-item').forEach(item => item.addEventListener('click', () => {
-    const list = item.dataset.videos.split('|').map(x => x.split(';'));
-    document.getElementById('lbTitle').textContent = item.dataset.title;
-    parts.replaceChildren(...(list.length > 1 ? list.map(([src, label]) => {
-      const b = document.createElement('button');
-      b.type = 'button'; b.textContent = label; b.onclick = () => load(src, b);
-      return b;
-    }) : []));
-    lb.showModal();
-    load(list[0][0], parts.firstElementChild);
-  }));
-  document.getElementById('lbClose').onclick = () => lb.close();
-  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
-  lb.addEventListener('close', () => { v.pause(); v.removeAttribute('src'); v.load(); });
-})();
 </script>
 </body>
 </html>
