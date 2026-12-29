@@ -137,7 +137,7 @@ dialog::backdrop{background:rgba(0,0,0,.9)}
     </div>
   </div>
   <figure class="bande">
-    <video class="demo" id="demo" poster="campagnes/demo.jpg" src="campagnes/demo.mp4" autoplay muted loop playsinline aria-label="Bande démo : vidéos pour Warner Music France, puis montage, puis VFX avec l’IA"></video>
+    <video class="demo" id="demo" poster="campagnes/demo.jpg" src="campagnes/demo.mp4" autoplay muted loop playsinline aria-label="Bande démo : vidéos pour Warner Music France, puis VFX avec l’IA"></video>
     <figcaption aria-hidden="true"><b id="qui">Doc Gynéco</b><span id="quoi">Warner Music France</span></figcaption>
   </figure>
 </div></header>
@@ -248,7 +248,7 @@ lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
 lb.addEventListener('close', () => { v.pause(); v.removeAttribute('src'); v.load(); if (!calme) joue(demo); });
 
 // Légende de la bande démo, calée sur l'image
-const plans = [[0.0, "Doc Gynéco", "Warner Music France"], [1.083, "Diam’s", "Warner Music France"], [3.0, "IAM", "Warner Music France"], [4.083, "Rohff", "Warner Music France"], [4.833, "Téléphone", "Warner Music France"], [5.667, "Étienne Daho", "Warner Music France"], [6.75, "Michel Polnareff", "Warner Music France"], [7.792, "Renaud", "Warner Music France"], [8.958, "Sheila", "Warner Music France"], [9.417, "Rohff", "Warner Music France"], [9.833, "Véronique Sanson", "Warner Music France"], [10.25, "Doc Gynéco", "Warner Music France"], [11.083, "Aya Nakamura", "Montage"], [11.5, "Burna Boy", "Montage"], [11.917, "Festival Les Ardentes", "Montage"], [12.5, "Swift Guad", "Montage"], [13.0, "La crevette géante", "VFX avec l’IA"], [13.917, "La souris capitaine", "VFX avec l’IA"], [14.917, "La course des zombies", "VFX avec l’IA"], [16.417, "Le blobfish", "VFX avec l’IA"], [17.25, "Le smilodon", "VFX avec l’IA"], [18.083, "La crevette géante", "VFX avec l’IA"]];
+const plans = [[0.0, "Doc Gynéco", "Warner Music France"], [2.375, "Michel Polnareff", "Warner Music France"], [3.167, "Étienne Daho", "Warner Music France"], [4.25, "IAM", "Warner Music France"], [5.167, "Rohff", "Warner Music France"], [6.292, "Diam’s", "Warner Music France"], [7.792, "Sheila", "Warner Music France"], [8.167, "Rohff", "Warner Music France"], [8.5, "Véronique Sanson", "Warner Music France"], [8.833, "Doc Gynéco", "Warner Music France"], [9.333, "La crevette géante", "VFX avec l’IA"], [9.875, "Le blobfish", "VFX avec l’IA"], [10.583, "La souris capitaine", "VFX avec l’IA"], [11.333, "La course des zombies", "VFX avec l’IA"], [12.083, "La crevette géante", "VFX avec l’IA"]];
 let dernier = -1;
 (function suit() {
   let i = plans.length - 1;
