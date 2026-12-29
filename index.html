@@ -52,14 +52,16 @@ section{padding-block:clamp(56px,8vw,112px)}
 .media video{opacity:0;transition:opacity .25s}
 .media video.on{opacity:1}
 
-.phare{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:clamp(28px,7vw,110px);align-items:center;margin-top:44px}
-.phare.inverse{grid-template-columns:minmax(0,1fr) minmax(0,440px);margin-top:clamp(44px,6vw,80px)}.phare.inverse .tuile{order:2}
-.phare+.grille{margin-top:clamp(44px,6vw,80px)}
-.phare h3{font-size:clamp(32px,4vw,54px)}
-.phare p{margin:18px 0 26px;font-size:20px;line-height:1.5;max-width:44ch}
-.phare p:has(+ .role),.vfx p:has(+ .role){margin-bottom:0}.phare p.role,.vfx p.role{margin-top:12px}
-.vfx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(28px,7vw,110px);align-items:center;margin-bottom:clamp(44px,6vw,80px)}
-.vfx p{margin:26px 0 32px;font-size:20px;line-height:1.5;color:#d2d2d2;max-width:44ch}
+.projet{padding-bottom:0}
+.tete{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px clamp(32px,6vw,96px);align-items:end;padding-bottom:clamp(32px,3.6vw,56px)}
+.projet h3{font-size:clamp(60px,10.4vw,176px);font-weight:800;letter-spacing:-.055em;line-height:.86;margin-left:-.04em}
+#warner h2{font-size:clamp(20px,1.9vw,28px);letter-spacing:-.02em;line-height:1.15;margin-bottom:clamp(20px,2.6vw,40px)}
+#vfx h2{font-size:clamp(44px,6.6vw,108px);font-weight:800;letter-spacing:-.045em;line-height:.92}
+.tete p{font-size:20px;line-height:1.5;max-width:46ch}.tete p.role{margin:12px 0 26px}
+.film{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.film .media{border-radius:0}
+.or{background:#0d0905;color:#f3e6d2}.or h3{color:#dda45a}.or .media{background:#1a120a}
+.or :focus-visible{outline-color:#fff}
 .btn.clair{background:#fff;color:#111}.btn.clair:hover{background:#dcdcdc}
 .chiffres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px);margin-top:56px}
 .chiffres b{display:block;font-size:clamp(52px,6.6vw,96px);font-weight:800;letter-spacing:-.05em;line-height:1}
@@ -78,8 +80,10 @@ section{padding-block:clamp(56px,8vw,112px)}
 .sombre .grille{margin-top:0}
 .trois{grid-template-columns:repeat(3,minmax(0,1fr))}.trois .media{aspect-ratio:4/5}
 .nom::before{content:"";display:inline-block;width:.62em;height:.72em;margin-right:.45em;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
-.large{margin-bottom:clamp(36px,5vw,64px)}
-.large .media{aspect-ratio:16/9}
+.large{margin:4px 0 clamp(36px,5vw,64px)}
+.large .media{aspect-ratio:21/9;border-radius:0}
+.large .nom,.large .info{max-width:1320px;margin-inline:auto;padding-inline:var(--pad)}
+#vfx{padding-bottom:clamp(56px,8vw,112px)}
 .sombre :focus-visible{outline-color:#fff}
 .vues .media{aspect-ratio:4/5}
 
@@ -118,9 +122,8 @@ dialog::backdrop{background:rgba(0,0,0,.9)}
   .hero h1{order:1;font-size:clamp(34px,9.6vw,60px);line-height:1}.hero .bande{order:2;margin-top:18px}.hero p{order:3;margin-top:24px}.hero p.faits{order:4;margin-top:12px}.hero .actions{order:5}
   .bande{display:flex;align-items:flex-end;gap:14px}.bande .demo{width:auto;height:min(60svh,560px);max-width:70%;flex:none;object-fit:cover}
   .bande figcaption{display:block;width:auto;margin:0;font-size:15px;white-space:normal;min-width:0}.bande figcaption b,.bande figcaption span{display:block}
-  .phare,.phare.inverse{grid-template-columns:minmax(0,1fr);margin-top:28px}.phare.inverse{margin-top:56px}.phare.inverse .tuile{order:0}
+  .tete{grid-template-columns:minmax(0,1fr)}.tete p{font-size:18px}.film{grid-template-columns:repeat(2,minmax(0,1fr))}.projet h3{font-size:clamp(60px,18.5vw,120px)}.large .media{aspect-ratio:16/9}
   .trois .tuile:last-child{grid-column:1/-1}.trois .tuile:last-child .media{aspect-ratio:1}
-  .vfx{grid-template-columns:minmax(0,1fr);gap:28px}
   .contact .wrap{grid-template-columns:minmax(0,1fr)}
   .chiffres{grid-template-columns:minmax(0,1fr);gap:36px;margin-top:36px}
   .nom{font-size:18px}.info{font-size:15px}
@@ -156,26 +159,40 @@ dialog::backdrop{background:rgba(0,0,0,.9)}
   </figure>
 </div></header>
 
-<section id="warner" class="premiere"><div class="wrap">
-  <h2>Motion design pour Warner Music France</h2>
-  <div class="phare">
-    <button type="button" class="tuile" aria-label="Voir la vidéo Doc Gynéco" data-titre="Doc Gynéco" data-videos="campagnes/doc-gyneco.mp4"><span class="media"><img src="campagnes/doc-gyneco.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/doc-gyneco-apercu.mp4"></video></span></button>
+<section id="warner" class="projet premiere">
+  <div class="wrap tete">
+    <div><h2>Motion design pour Warner Music France</h2><h3>Doc Gynéco</h3></div>
     <div>
-      <h3>Doc Gynéco, 30 ans de Première Consultation</h3>
-      <p>Pour les 30&nbsp;ans de l’album, j’ai fait entrer Doc Gynéco dans sa propre pochette&nbsp;: la chambre recréée en IA, les personnages, puis l’animation sous Seedance.</p>
+      <p>Pour les 30&nbsp;ans de <i>Première Consultation</i>, j’ai fait entrer Doc Gynéco dans sa propre pochette&nbsp;: la chambre recréée en IA, les personnages, puis l’animation sous Seedance.</p>
       <p class="role"><b>Mon rôle&nbsp;:</b> concept, images IA, animation et montage, seul.</p>
       <button type="button" class="btn dark" data-titre="Doc Gynéco" data-videos="campagnes/doc-gyneco.mp4">Voir la vidéo</button>
     </div>
   </div>
-  <div class="phare inverse">
-    <button type="button" class="tuile" aria-label="Voir les vidéos IAM" data-titre="IAM" data-videos="campagnes/iam-long.mp4;Le spot|campagnes/iam-demain.mp4;La veille|campagnes/iam-disponible.mp4;Le jour J"><span class="media"><img src="campagnes/iam-long.jpg" alt="" loading="lazy" width="720" height="1280"><video muted loop playsinline preload="none" data-src="campagnes/iam-long-apercu.mp4"></video></span></button>
+  <div class="film">
+    <button type="button" class="tuile" aria-label="Voir la vidéo Doc Gynéco" data-titre="Doc Gynéco" data-videos="campagnes/doc-gyneco.mp4"><span class="media"><img src="campagnes/doc-m1.jpg" alt="" loading="lazy" width="720" height="1280"><video muted loop playsinline preload="none" data-src="campagnes/doc-m1.mp4"></video></span></button>
+    <button type="button" class="tuile" tabindex="-1" aria-hidden="true" data-titre="Doc Gynéco" data-videos="campagnes/doc-gyneco.mp4"><span class="media"><img src="campagnes/doc-m2.jpg" alt="" loading="lazy" width="720" height="1280"><video muted loop playsinline preload="none" data-src="campagnes/doc-m2.mp4"></video></span></button>
+    <button type="button" class="tuile" tabindex="-1" aria-hidden="true" data-titre="Doc Gynéco" data-videos="campagnes/doc-gyneco.mp4"><span class="media"><img src="campagnes/doc-m3.jpg" alt="" loading="lazy" width="720" height="1280"><video muted loop playsinline preload="none" data-src="campagnes/doc-m3.mp4"></video></span></button>
+    <button type="button" class="tuile" tabindex="-1" aria-hidden="true" data-titre="Doc Gynéco" data-videos="campagnes/doc-gyneco.mp4"><span class="media"><img src="campagnes/doc-m4.jpg" alt="" loading="lazy" width="720" height="1280"><video muted loop playsinline preload="none" data-src="campagnes/doc-m4.mp4"></video></span></button>
+  </div>
+</section>
+<section class="projet or">
+  <div class="wrap tete">
+    <h3>IAM</h3>
     <div>
-      <h3>IAM, le best of Hors Norme</h3>
-      <p>Toute la sortie en vidéo : un spot de 35 secondes pour lancer les précommandes, puis une story la veille et une autre le jour J.</p>
+      <p>Toute la sortie du best of <i>Hors Norme</i> en vidéo : un spot de 35 secondes pour lancer les précommandes, puis une story la veille et une autre le jour J.</p>
       <p class="role"><b>Mon rôle&nbsp;:</b> motion design et montage.</p>
-      <button type="button" class="btn dark" data-titre="IAM" data-videos="campagnes/iam-long.mp4;Le spot|campagnes/iam-demain.mp4;La veille|campagnes/iam-disponible.mp4;Le jour J">Voir les 3 vidéos</button>
+      <button type="button" class="btn clair" data-titre="IAM" data-videos="campagnes/iam-long.mp4;Le spot|campagnes/iam-demain.mp4;La veille|campagnes/iam-disponible.mp4;Le jour J">Voir les 3 vidéos</button>
     </div>
   </div>
+  <div class="film">
+    <button type="button" class="tuile" aria-label="Voir les vidéos IAM" data-titre="IAM" data-videos="campagnes/iam-long.mp4;Le spot|campagnes/iam-demain.mp4;La veille|campagnes/iam-disponible.mp4;Le jour J"><span class="media"><img src="campagnes/iam-m1.jpg" alt="" loading="lazy" width="720" height="1280"><video muted loop playsinline preload="none" data-src="campagnes/iam-m1.mp4"></video></span></button>
+    <button type="button" class="tuile" tabindex="-1" aria-hidden="true" data-titre="IAM" data-videos="campagnes/iam-long.mp4;Le spot|campagnes/iam-demain.mp4;La veille|campagnes/iam-disponible.mp4;Le jour J"><span class="media"><img src="campagnes/iam-m2.jpg" alt="" loading="lazy" width="720" height="1280"><video muted loop playsinline preload="none" data-src="campagnes/iam-m2.mp4"></video></span></button>
+    <button type="button" class="tuile" tabindex="-1" aria-hidden="true" data-titre="IAM" data-videos="campagnes/iam-long.mp4;Le spot|campagnes/iam-demain.mp4;La veille|campagnes/iam-disponible.mp4;Le jour J"><span class="media"><img src="campagnes/iam-m3.jpg" alt="" loading="lazy" width="720" height="1280"><video muted loop playsinline preload="none" data-src="campagnes/iam-m3.mp4"></video></span></button>
+    <button type="button" class="tuile" tabindex="-1" aria-hidden="true" data-titre="IAM" data-videos="campagnes/iam-long.mp4;Le spot|campagnes/iam-demain.mp4;La veille|campagnes/iam-disponible.mp4;Le jour J"><span class="media"><img src="campagnes/iam-m4.jpg" alt="" loading="lazy" width="720" height="1280"><video muted loop playsinline preload="none" data-src="campagnes/iam-m4.mp4"></video></span></button>
+  </div>
+</section>
+<section><div class="wrap">
+  <h2>Une vingtaine de vidéos en 2026</h2>
   <div class="grille">
     <button type="button" class="tuile" data-titre="Diam’s" data-videos="campagnes/diams.mp4"><span class="media"><img src="campagnes/diams.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/diams-apercu.mp4"></video></span><span class="nom">Diam’s</span><span class="info">Double vinyle or</span></button>
     <button type="button" class="tuile" data-titre="Rohff" data-videos="campagnes/rohff.mp4"><span class="media"><img src="campagnes/rohff.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/rohff-apercu.mp4"></video></span><span class="nom">Rohff</span><span class="info">Réédition des 25 ans</span></button>
@@ -186,20 +203,26 @@ dialog::backdrop{background:rgba(0,0,0,.9)}
     <button type="button" class="tuile" data-titre="Sheila" data-videos="campagnes/sheila.mp4"><span class="media"><img src="campagnes/sheila.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/sheila-apercu.mp4"></video></span><span class="nom">Sheila</span><span class="info">Au Zénith 85, vinyle couleur</span></button>
     <button type="button" class="tuile" data-titre="MC Solaar" data-videos="campagnes/solaar.mp4"><span class="media"><img src="campagnes/solaar.jpg" alt="" loading="lazy" width="720" height="1280"><video muted loop playsinline preload="none" data-src="campagnes/solaar-apercu.mp4"></video></span><span class="nom">MC Solaar</span><span class="info">Cinquième As, édition limitée</span></button>
   </div>
-  <p class="suite">Une vingtaine de vidéos en 2026, aussi pour Michel Polnareff, Gilbert Bécaud, Yann Tiersen et la compilation Hostile Hip Hop.</p>
+  <p class="suite">Aussi pour Michel Polnareff, Gilbert Bécaud, Yann Tiersen et la compilation Hostile Hip Hop.</p>
 </div></section>
 
-<section class="sombre" id="vfx"><div class="wrap">
-  <div class="vfx">
+<section class="projet sombre" id="vfx">
+  <div class="wrap tete">
+    <h2>VFX avec l’IA, sur de vrais plans</h2>
     <div>
-      <h2>VFX avec l’IA, sur de vrais plans</h2>
       <p>Je filme en vrai, puis j’ajoute en IA ce qu’on ne peut pas filmer : une créature, une explosion, un décor détruit. Ici, un combat contre une crevette géante.</p>
       <p class="role"><b>Mon rôle&nbsp;:</b> idée, jeu, tournage, VFX en IA et montage.</p>
       <button type="button" class="btn clair" data-titre="Le combat" data-videos="campagnes/vfx-crevette.mp4">Voir le combat avec le son</button>
     </div>
-    <button type="button" class="tuile" aria-label="Voir le combat contre la crevette géante" data-titre="Le combat" data-videos="campagnes/vfx-crevette.mp4"><span class="media"><img src="campagnes/vfx-crevette.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/vfx-crevette-apercu.mp4"></video></span></button>
+  </div>
+  <div class="film">
+    <button type="button" class="tuile" aria-label="Voir le combat contre la crevette géante" data-titre="Le combat" data-videos="campagnes/vfx-crevette.mp4"><span class="media"><img src="campagnes/vfx-m1.jpg" alt="" loading="lazy" width="720" height="1280"><video muted loop playsinline preload="none" data-src="campagnes/vfx-m1.mp4"></video></span></button>
+    <button type="button" class="tuile" tabindex="-1" aria-hidden="true" data-titre="Le combat" data-videos="campagnes/vfx-crevette.mp4"><span class="media"><img src="campagnes/vfx-m2.jpg" alt="" loading="lazy" width="720" height="1280"><video muted loop playsinline preload="none" data-src="campagnes/vfx-m2.mp4"></video></span></button>
+    <button type="button" class="tuile" tabindex="-1" aria-hidden="true" data-titre="Le combat" data-videos="campagnes/vfx-crevette.mp4"><span class="media"><img src="campagnes/vfx-m3.jpg" alt="" loading="lazy" width="720" height="1280"><video muted loop playsinline preload="none" data-src="campagnes/vfx-m3.mp4"></video></span></button>
+    <button type="button" class="tuile" tabindex="-1" aria-hidden="true" data-titre="Le combat" data-videos="campagnes/vfx-crevette.mp4"><span class="media"><img src="campagnes/vfx-m4.jpg" alt="" loading="lazy" width="720" height="1280"><video muted loop playsinline preload="none" data-src="campagnes/vfx-m4.mp4"></video></span></button>
   </div>
   <button type="button" class="tuile large" data-titre="La course" data-videos="campagnes/vfx-zombies.mp4"><span class="media"><img src="campagnes/vfx-zombies.jpg" alt="" loading="lazy" width="1600" height="900"><video muted loop playsinline preload="none" data-src="campagnes/vfx-zombies-apercu.mp4"></video></span><span class="nom">La course des zombies</span><span class="info">Plan vraiment tourné, lumière refaite et zombies ajoutés</span></button>
+  <div class="wrap">
   <div class="grille trois">
     <button type="button" class="tuile" data-titre="La souris capitaine" data-videos="campagnes/vfx-bateau.mp4"><span class="media"><img src="campagnes/vfx-bateau.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/vfx-bateau-apercu.mp4"></video></span><span class="nom">La souris capitaine</span><span class="info">Au jardin du Luxembourg</span></button>
     <button type="button" class="tuile" data-titre="Le blobfish" data-videos="campagnes/vfx-blob.mp4"><span class="media"><img src="campagnes/vfx-blob.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/vfx-blob-apercu.mp4"></video></span><span class="nom">Le blobfish</span><span class="info">Bain du soir dans le lavabo</span></button>
@@ -286,7 +309,7 @@ let dernier = -1;
   requestAnimationFrame(suit);
 })();
 
-// Aperçus : au survol avec une souris, à l'écran au doigt
+// Aperçus : tout ce qui est à l'écran tourne
 if (calme) { demo.removeAttribute('autoplay'); demo.pause(); demo.controls = true; }
 else {
   const lance = p => {
@@ -294,17 +317,8 @@ else {
     joue(p);
   };
   const arrete = p => { p.pause(); };
-  const souris = matchMedia('(hover: hover)').matches;
-  const vu = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? lance(e.target) : arrete(e.target)), { threshold: .6 });
-  document.querySelectorAll('.tuile').forEach(t => {
-    const p = t.querySelector('video');
-    if (!souris || t.closest('.phare, .vfx, .large') || t.matches('.large')) return vu.observe(p);
-    t.addEventListener('pointerenter', () => lance(p));
-    t.addEventListener('focus', () => lance(p));
-    t.addEventListener('pointerleave', () => { arrete(p); p.classList.remove('on'); });
-    t.addEventListener('blur', () => { arrete(p); p.classList.remove('on'); });
-    p.addEventListener('play', () => { if (p.readyState > 2) p.classList.add('on'); });
-  });
+  const vu = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? lance(e.target) : arrete(e.target)), { threshold: .25 });
+  document.querySelectorAll('.tuile video').forEach(p => vu.observe(p));
   new IntersectionObserver(([e]) => e.isIntersecting && !lb.open ? joue(demo) : demo.pause()).observe(demo);
 }
 </script>
