@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tao Le Gia, monteur vidéo et VFX IA</title>
-<meta name="description" content="Monteur vidéo à Paris. L’IA comme outil de VFX sur des plans réels, et des campagnes pour Warner Music France.">
-<meta property="og:title" content="Tao Le Gia, monteur vidéo et VFX IA">
-<meta property="og:description" content="Monteur vidéo à Paris. L’IA comme outil de VFX sur des plans réels, et des campagnes pour Warner Music France.">
+<title>Tao Le Gia, créateur vidéo</title>
+<meta name="description" content="Créateur vidéo à Paris : tournage, montage, motion design et VFX avec l’IA. Pour Warner Music France et mes propres comptes.">
+<meta property="og:title" content="Tao Le Gia, créateur vidéo">
+<meta property="og:description" content="Créateur vidéo à Paris : tournage, montage, motion design et VFX avec l’IA. Pour Warner Music France et mes propres comptes.">
 <meta property="og:image" content="https://portfolio-tao.vercel.app/campagnes/demo.jpg">
 <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -45,14 +45,17 @@ section{padding-block:clamp(56px,8vw,112px)}
 .media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .media video{opacity:0;transition:opacity .25s}
 .media video.on{opacity:1}
-.nb{position:absolute;left:12px;bottom:12px;background:#fff;border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600}
+.nb{position:absolute;left:12px;bottom:12px;background:#fff;color:#111;border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600}
 
 .phare{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:center;margin-top:44px}
 .phare h3{font-size:clamp(28px,3vw,42px)}
 .phare p{margin:18px 0 26px;font-size:20px;line-height:1.5;max-width:44ch}
-.vfx{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,44px);align-items:center}
-.vfx p{margin-top:24px;font-size:20px;line-height:1.5;color:#d2d2d2;max-width:36ch}
-.vfx .preuve b{display:block;color:#fff;font-size:clamp(52px,6.4vw,92px);font-weight:800;letter-spacing:-.05em;line-height:1}
+.vfx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(28px,7vw,110px);align-items:center;margin-bottom:clamp(44px,6vw,80px)}
+.vfx p{margin:26px 0 32px;font-size:20px;line-height:1.5;color:#d2d2d2;max-width:44ch}
+.btn.clair{background:#fff;color:#111}.btn.clair:hover{background:#dcdcdc}
+.chiffres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px);margin-top:56px}
+.chiffres b{display:block;font-size:clamp(52px,6.6vw,96px);font-weight:800;letter-spacing:-.05em;line-height:1}
+.chiffres p{margin-top:14px;font-size:19px;line-height:1.45;color:#d2d2d2;max-width:30ch}
 .suite,.intro{font-size:20px;line-height:1.5;color:var(--soft);max-width:60ch}
 .suite{margin-top:36px}.intro{margin-top:20px}
 .montage{padding-top:0}
@@ -66,6 +69,7 @@ section{padding-block:clamp(56px,8vw,112px)}
 .sombre{background:#111;color:#fff}
 .sombre .info{color:#b5b5b5}
 .sombre .media{background:#222}
+.sombre .grille{margin-top:0}
 .sombre :focus-visible{outline-color:#fff}
 .vues .media{aspect-ratio:4/5}
 
@@ -98,7 +102,8 @@ dialog::backdrop{background:rgba(0,0,0,.9)}
   .hero .btn.light{display:none}
   .demo{width:100%;height:auto}
   .phare{grid-template-columns:minmax(0,1fr);margin-top:28px}
-  .vfx{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px;align-items:start}.vfx>div{grid-column:1/-1}
+  .vfx{grid-template-columns:minmax(0,1fr);gap:28px}
+  .chiffres{grid-template-columns:minmax(0,1fr);gap:36px;margin-top:36px}
   .etapes{gap:8px;margin-top:28px}
   .nom{font-size:18px}.info{font-size:15px}
 }
@@ -110,36 +115,44 @@ dialog::backdrop{background:rgba(0,0,0,.9)}
 <nav><div class="wrap">
   <strong>Tao Le Gia</strong>
   <a class="lien" href="#vfx">VFX IA</a>
-  <a class="lien" href="#clients">Clients</a>
+  <a class="lien" href="#motion">Motion design</a>
   <a class="lien" href="#montage">Montage</a>
+  <a class="lien" href="#reseaux">Réseaux sociaux</a>
   <a class="btn dark" href="mailto:tao.legia.pro@gmail.com">Me contacter</a>
 </div></nav>
 
 <main>
 <header class="hero"><div class="wrap">
   <div>
-    <h1>Monteur vidéo, avec&nbsp;l’IA comme&nbsp;VFX.</h1>
-    <p>Je pars de plans réels et j’y ajoute ce qu’on ne peut pas filmer. Je travaille aussi pour <b>Warner Music France</b>.</p>
+    <h1>Créateur vidéo, de&nbsp;l’idée aux&nbsp;vues.</h1>
+    <p>Je filme, je monte, j’anime et j’ajoute des VFX avec l’IA. Pour <b>Warner Music France</b> et pour mes propres comptes.</p>
     <div class="actions">
-      <button type="button" class="btn dark" data-titre="Trois exemples" data-videos="campagnes/vfx-blob.mp4;Blobfish|campagnes/vfx-dragon.mp4;Dinosaure et dragon|campagnes/doc-gyneco.mp4;Doc Gynéco">Voir 3 vidéos avec le son</button>
+      <button type="button" class="btn dark" data-titre="Trois exemples" data-videos="campagnes/vfx-crevette.mp4;VFX IA|campagnes/doc-gyneco.mp4;Motion et IA|campagnes/vfx-blob.mp4;1,9 M de vues">Voir 3 vidéos avec le son</button>
       <a class="btn light" href="#vfx">Tous les travaux</a>
     </div>
   </div>
   <video class="demo" id="demo" poster="campagnes/demo.jpg" src="campagnes/demo.mp4" autoplay muted loop playsinline aria-label="Bande démo : VFX en IA, campagnes musicales et montages"></video>
 </div></header>
 
-<section class="sombre" id="vfx"><div class="wrap vfx">
-  <div>
-    <h2>Le plan est réel.<br>La créature, non.</h2>
-    <p>Je filme en vrai, j’intègre la créature en IA dans le plan, puis je monte. L’IA sert l’idée, elle ne remplace pas le tournage.</p>
-    <p class="preuve"><b>3,8 M</b> de vues avec ces deux vidéos, sur <a href="https://www.tiktok.com/@wota797" target="_blank" rel="noopener">mon TikTok</a>.</p>
+<section class="sombre" id="vfx"><div class="wrap">
+  <div class="vfx">
+    <div>
+      <h2>VFX avec l’IA, sur de vrais plans</h2>
+      <p>Je filme en vrai, puis j’ajoute en IA ce qu’on ne peut pas filmer : une créature, une explosion, un décor détruit. Ici, je joue, je filme et je monte un combat contre une crevette géante.</p>
+      <button type="button" class="btn clair" data-titre="Le combat" data-videos="campagnes/vfx-crevette.mp4">Voir le combat avec le son</button>
+    </div>
+    <button type="button" class="tuile" aria-label="Voir le combat contre la crevette géante" data-titre="Le combat" data-videos="campagnes/vfx-crevette.mp4"><span class="media"><img src="campagnes/vfx-crevette.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/vfx-crevette-apercu.mp4"></video></span></button>
   </div>
-  <button type="button" class="tuile" data-titre="Le blobfish" data-videos="campagnes/vfx-blob.mp4"><span class="media"><img src="campagnes/vfx-blob.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/vfx-blob-apercu.mp4"></video></span><span class="nom">Le blobfish</span><span class="info">1,9 M de vues, 113 000 j’aime</span></button>
-  <button type="button" class="tuile" data-titre="Le dinosaure et le dragon" data-videos="campagnes/vfx-dragon.mp4"><span class="media"><img src="campagnes/vfx-dragon.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/vfx-dragon-apercu.mp4"></video></span><span class="nom">Le dinosaure et le dragon</span><span class="info">1,9 M de vues</span></button>
+  <div class="grille">
+    <button type="button" class="tuile" data-titre="La souris capitaine" data-videos="campagnes/vfx-bateau.mp4"><span class="media"><img src="campagnes/vfx-bateau.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/vfx-bateau-apercu.mp4"></video></span><span class="nom">La souris capitaine</span><span class="info">Au jardin du Luxembourg</span></button>
+    <button type="button" class="tuile" data-titre="Le blobfish" data-videos="campagnes/vfx-blob.mp4"><span class="media"><img src="campagnes/vfx-blob.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/vfx-blob-apercu.mp4"></video></span><span class="nom">Le blobfish</span><span class="info">1,9 M de vues</span></button>
+    <button type="button" class="tuile" data-titre="Le dinosaure et le dragon" data-videos="campagnes/vfx-dragon.mp4;Au quotidien|campagnes/vfx-diplo.mp4;Les soins"><span class="media"><img src="campagnes/vfx-dragon.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/vfx-dragon-apercu.mp4"></video><span class="nb">2 vidéos</span></span><span class="nom">Le dinosaure et le dragon</span><span class="info">1,9 M et 1 M de vues</span></button>
+    <button type="button" class="tuile" data-titre="Le vol pour Hanoï" data-videos="campagnes/vfx-avion.mp4"><span class="media"><img src="campagnes/vfx-avion.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/vfx-avion-apercu.mp4"></video></span><span class="nom">Le vol pour Hanoï</span><span class="info">Accident d’avion simulé</span></button>
+  </div>
 </div></section>
 
-<section id="clients"><div class="wrap">
-  <h2>Pour Warner Music France</h2>
+<section id="motion"><div class="wrap">
+  <h2>Motion design pour Warner Music France</h2>
   <div class="phare">
     <button type="button" class="tuile" aria-label="Voir la vidéo Doc Gynéco" data-titre="Doc Gynéco" data-videos="campagnes/doc-gyneco.mp4"><span class="media"><img src="campagnes/doc-gyneco.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/doc-gyneco-apercu.mp4"></video></span></button>
     <div>
@@ -164,8 +177,7 @@ dialog::backdrop{background:rgba(0,0,0,.9)}
 </div></section>
 
 <section class="montage" id="montage"><div class="wrap">
-  <h2>Et du montage, tout simplement</h2>
-  <p class="intro">Edits, clips, événements, réseaux sociaux. Pour Bangrz, le média de Warner, mes 40 vidéos TikTok ont fait 10,2 M de vues en 3 mois.</p>
+  <h2>Montage d’edits, de clips et d’événements</h2>
   <div class="grille vues">
     <a class="tuile" href="https://www.instagram.com/p/DLdGhehiI0s/" target="_blank" rel="noopener"><span class="media"><img src="campagnes/vues-brad.jpg" alt="" loading="lazy" width="640" height="800"><video muted loop playsinline preload="none" data-src="campagnes/vues-brad-apercu.mp4"></video></span><span class="nom">Brad Pitt et Tom Cruise</span><span class="info">Edit, 8,9 M de vues</span></a>
     <a class="tuile" href="https://www.instagram.com/reel/DIT4eY6NER_/" target="_blank" rel="noopener"><span class="media"><img src="campagnes/vues-tron.jpg" alt="" loading="lazy" width="640" height="800"><video muted loop playsinline preload="none" data-src="campagnes/vues-tron-apercu.mp4"></video></span><span class="nom">Tron, 1982 à 2025</span><span class="info">Edit, 3,3 M de vues</span></a>
@@ -174,9 +186,18 @@ dialog::backdrop{background:rgba(0,0,0,.9)}
   </div>
 </div></section>
 
+<section class="sombre" id="reseaux"><div class="wrap">
+  <h2>Réseaux sociaux&nbsp;: je fais grandir des comptes</h2>
+  <div class="chiffres">
+    <div><b>10,2 M</b><p>de vues en 3 mois sur TikTok avec 40 vidéos pour Bangrz, le média de Warner Music France.</p></div>
+    <div><b>76 000</b><p>abonnés en un an sur Instagram pour @sevenandseries, un média cinéma lancé de zéro.</p></div>
+    <div><b>17 600</b><p>abonnés sur <a href="https://www.tiktok.com/@wota797" target="_blank" rel="noopener">mon TikTok</a>, avec mes vidéos d’humour en VFX IA.</p></div>
+  </div>
+</div></section>
+
 <section class="contact" id="contact"><div class="wrap">
-  <h2>Une vidéo à faire ?</h2>
-  <p>Je suis basé à Paris, disponible en freelance ou en CDI.</p>
+  <h2>Une vidéo, un compte ou une campagne à lancer ?</h2>
+  <p>Je suis basé à Paris, disponible en freelance ou en CDI. Je me suis formé au cinéma à l’ESRA et au webmarketing à SupdeWeb.</p>
   <a class="mail" href="mailto:tao.legia.pro@gmail.com">tao.legia.pro@gmail.com</a>
 </div></section>
 </main>
