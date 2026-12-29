@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tao Le Gia, vidéos motion et IA pour la musique</title>
-<meta name="description" content="Créateur vidéo à Paris. Campagnes d’albums pour Warner Music France : Doc Gynéco, IAM, Diam’s, Rohff.">
-<meta property="og:title" content="Tao Le Gia, vidéos motion et IA pour la musique">
-<meta property="og:description" content="Campagnes d’albums pour Warner Music France : Doc Gynéco, IAM, Diam’s, Rohff.">
+<title>Tao Le Gia, monteur vidéo et VFX IA</title>
+<meta name="description" content="Monteur vidéo à Paris. L’IA comme outil de VFX sur des plans réels, et des campagnes pour Warner Music France.">
+<meta property="og:title" content="Tao Le Gia, monteur vidéo et VFX IA">
+<meta property="og:description" content="Monteur vidéo à Paris. L’IA comme outil de VFX sur des plans réels, et des campagnes pour Warner Music France.">
 <meta property="og:image" content="https://portfolio-tao.vercel.app/campagnes/demo.jpg">
 <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -47,27 +47,27 @@ section{padding-block:clamp(56px,8vw,112px)}
 .media video.on{opacity:1}
 .nb{position:absolute;left:12px;bottom:12px;background:#fff;border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600}
 
-.phare{padding-top:0}
-.phare .wrap{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:center}
-.phare .tuile{width:100%}
-.phare p{margin:20px 0 28px;font-size:20px;line-height:1.5;max-width:44ch}
+.phare{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:center;margin-top:44px}
+.phare h3{font-size:clamp(28px,3vw,42px)}
+.phare p{margin:18px 0 26px;font-size:20px;line-height:1.5;max-width:44ch}
+.vfx{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,44px);align-items:center}
+.vfx p{margin-top:24px;font-size:20px;line-height:1.5;color:#d2d2d2;max-width:36ch}
+.vfx .preuve b{display:block;color:#fff;font-size:clamp(52px,6.4vw,92px);font-weight:800;letter-spacing:-.05em;line-height:1}
+.suite,.intro{font-size:20px;line-height:1.5;color:var(--soft);max-width:60ch}
+.suite{margin-top:36px}.intro{margin-top:20px}
+.montage{padding-top:0}
 .etapes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
 .etapes img{width:100%;height:auto;border-radius:12px}
 
 .grille{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 18px;margin-top:44px;align-items:start}
-.tuile{display:block;text-decoration:none}
+.tuile{display:block;width:100%;text-decoration:none}
 .nom{display:block;margin-top:14px;font-size:20px;font-weight:600;letter-spacing:-.015em;line-height:1.25}
 .info{display:block;color:var(--soft);font-size:16px;line-height:1.4;margin-top:2px}
-.campagnes{padding-top:0}
-
-.resultats{background:#111;color:#fff}
-.resultats .info{color:#b5b5b5}
-.chiffres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,88px);margin-bottom:64px}
-.chiffres b{display:block;font-size:clamp(52px,8vw,116px);font-weight:800;letter-spacing:-.05em;line-height:.95}
-.chiffres p{margin-top:16px;font-size:20px;line-height:1.45;max-width:34ch;color:#d2d2d2}
-.vues{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.vues .media{aspect-ratio:4/5;background:#222}
-.resultats :focus-visible{outline-color:#fff}
+.sombre{background:#111;color:#fff}
+.sombre .info{color:#b5b5b5}
+.sombre .media{background:#222}
+.sombre :focus-visible{outline-color:#fff}
+.vues .media{aspect-ratio:4/5}
 
 .contact .wrap{display:grid;gap:28px;justify-items:start}
 .contact p{font-size:20px;color:var(--soft);max-width:44ch}
@@ -97,10 +97,9 @@ dialog::backdrop{background:rgba(0,0,0,.9)}
   .hero .btn{padding:13px 20px;font-size:16px}
   .hero .btn.light{display:none}
   .demo{width:100%;height:auto}
-  .phare .wrap{grid-template-columns:minmax(0,1fr)}
+  .phare{grid-template-columns:minmax(0,1fr);margin-top:28px}
+  .vfx{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px;align-items:start}.vfx>div{grid-column:1/-1}
   .etapes{gap:8px;margin-top:28px}
-  .chiffres{grid-template-columns:minmax(0,1fr);margin-bottom:48px}
-  .vues{gap:10px}.vues .nom{font-size:17px}.vues .info{font-size:14px}
   .nom{font-size:18px}.info{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
@@ -110,74 +109,78 @@ dialog::backdrop{background:rgba(0,0,0,.9)}
 
 <nav><div class="wrap">
   <strong>Tao Le Gia</strong>
-  <a class="lien" href="#travaux">Travaux</a>
-  <a class="lien" href="#resultats">Résultats</a>
+  <a class="lien" href="#vfx">VFX IA</a>
+  <a class="lien" href="#clients">Clients</a>
+  <a class="lien" href="#montage">Montage</a>
   <a class="btn dark" href="mailto:tao.legia.pro@gmail.com">Me contacter</a>
 </div></nav>
 
 <main>
 <header class="hero"><div class="wrap">
   <div>
-    <h1>Je donne vie aux pochettes d’albums.</h1>
-    <p>Vidéos courtes en motion et IA. En 2026, une vingtaine pour <b>Warner Music France</b>&nbsp;: Doc Gynéco, IAM, Diam’s, Rohff…</p>
+    <h1>Monteur vidéo, avec&nbsp;l’IA comme&nbsp;VFX.</h1>
+    <p>Je pars de plans réels et j’y ajoute ce qu’on ne peut pas filmer. Je travaille aussi pour <b>Warner Music France</b>.</p>
     <div class="actions">
-      <button type="button" class="btn dark" data-titre="Doc Gynéco" data-videos="campagnes/doc-gyneco.mp4">Voir Doc Gynéco avec le son</button>
-      <a class="btn light" href="#travaux">Tous les travaux</a>
+      <button type="button" class="btn dark" data-titre="Trois exemples" data-videos="campagnes/vfx-blob.mp4;Blobfish|campagnes/vfx-dragon.mp4;Dinosaure et dragon|campagnes/doc-gyneco.mp4;Doc Gynéco">Voir 3 vidéos avec le son</button>
+      <a class="btn light" href="#vfx">Tous les travaux</a>
     </div>
   </div>
-  <video class="demo" id="demo" poster="campagnes/demo.jpg" src="campagnes/demo.mp4" autoplay muted loop playsinline aria-label="Bande démo : extraits de campagnes d’albums"></video>
+  <video class="demo" id="demo" poster="campagnes/demo.jpg" src="campagnes/demo.mp4" autoplay muted loop playsinline aria-label="Bande démo : VFX en IA, campagnes musicales et montages"></video>
 </div></header>
 
-<section class="phare" id="travaux"><div class="wrap">
-  <button type="button" class="tuile" aria-label="Voir la vidéo Doc Gynéco" data-titre="Doc Gynéco" data-videos="campagnes/doc-gyneco.mp4">
-    <span class="media"><img src="campagnes/doc-gyneco.jpg" alt="" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/doc-gyneco-apercu.mp4"></video></span>
-  </button>
+<section class="sombre" id="vfx"><div class="wrap vfx">
   <div>
-    <h2>Doc Gynéco, 30 ans de Première Consultation</h2>
-    <p>J’ai tout fait, de l’idée au montage : la chambre de la pochette recréée en IA, les personnages, puis l’animation sous Seedance.</p>
-    <button type="button" class="btn dark" data-titre="Doc Gynéco" data-videos="campagnes/doc-gyneco.mp4">Voir la vidéo</button>
-    <div class="etapes">
-      <img src="campagnes/doc-gyneco-1.jpg" alt="Personnage à grosse tête dans la chambre" loading="lazy" width="360" height="640">
-      <img src="campagnes/doc-gyneco-2.jpg" alt="Deux personnages mis en scène" loading="lazy" width="360" height="640">
-      <img src="campagnes/doc-gyneco-3.jpg" alt="Apparition du titre Première Consultation" loading="lazy" width="360" height="640">
-      <img src="campagnes/doc-gyneco-4.jpg" alt="Présentation du picture disc" loading="lazy" width="360" height="640">
+    <h2>Le plan est réel.<br>La créature, non.</h2>
+    <p>Je filme en vrai, j’intègre la créature en IA dans le plan, puis je monte. L’IA sert l’idée, elle ne remplace pas le tournage.</p>
+    <p class="preuve"><b>3,8 M</b> de vues avec ces deux vidéos, sur <a href="https://www.tiktok.com/@wota797" target="_blank" rel="noopener">mon TikTok</a>.</p>
+  </div>
+  <button type="button" class="tuile" data-titre="Le blobfish" data-videos="campagnes/vfx-blob.mp4"><span class="media"><img src="campagnes/vfx-blob.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/vfx-blob-apercu.mp4"></video></span><span class="nom">Le blobfish</span><span class="info">1,9 M de vues, 113 000 j’aime</span></button>
+  <button type="button" class="tuile" data-titre="Le dinosaure et le dragon" data-videos="campagnes/vfx-dragon.mp4"><span class="media"><img src="campagnes/vfx-dragon.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/vfx-dragon-apercu.mp4"></video></span><span class="nom">Le dinosaure et le dragon</span><span class="info">1,9 M de vues</span></button>
+</div></section>
+
+<section id="clients"><div class="wrap">
+  <h2>Pour Warner Music France</h2>
+  <div class="phare">
+    <button type="button" class="tuile" aria-label="Voir la vidéo Doc Gynéco" data-titre="Doc Gynéco" data-videos="campagnes/doc-gyneco.mp4"><span class="media"><img src="campagnes/doc-gyneco.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/doc-gyneco-apercu.mp4"></video></span></button>
+    <div>
+      <h3>Doc Gynéco, 30 ans de Première Consultation</h3>
+      <p>J’ai tout fait, de l’idée au montage : la chambre de la pochette recréée en IA, les personnages, puis l’animation sous Seedance.</p>
+      <button type="button" class="btn dark" data-titre="Doc Gynéco" data-videos="campagnes/doc-gyneco.mp4">Voir la vidéo</button>
+      <div class="etapes">
+        <img src="campagnes/doc-gyneco-1.jpg" alt="Personnage à grosse tête dans la chambre" loading="lazy" width="360" height="640">
+        <img src="campagnes/doc-gyneco-2.jpg" alt="Deux personnages mis en scène" loading="lazy" width="360" height="640">
+        <img src="campagnes/doc-gyneco-3.jpg" alt="Apparition du titre Première Consultation" loading="lazy" width="360" height="640">
+        <img src="campagnes/doc-gyneco-4.jpg" alt="Présentation du picture disc" loading="lazy" width="360" height="640">
+      </div>
     </div>
   </div>
-</div></section>
-
-<section class="campagnes"><div class="wrap">
-  <h2>D’autres sorties d’albums</h2>
   <div class="grille">
-    <button type="button" class="tuile" data-titre="IAM" data-videos="campagnes/iam-spot.mp4;Précommande|campagnes/iam-demain.mp4;Sortie demain|campagnes/iam-disponible.mp4;Disponible"><span class="media"><img src="campagnes/iam-spot.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/iam-spot-apercu.mp4"></video><span class="nb">3 vidéos</span></span><span class="nom">IAM</span><span class="info">Hors Norme, campagne en 3 vidéos</span></button>
-    <button type="button" class="tuile" data-titre="Diam’s" data-videos="campagnes/diams.mp4"><span class="media"><img src="campagnes/diams.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/diams-apercu.mp4"></video></span><span class="nom">Diam’s</span><span class="info">Dans ma bulle, 20 ans</span></button>
-    <button type="button" class="tuile" data-titre="Rohff" data-videos="campagnes/rohff.mp4"><span class="media"><img src="campagnes/rohff.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/rohff-apercu.mp4"></video></span><span class="nom">Rohff</span><span class="info">La Vie avant la mort, 25 ans</span></button>
-    <button type="button" class="tuile" data-titre="Hostile Hip Hop" data-videos="campagnes/hostile.mp4"><span class="media"><img src="campagnes/hostile.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/hostile-apercu.mp4"></video></span><span class="nom">Hostile Hip Hop</span><span class="info">La compilation, 30 ans</span></button>
-    <button type="button" class="tuile" data-titre="Renaud" data-videos="campagnes/renaud.mp4"><span class="media"><img src="campagnes/renaud.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/renaud-apercu.mp4"></video></span><span class="nom">Renaud</span><span class="info">Pochette animée, 236&nbsp;000&nbsp;vues</span></button>
-    <button type="button" class="tuile" data-titre="Véronique Sanson" data-videos="campagnes/sanson.mp4"><span class="media"><img src="campagnes/sanson.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/sanson-apercu.mp4"></video></span><span class="nom">Véronique Sanson</span><span class="info">Vancouver, 50 ans</span></button>
-    <button type="button" class="tuile" data-titre="Téléphone" data-videos="campagnes/telephone-rappels.mp4;Rappels|campagnes/telephone-couleur.mp4;Vinyles couleur"><span class="media"><img src="campagnes/telephone-rappels.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/telephone-rappels-apercu.mp4"></video><span class="nb">2 vidéos</span></span><span class="nom">Téléphone</span><span class="info">Rappels et vinyles couleur</span></button>
-    <button type="button" class="tuile" data-titre="Gilbert Bécaud" data-videos="campagnes/becaud.mp4"><span class="media"><img src="campagnes/becaud.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/becaud-apercu.mp4"></video></span><span class="nom">Gilbert Bécaud</span><span class="info">Titre inédit</span></button>
+    <button type="button" class="tuile" data-titre="IAM" data-videos="campagnes/iam-spot.mp4;Précommande|campagnes/iam-demain.mp4;Sortie demain|campagnes/iam-disponible.mp4;Disponible"><span class="media"><img src="campagnes/iam-spot.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/iam-spot-apercu.mp4"></video><span class="nb">3 vidéos</span></span><span class="nom">IAM</span><span class="info">Campagne en 3 vidéos</span></button>
+    <button type="button" class="tuile" data-titre="Diam’s" data-videos="campagnes/diams.mp4"><span class="media"><img src="campagnes/diams.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/diams-apercu.mp4"></video></span><span class="nom">Diam’s</span><span class="info">Vinyle et merchandising</span></button>
+    <button type="button" class="tuile" data-titre="Rohff" data-videos="campagnes/rohff.mp4"><span class="media"><img src="campagnes/rohff.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/rohff-apercu.mp4"></video></span><span class="nom">Rohff</span><span class="info">Réédition des 25 ans</span></button>
+    <button type="button" class="tuile" data-titre="Hostile Hip Hop" data-videos="campagnes/hostile.mp4"><span class="media"><img src="campagnes/hostile.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/hostile-apercu.mp4"></video></span><span class="nom">Hostile Hip Hop</span><span class="info">Compilation des 30 ans</span></button>
   </div>
+  <p class="suite">Une vingtaine de vidéos en 2026, aussi pour Téléphone, Véronique Sanson, Gilbert Bécaud, Michel Polnareff et MC Solaar.</p>
 </div></section>
 
-<section class="resultats" id="resultats"><div class="wrap">
-  <div class="chiffres">
-    <div><b>10,2 M</b><p>de vues en 3 mois sur TikTok avec 40 vidéos pour Bangrz, le média musical de Warner Music France.</p></div>
-    <div><b>76 000</b><p>abonnés en un an pour @sevenandseries, le média cinéma que j’ai lancé de zéro sur Instagram.</p></div>
-  </div>
-  <div class="vues">
-    <a class="tuile" href="https://www.instagram.com/p/DLdGhehiI0s/" target="_blank" rel="noopener"><span class="media"><img src="campagnes/vues-brad.jpg" alt="" loading="lazy" width="640" height="800"><video muted loop playsinline preload="none" data-src="campagnes/vues-brad-apercu.mp4"></video></span><span class="nom">8,9 M de vues</span><span class="info">Brad Pitt et Tom Cruise, edit</span></a>
-    <a class="tuile" href="https://www.instagram.com/reel/DIT4eY6NER_/" target="_blank" rel="noopener"><span class="media"><img src="campagnes/vues-tron.jpg" alt="" loading="lazy" width="640" height="800"><video muted loop playsinline preload="none" data-src="campagnes/vues-tron-apercu.mp4"></video></span><span class="nom">3,3 M de vues</span><span class="info">Tron de 1982 à 2025, edit</span></a>
-    <a class="tuile" href="https://www.youtube.com/watch?v=khQJB-26yi8" target="_blank" rel="noopener"><span class="media"><img src="campagnes/vues-swift.jpg" alt="" loading="lazy" width="640" height="800"><video muted loop playsinline preload="none" data-src="campagnes/vues-swift-apercu.mp4"></video></span><span class="nom">1,1 M de vues</span><span class="info">Swift Guad, clip que j’ai réalisé</span></a>
+<section class="montage" id="montage"><div class="wrap">
+  <h2>Et du montage, tout simplement</h2>
+  <p class="intro">Edits, clips, événements, réseaux sociaux. Pour Bangrz, le média de Warner, mes 40 vidéos TikTok ont fait 10,2 M de vues en 3 mois.</p>
+  <div class="grille vues">
+    <a class="tuile" href="https://www.instagram.com/p/DLdGhehiI0s/" target="_blank" rel="noopener"><span class="media"><img src="campagnes/vues-brad.jpg" alt="" loading="lazy" width="640" height="800"><video muted loop playsinline preload="none" data-src="campagnes/vues-brad-apercu.mp4"></video></span><span class="nom">Brad Pitt et Tom Cruise</span><span class="info">Edit, 8,9 M de vues</span></a>
+    <a class="tuile" href="https://www.instagram.com/reel/DIT4eY6NER_/" target="_blank" rel="noopener"><span class="media"><img src="campagnes/vues-tron.jpg" alt="" loading="lazy" width="640" height="800"><video muted loop playsinline preload="none" data-src="campagnes/vues-tron-apercu.mp4"></video></span><span class="nom">Tron, 1982 à 2025</span><span class="info">Edit, 3,3 M de vues</span></a>
+    <a class="tuile" href="https://www.youtube.com/watch?v=khQJB-26yi8" target="_blank" rel="noopener"><span class="media"><img src="campagnes/vues-swift.jpg" alt="" loading="lazy" width="640" height="800"><video muted loop playsinline preload="none" data-src="campagnes/vues-swift-apercu.mp4"></video></span><span class="nom">Swift Guad</span><span class="info">Clip réalisé et monté, 1,1 M de vues</span></a>
+    <a class="tuile" href="https://www.instagram.com/reel/C9XBdTVI8qF/" target="_blank" rel="noopener"><span class="media"><img src="campagnes/vues-ardentes.jpg" alt="" loading="lazy" width="640" height="800"><video muted loop playsinline preload="none" data-src="campagnes/vues-ardentes-apercu.mp4"></video></span><span class="nom">Festival Les Ardentes</span><span class="info">Récap du premier jour</span></a>
   </div>
 </div></section>
 
 <section class="contact" id="contact"><div class="wrap">
-  <h2>Une sortie à préparer ?</h2>
+  <h2>Une vidéo à faire ?</h2>
   <p>Je suis basé à Paris, disponible en freelance ou en CDI.</p>
   <a class="mail" href="mailto:tao.legia.pro@gmail.com">tao.legia.pro@gmail.com</a>
 </div></section>
 </main>
-<footer><div class="wrap">© 2026 Tao Le Gia · <a href="https://www.instagram.com/sevenandseries/" target="_blank" rel="noopener">@sevenandseries</a></div></footer>
+<footer><div class="wrap">© 2026 Tao Le Gia · <a href="https://www.tiktok.com/@wota797" target="_blank" rel="noopener">TikTok @wota797</a></div></footer>
 
 <dialog id="lb" aria-labelledby="lbTitre"><div class="lb">
   <div class="lb-haut"><span id="lbTitre"></span><button type="button" id="fermer">Fermer</button></div>
@@ -221,7 +224,7 @@ else {
   const vu = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? lance(e.target) : arrete(e.target)), { threshold: .6 });
   document.querySelectorAll('.tuile').forEach(t => {
     const p = t.querySelector('video');
-    if (!souris || t.closest('.phare')) return vu.observe(p);
+    if (!souris || t.closest('.phare, .vfx')) return vu.observe(p);
     t.addEventListener('pointerenter', () => lance(p));
     t.addEventListener('focus', () => lance(p));
     t.addEventListener('pointerleave', () => { arrete(p); p.classList.remove('on'); });
