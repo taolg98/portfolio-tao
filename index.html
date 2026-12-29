@@ -254,7 +254,7 @@ lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
 lb.addEventListener('close', () => { v.pause(); v.removeAttribute('src'); v.load(); if (!calme) joue(demo); });
 
 // Légende de la bande démo, calée sur l'image
-const plans = [[0.0, "Doc Gynéco", "Warner Music France"], [2.292, "Michel Polnareff", "Warner Music France"], [3.167, "La crevette géante", "VFX avec l’IA"], [4.333, "Diam’s", "Warner Music France"], [6.125, "Merch Diam’s", "Warner Music France"], [7.292, "IAM", "Warner Music France"], [8.375, "Rohff", "Warner Music France"], [9.667, "Véronique Sanson", "Warner Music France"], [10.708, "Merch Jeanne Mas", "Warner Music France"], [11.875, "Doc Gynéco", "Warner Music France"], [13.0, "La souris capitaine", "VFX avec l’IA"], [14.0, "Le blobfish", "VFX avec l’IA"], [14.875, "La course des zombies", "VFX avec l’IA"], [15.833, "La crevette géante", "VFX avec l’IA"]];
+const plans = [[0.0, "Doc Gynéco", "Warner Music France"], [2.292, "La crevette géante", "VFX avec l’IA"], [3.458, "Diam’s", "Warner Music France"], [5.25, "Merch Diam’s", "Warner Music France"], [6.417, "IAM", "Warner Music France"], [8.167, "Rohff", "Warner Music France"], [9.458, "Véronique Sanson", "Warner Music France"], [10.5, "Merch Jeanne Mas", "Warner Music France"], [11.667, "Doc Gynéco", "Warner Music France"], [12.792, "La souris capitaine", "VFX avec l’IA"], [13.792, "Le blobfish", "VFX avec l’IA"], [14.667, "La course des zombies", "VFX avec l’IA"], [15.625, "La crevette géante", "VFX avec l’IA"]];
 let dernier = -1;
 (function suit() {
   let i = plans.length - 1;
