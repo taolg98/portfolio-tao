@@ -18,11 +18,11 @@ body{font:400 18px/1.5 Bricolage,system-ui,sans-serif;color:var(--ink);backgroun
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
 img,video{display:block}
-:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:12px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:4px}
 h1,h2,h3{font-weight:700;letter-spacing:-.03em;line-height:1.02;text-wrap:balance}
 h2{font-size:clamp(34px,4.6vw,60px)}
 .wrap{max-width:1320px;margin:0 auto;padding-inline:var(--pad)}
-.btn{display:inline-block;padding:15px 26px;border-radius:99px;font-weight:600;font-size:17px;line-height:1.2;text-decoration:none;white-space:nowrap;transition:background .2s}
+.btn{display:inline-block;padding:15px 26px;border-radius:6px;font-weight:600;font-size:17px;line-height:1.2;text-decoration:none;white-space:nowrap;transition:background .2s}
 .btn.dark{background:var(--ink);color:#fff}.btn.dark:hover{background:#3a3a3a}
 .btn.light{background:#efefef}.btn.light:hover{background:#dfdfdf}
 
@@ -38,14 +38,15 @@ nav .btn{padding:12px 20px;font-size:16px}
 .hero p{margin:28px 0 34px;font-size:clamp(19px,1.7vw,23px);line-height:1.42;max-width:32ch;color:var(--soft)}
 .hero p b{color:var(--ink);font-weight:600}
 .actions{display:flex;flex-wrap:wrap;gap:12px}
-.demo{height:min(calc(100svh - 120px),820px);aspect-ratio:9/16;border-radius:24px;object-fit:cover;background:#111}
+.bande figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:14px;font-size:17px;line-height:1.3;white-space:nowrap}
+.bande b{font-weight:600}.bande span{color:var(--soft)}
+.demo{height:min(calc(100svh - 160px),800px);aspect-ratio:9/16;border-radius:4px;object-fit:cover;background:#111}
 
 section{padding-block:clamp(56px,8vw,112px)}
-.media{display:block;position:relative;overflow:hidden;border-radius:18px;background:#111;aspect-ratio:9/16}
+.media{display:block;position:relative;overflow:hidden;border-radius:4px;background:#111;aspect-ratio:9/16}
 .media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .media video{opacity:0;transition:opacity .25s}
 .media video.on{opacity:1}
-.nb{position:absolute;left:12px;bottom:12px;background:#fff;color:#111;border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600}
 
 .phare{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:center;margin-top:44px}
 .phare h3{font-size:clamp(28px,3vw,42px)}
@@ -60,7 +61,7 @@ section{padding-block:clamp(56px,8vw,112px)}
 .suite{margin-top:36px}.intro{margin-top:20px}
 .premiere{padding-top:0}
 .etapes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
-.etapes img{width:100%;height:auto;border-radius:12px}
+.etapes img{width:100%;height:auto;border-radius:4px}
 
 .grille{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 18px;margin-top:44px;align-items:start}
 .tuile{display:block;width:100%;text-decoration:none}
@@ -84,11 +85,11 @@ dialog{margin:auto;padding:0;border:0;background:none;color:#fff;max-width:100vw
 dialog::backdrop{background:rgba(0,0,0,.9)}
 .lb{display:flex;flex-direction:column;gap:14px;align-items:center;padding:12px}
 .lb-haut{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:18px;font-weight:600}
-.lb video{--r:.5625;height:min(calc(100dvh - 156px),calc((100vw - 24px)/var(--r)));aspect-ratio:var(--r);border-radius:16px;background:#000}
-.lb button{padding:10px 18px;border-radius:99px;background:#333;font-size:15px;font-weight:600}
+.lb video{--r:.5625;height:min(calc(100dvh - 156px),calc((100vw - 24px)/var(--r)));aspect-ratio:var(--r);border-radius:4px;background:#000}
+.lb button{padding:10px 18px;border-radius:6px;background:#333;font-size:15px;font-weight:600}
 .lb button:hover{background:#4a4a4a}
 .lb button[aria-pressed=true]{background:#fff;color:#111}
-.lb :focus-visible{outline-color:#fff;outline-offset:2px;border-radius:99px}
+.lb :focus-visible{outline-color:#fff;outline-offset:2px;border-radius:6px}
 #parts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 #parts:empty{display:none}
 
@@ -104,6 +105,7 @@ dialog::backdrop{background:rgba(0,0,0,.9)}
   .hero .btn{padding:13px 20px;font-size:16px}
   .hero .btn.light{display:none}
   .demo{width:100%;height:auto}
+  .bande{display:flex;flex-direction:column-reverse}.bande figcaption{margin:0 0 10px;font-size:16px}
   .phare{grid-template-columns:minmax(0,1fr);margin-top:28px}
   .vfx{grid-template-columns:minmax(0,1fr);gap:28px}
   .chiffres{grid-template-columns:minmax(0,1fr);gap:36px;margin-top:36px}
@@ -134,7 +136,10 @@ dialog::backdrop{background:rgba(0,0,0,.9)}
       <a class="btn light" href="#warner">Tous les travaux</a>
     </div>
   </div>
-  <video class="demo" id="demo" poster="campagnes/demo.jpg" src="campagnes/demo.mp4" autoplay muted loop playsinline aria-label="Bande démo : vidéos pour Warner Music France, puis VFX IA, puis montage"></video>
+  <figure class="bande">
+    <video class="demo" id="demo" poster="campagnes/demo.jpg" src="campagnes/demo.mp4" autoplay muted loop playsinline aria-label="Bande démo : vidéos pour Warner Music France, puis montage, puis VFX avec l’IA"></video>
+    <figcaption aria-hidden="true"><b id="qui">Doc Gynéco</b><span id="quoi">Warner Music France</span></figcaption>
+  </figure>
 </div></header>
 
 <section id="warner" class="premiere"><div class="wrap">
@@ -155,9 +160,9 @@ dialog::backdrop{background:rgba(0,0,0,.9)}
   </div>
   <div class="grille">
     <button type="button" class="tuile" data-titre="Diam’s" data-videos="campagnes/diams.mp4"><span class="media"><img src="campagnes/diams.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/diams-apercu.mp4"></video></span><span class="nom">Diam’s</span><span class="info">Double vinyle or</span></button>
-    <button type="button" class="tuile" data-titre="IAM" data-videos="campagnes/iam-spot.mp4;Précommande|campagnes/iam-demain.mp4;Sortie demain|campagnes/iam-disponible.mp4;Disponible"><span class="media"><img src="campagnes/iam-spot.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/iam-spot-apercu.mp4"></video><span class="nb">3 vidéos</span></span><span class="nom">IAM</span><span class="info">Campagne en 3 vidéos</span></button>
+    <button type="button" class="tuile" data-titre="IAM" data-videos="campagnes/iam-spot.mp4;Précommande|campagnes/iam-demain.mp4;Sortie demain|campagnes/iam-disponible.mp4;Disponible"><span class="media"><img src="campagnes/iam-spot.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/iam-spot-apercu.mp4"></video></span><span class="nom">IAM</span><span class="info">Campagne en 3 vidéos</span></button>
     <button type="button" class="tuile" data-titre="Rohff" data-videos="campagnes/rohff.mp4"><span class="media"><img src="campagnes/rohff.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/rohff-apercu.mp4"></video></span><span class="nom">Rohff</span><span class="info">Réédition des 25 ans</span></button>
-    <button type="button" class="tuile" data-titre="Téléphone" data-videos="campagnes/telephone-couleur.mp4;Vinyles couleur|campagnes/telephone-rappels.mp4;Rappels"><span class="media"><img src="campagnes/telephone-couleur.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/telephone-couleur-apercu.mp4"></video><span class="nb">2 vidéos</span></span><span class="nom">Téléphone</span><span class="info">Vinyles couleur et Rappels</span></button>
+    <button type="button" class="tuile" data-titre="Téléphone" data-videos="campagnes/telephone-couleur.mp4;Vinyles couleur|campagnes/telephone-rappels.mp4;Rappels"><span class="media"><img src="campagnes/telephone-couleur.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/telephone-couleur-apercu.mp4"></video></span><span class="nom">Téléphone</span><span class="info">Vinyles couleur et Rappels, 2 vidéos</span></button>
     <button type="button" class="tuile" data-titre="Véronique Sanson" data-videos="campagnes/sanson.mp4"><span class="media"><img src="campagnes/sanson.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/sanson-apercu.mp4"></video></span><span class="nom">Véronique Sanson</span><span class="info">Vancouver, 50 ans</span></button>
     <button type="button" class="tuile" data-titre="Michel Polnareff" data-videos="campagnes/polnareff.mp4"><span class="media"><img src="campagnes/polnareff.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/polnareff-apercu.mp4"></video></span><span class="nom">Michel Polnareff</span><span class="info">Réédition de l’album de 1974</span></button>
     <button type="button" class="tuile" data-titre="Renaud" data-videos="campagnes/renaud.mp4"><span class="media"><img src="campagnes/renaud.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/renaud-apercu.mp4"></video></span><span class="nom">Renaud</span><span class="info">Pochette animée, 236 000 vues</span></button>
@@ -179,7 +184,7 @@ dialog::backdrop{background:rgba(0,0,0,.9)}
   <div class="grille">
     <button type="button" class="tuile" data-titre="La souris capitaine" data-videos="campagnes/vfx-bateau.mp4"><span class="media"><img src="campagnes/vfx-bateau.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/vfx-bateau-apercu.mp4"></video></span><span class="nom">La souris capitaine</span><span class="info">Au jardin du Luxembourg</span></button>
     <button type="button" class="tuile" data-titre="Le blobfish" data-videos="campagnes/vfx-blob.mp4"><span class="media"><img src="campagnes/vfx-blob.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/vfx-blob-apercu.mp4"></video></span><span class="nom">Le blobfish</span><span class="info">1,9 M de vues</span></button>
-    <button type="button" class="tuile" data-titre="Le smilodon, le dinosaure et le dragon" data-videos="campagnes/vfx-smilo.mp4;Smilodon|campagnes/vfx-dragon.mp4;Dragon|campagnes/vfx-diplo.mp4;Dinosaure"><span class="media"><img src="campagnes/vfx-smilo.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/vfx-smilo-apercu.mp4"></video><span class="nb">3 vidéos</span></span><span class="nom">Le smilodon et ses amis</span><span class="info">Jusqu’à 1,9 M de vues</span></button>
+    <button type="button" class="tuile" data-titre="Le smilodon, le dinosaure et le dragon" data-videos="campagnes/vfx-smilo.mp4;Smilodon|campagnes/vfx-dragon.mp4;Dragon|campagnes/vfx-diplo.mp4;Dinosaure"><span class="media"><img src="campagnes/vfx-smilo.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/vfx-smilo-apercu.mp4"></video></span><span class="nom">Le smilodon et ses amis</span><span class="info">3 vidéos, jusqu’à 1,9 M de vues</span></button>
     <button type="button" class="tuile" data-titre="Le vol pour Hanoï" data-videos="campagnes/vfx-avion.mp4"><span class="media"><img src="campagnes/vfx-avion.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/vfx-avion-apercu.mp4"></video></span><span class="nom">Le vol pour Hanoï</span><span class="info">Accident d’avion simulé</span></button>
   </div>
 </div></section>
@@ -241,6 +246,16 @@ v.addEventListener('loadedmetadata', () => v.style.setProperty('--r', v.videoWid
 $('fermer').onclick = () => lb.close();
 lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
 lb.addEventListener('close', () => { v.pause(); v.removeAttribute('src'); v.load(); if (!calme) joue(demo); });
+
+// Légende de la bande démo, calée sur l'image
+const plans = [[0.0, "Doc Gynéco", "Warner Music France"], [1.083, "Diam’s", "Warner Music France"], [3.0, "IAM", "Warner Music France"], [4.083, "Rohff", "Warner Music France"], [4.833, "Téléphone", "Warner Music France"], [5.667, "Étienne Daho", "Warner Music France"], [6.75, "Michel Polnareff", "Warner Music France"], [7.792, "Renaud", "Warner Music France"], [8.958, "Sheila", "Warner Music France"], [9.417, "Rohff", "Warner Music France"], [9.833, "Véronique Sanson", "Warner Music France"], [10.25, "Doc Gynéco", "Warner Music France"], [11.083, "Aya Nakamura", "Montage"], [11.5, "Burna Boy", "Montage"], [11.917, "Festival Les Ardentes", "Montage"], [12.5, "Swift Guad", "Montage"], [13.0, "La crevette géante", "VFX avec l’IA"], [13.917, "La souris capitaine", "VFX avec l’IA"], [14.917, "La course des zombies", "VFX avec l’IA"], [16.417, "Le blobfish", "VFX avec l’IA"], [17.25, "Le smilodon", "VFX avec l’IA"], [18.083, "La crevette géante", "VFX avec l’IA"]];
+let dernier = -1;
+(function suit() {
+  let i = plans.length - 1;
+  while (i > 0 && plans[i][0] > demo.currentTime + .02) i--;
+  if (i !== dernier) { dernier = i; $('qui').textContent = plans[i][1]; $('quoi').textContent = plans[i][2]; }
+  requestAnimationFrame(suit);
+})();
 
 // Aperçus : au survol avec une souris, à l'écran au doigt
 if (calme) { demo.removeAttribute('autoplay'); demo.pause(); demo.controls = true; }
