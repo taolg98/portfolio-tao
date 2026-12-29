@@ -68,7 +68,7 @@ section{padding-block:clamp(56px,8vw,112px)}
 .chiffres p{margin-top:14px;font-size:19px;line-height:1.45;color:#d2d2d2;max-width:30ch}
 .suite,.intro{font-size:20px;line-height:1.5;color:var(--soft);max-width:60ch}
 .suite{margin-top:36px}.intro{margin-top:20px}
-.premiere{padding-top:0}
+.premiere{padding-top:clamp(28px,3vw,52px)}
 
 .grille{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 18px;margin-top:44px;align-items:start}
 .tuile{display:block;width:100%;text-decoration:none}
@@ -221,14 +221,14 @@ dialog::backdrop{background:rgba(0,0,0,.9)}
     <button type="button" class="tuile" tabindex="-1" aria-hidden="true" data-titre="The fight" data-videos="../campagnes/vfx-crevette.mp4"><span class="media"><img src="../campagnes/vfx-m3.jpg" alt="" loading="lazy" width="720" height="1280"><video muted loop playsinline preload="none" data-src="../campagnes/vfx-m3.mp4"></video></span></button>
     <button type="button" class="tuile" tabindex="-1" aria-hidden="true" data-titre="The fight" data-videos="../campagnes/vfx-crevette.mp4"><span class="media"><img src="../campagnes/vfx-m4.jpg" alt="" loading="lazy" width="720" height="1280"><video muted loop playsinline preload="none" data-src="../campagnes/vfx-m4.mp4"></video></span></button>
   </div>
-  <button type="button" class="tuile large" data-titre="The chase" data-videos="../campagnes/vfx-zombies.mp4"><span class="media"><img src="../campagnes/vfx-zombies.jpg" alt="" loading="lazy" width="1600" height="900"><video muted loop playsinline preload="none" data-src="../campagnes/vfx-zombies-apercu.mp4"></video></span><span class="nom">The zombie chase</span><span class="info">Real footage, relit, with zombies added</span></button>
+  <button type="button" class="tuile large" data-titre="The chase" data-videos="../campagnes/vfx-zombies.mp4"><span class="media"><img src="../campagnes/vfx-zombies.jpg" alt="" loading="lazy" width="1600" height="900"><video muted loop playsinline preload="none" data-src="../campagnes/vfx-zombies-apercu.mp4"></video></span><span class="nom">The zombie chase</span><span class="info">Real footage, relit, zombies added, 80,700 views</span></button>
   <div class="wrap">
   <div class="grille trois">
-    <button type="button" class="tuile" data-titre="Captain Mouse" data-videos="../campagnes/vfx-bateau.mp4"><span class="media"><img src="../campagnes/vfx-bateau.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="../campagnes/vfx-bateau-apercu.mp4"></video></span><span class="nom">Captain Mouse</span><span class="info">In the Luxembourg Gardens, Paris</span></button>
-    <button type="button" class="tuile" data-titre="The blobfish" data-videos="../campagnes/vfx-blob.mp4"><span class="media"><img src="../campagnes/vfx-blob.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="../campagnes/vfx-blob-apercu.mp4"></video></span><span class="nom">The blobfish</span><span class="info">Evening bath in the sink</span></button>
-    <button type="button" class="tuile" data-titre="The sabre-tooth, the dinosaur and the dragon" data-videos="../campagnes/vfx-smilo.mp4;Sabre-tooth|../campagnes/vfx-dragon.mp4;Dragon|../campagnes/vfx-diplo.mp4;Dinosaur"><span class="media"><img src="../campagnes/vfx-smilo.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="../campagnes/vfx-smilo-apercu.mp4"></video></span><span class="nom">The sabre-tooth and friends</span><span class="info">Sabre-tooth, dragon and dinosaur, 3 videos</span></button>
+    <button type="button" class="tuile" data-titre="Captain Mouse" data-videos="../campagnes/vfx-bateau.mp4"><span class="media"><img src="../campagnes/vfx-bateau.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="../campagnes/vfx-bateau-apercu.mp4"></video></span><span class="nom">Captain Mouse</span><span class="info">In the Luxembourg Gardens, Paris, 569,000 views</span></button>
+    <button type="button" class="tuile" data-titre="The blobfish" data-videos="../campagnes/vfx-blob.mp4"><span class="media"><img src="../campagnes/vfx-blob.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="../campagnes/vfx-blob-apercu.mp4"></video></span><span class="nom">The blobfish</span><span class="info">Evening bath in the sink, 1.9M views</span></button>
+    <button type="button" class="tuile" data-titre="The sabre-tooth, the dinosaur and the dragon" data-videos="../campagnes/vfx-smilo.mp4;Sabre-tooth|../campagnes/vfx-dragon.mp4;Dragon|../campagnes/vfx-diplo.mp4;Dinosaur"><span class="media"><img src="../campagnes/vfx-smilo.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="../campagnes/vfx-smilo-apercu.mp4"></video></span><span class="nom">The sabre-tooth and friends</span><span class="info">3 videos, 3.6M views</span></button>
   </div>
-  <p class="suite">These comedy videos reached up to 1.9M views on <a href="https://www.tiktok.com/@wota797" target="_blank" rel="noopener">my TikTok</a>.</p>
+  <p class="suite">These videos are on <a href="https://www.tiktok.com/@wota797" target="_blank" rel="noopener">my TikTok</a>.</p>
 </div></section>
 
 <section class="montage" id="montage"><div class="wrap">
@@ -246,7 +246,7 @@ dialog::backdrop{background:rgba(0,0,0,.9)}
   <div class="chiffres">
     <div><b>10.2M</b><p>views and 30,000 new followers in 3 months, with 40 videos for Bangrz, Warner Music France’s media brand.</p></div>
     <div><b>76,000</b><p>followers and over 50M views in one year on Instagram for @sevenandseries, a film page I started from scratch.</p></div>
-    <div><b>17,600</b><p>followers on <a href="https://www.tiktok.com/@wota797" target="_blank" rel="noopener">my TikTok</a>, with my AI VFX comedy videos.</p></div>
+    <div><b>8.4M</b><p>views and 17,600 followers on <a href="https://www.tiktok.com/@wota797" target="_blank" rel="noopener">my TikTok</a>, from 19 videos.</p></div>
   </div>
   <p class="suite">I also rebuilt the visual identity and editorial line of Parole Lyrics France, a channel with 696,000 subscribers.</p>
 </div></section>

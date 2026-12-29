@@ -68,7 +68,7 @@ section{padding-block:clamp(56px,8vw,112px)}
 .chiffres p{margin-top:14px;font-size:19px;line-height:1.45;color:#d2d2d2;max-width:30ch}
 .suite,.intro{font-size:20px;line-height:1.5;color:var(--soft);max-width:60ch}
 .suite{margin-top:36px}.intro{margin-top:20px}
-.premiere{padding-top:0}
+.premiere{padding-top:clamp(28px,3vw,52px)}
 
 .grille{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 18px;margin-top:44px;align-items:start}
 .tuile{display:block;width:100%;text-decoration:none}
@@ -221,14 +221,14 @@ dialog::backdrop{background:rgba(0,0,0,.9)}
     <button type="button" class="tuile" tabindex="-1" aria-hidden="true" data-titre="Le combat" data-videos="campagnes/vfx-crevette.mp4"><span class="media"><img src="campagnes/vfx-m3.jpg" alt="" loading="lazy" width="720" height="1280"><video muted loop playsinline preload="none" data-src="campagnes/vfx-m3.mp4"></video></span></button>
     <button type="button" class="tuile" tabindex="-1" aria-hidden="true" data-titre="Le combat" data-videos="campagnes/vfx-crevette.mp4"><span class="media"><img src="campagnes/vfx-m4.jpg" alt="" loading="lazy" width="720" height="1280"><video muted loop playsinline preload="none" data-src="campagnes/vfx-m4.mp4"></video></span></button>
   </div>
-  <button type="button" class="tuile large" data-titre="La course" data-videos="campagnes/vfx-zombies.mp4"><span class="media"><img src="campagnes/vfx-zombies.jpg" alt="" loading="lazy" width="1600" height="900"><video muted loop playsinline preload="none" data-src="campagnes/vfx-zombies-apercu.mp4"></video></span><span class="nom">La course des zombies</span><span class="info">Plan vraiment tourné, lumière refaite et zombies ajoutés</span></button>
+  <button type="button" class="tuile large" data-titre="La course" data-videos="campagnes/vfx-zombies.mp4"><span class="media"><img src="campagnes/vfx-zombies.jpg" alt="" loading="lazy" width="1600" height="900"><video muted loop playsinline preload="none" data-src="campagnes/vfx-zombies-apercu.mp4"></video></span><span class="nom">La course des zombies</span><span class="info">Plan vraiment tourné, lumière refaite, zombies ajoutés, 80&nbsp;700 vues</span></button>
   <div class="wrap">
   <div class="grille trois">
-    <button type="button" class="tuile" data-titre="La souris capitaine" data-videos="campagnes/vfx-bateau.mp4"><span class="media"><img src="campagnes/vfx-bateau.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/vfx-bateau-apercu.mp4"></video></span><span class="nom">La souris capitaine</span><span class="info">Au jardin du Luxembourg</span></button>
-    <button type="button" class="tuile" data-titre="Le blobfish" data-videos="campagnes/vfx-blob.mp4"><span class="media"><img src="campagnes/vfx-blob.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/vfx-blob-apercu.mp4"></video></span><span class="nom">Le blobfish</span><span class="info">Bain du soir dans le lavabo</span></button>
-    <button type="button" class="tuile" data-titre="Le smilodon, le dinosaure et le dragon" data-videos="campagnes/vfx-smilo.mp4;Smilodon|campagnes/vfx-dragon.mp4;Dragon|campagnes/vfx-diplo.mp4;Dinosaure"><span class="media"><img src="campagnes/vfx-smilo.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/vfx-smilo-apercu.mp4"></video></span><span class="nom">Le smilodon et ses amis</span><span class="info">Smilodon, dragon et dinosaure, 3 vidéos</span></button>
+    <button type="button" class="tuile" data-titre="La souris capitaine" data-videos="campagnes/vfx-bateau.mp4"><span class="media"><img src="campagnes/vfx-bateau.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/vfx-bateau-apercu.mp4"></video></span><span class="nom">La souris capitaine</span><span class="info">Au jardin du Luxembourg, 569&nbsp;000 vues</span></button>
+    <button type="button" class="tuile" data-titre="Le blobfish" data-videos="campagnes/vfx-blob.mp4"><span class="media"><img src="campagnes/vfx-blob.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/vfx-blob-apercu.mp4"></video></span><span class="nom">Le blobfish</span><span class="info">Bain du soir dans le lavabo, 1,9&nbsp;M de vues</span></button>
+    <button type="button" class="tuile" data-titre="Le smilodon, le dinosaure et le dragon" data-videos="campagnes/vfx-smilo.mp4;Smilodon|campagnes/vfx-dragon.mp4;Dragon|campagnes/vfx-diplo.mp4;Dinosaure"><span class="media"><img src="campagnes/vfx-smilo.jpg" alt="" loading="lazy" width="540" height="960"><video muted loop playsinline preload="none" data-src="campagnes/vfx-smilo-apercu.mp4"></video></span><span class="nom">Le smilodon et ses amis</span><span class="info">3 vidéos, 3,6&nbsp;M de vues</span></button>
   </div>
-  <p class="suite">Ces vidéos d’humour ont fait jusqu’à 1,9&nbsp;M de vues sur <a href="https://www.tiktok.com/@wota797" target="_blank" rel="noopener">mon TikTok</a>.</p>
+  <p class="suite">Ces vidéos sont sur <a href="https://www.tiktok.com/@wota797" target="_blank" rel="noopener">mon TikTok</a>.</p>
 </div></section>
 
 <section class="montage" id="montage"><div class="wrap">
@@ -246,7 +246,7 @@ dialog::backdrop{background:rgba(0,0,0,.9)}
   <div class="chiffres">
     <div><b>10,2&nbsp;M</b><p>de vues et 30&nbsp;000 abonnés gagnés en 3&nbsp;mois, avec 40 vidéos pour Bangrz, le média de Warner Music France.</p></div>
     <div><b>76&nbsp;000</b><p>abonnés et plus de 50&nbsp;M de vues en un an sur Instagram pour @sevenandseries, un média cinéma lancé de zéro.</p></div>
-    <div><b>17&nbsp;600</b><p>abonnés sur <a href="https://www.tiktok.com/@wota797" target="_blank" rel="noopener">mon TikTok</a>, avec mes vidéos d’humour en VFX IA.</p></div>
+    <div><b>8,4&nbsp;M</b><p>de vues et 17&nbsp;600 abonnés sur <a href="https://www.tiktok.com/@wota797" target="_blank" rel="noopener">mon TikTok</a>, en 19 vidéos.</p></div>
   </div>
   <p class="suite">J’ai aussi refait l’identité visuelle et la ligne éditoriale de Parole Lyrics France, une chaîne de 696&nbsp;000 abonnés.</p>
 </div></section>
