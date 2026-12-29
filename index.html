@@ -10,93 +10,112 @@
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-:root{--gris:#626262;--trait:#dcdcdc;--pad:clamp(18px,3.6vw,48px);--ec:clamp(8px,1.1vw,14px)}
+:root{--gris:#626262;--trait:#dcdcdc;--pad:clamp(18px,4.4vw,96px);--ec:clamp(8px,.85vw,18px)}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:60px}
-body{font:400 16px/1.5 Archivo,system-ui,sans-serif;color:#000;background:#fff;-webkit-font-smoothing:antialiased;overflow-x:clip}
+/* Tout est en rem : la page entière grandit doucement sur les très grands écrans */
+html{font-size:clamp(16px,calc(9.87px + .4255vw),21px);scroll-behavior:smooth;scroll-padding-top:3.75rem}
+body{font:400 1rem/1.5 Archivo,system-ui,sans-serif;color:#000;background:#fff;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;overflow-x:clip}
 a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
 img,video{display:block}
-:focus-visible{outline:3px solid #000;outline-offset:3px}
-h1,h2{font-stretch:118%;font-weight:680;letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
-h1{font-size:clamp(29px,3.6vw,50px)}
-h2{font-size:clamp(22px,2.05vw,29px)}
-.wrap{max-width:1296px;margin:0 auto;padding-inline:var(--pad)}
-.btn{display:inline-block;padding:9px 16px;background:#000;color:#fff;font-weight:600;font-size:15px;line-height:1.3;text-decoration:none;white-space:nowrap}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+h1,h2,h3{font-stretch:118%;font-weight:680;letter-spacing:-.025em;line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(2.1rem,5.1vw,6.2rem);letter-spacing:-.035em;line-height:1}
+h2{font-size:clamp(1.65rem,2.9vw,2.7rem)}
+h3{font-size:clamp(1.5rem,2.3vw,2.1rem)}
+.wrap{max-width:calc(100rem + 2*var(--pad));margin:0 auto;padding-inline:var(--pad)}
+.btn{display:inline-block;padding:.6rem 1.05rem;background:#000;color:#fff;font-weight:600;font-size:.95rem;line-height:1.3;text-decoration:none;white-space:nowrap}
 .btn:hover{background:#3d3d3d}
-.btn.grand{padding:13px 22px;font-size:16px}
+.btn.grand{padding:.85rem 1.4rem;font-size:1rem}
+.btn.clair{background:none;color:#000;box-shadow:inset 0 0 0 1px #000}.btn.clair:hover{background:#ededed}
 
 nav{position:sticky;top:0;z-index:5;background:#fff}
-nav .wrap{display:flex;align-items:center;gap:26px;height:60px;font-size:15px}
+nav .wrap{display:flex;align-items:center;gap:1.6rem;height:3.75rem;font-size:.95rem}
 nav a{text-decoration:none;white-space:nowrap}
-.moi{margin-right:auto;font-weight:680;font-stretch:118%;font-size:17px;letter-spacing:-.02em}
-nav .lien:hover,.langue:hover{text-decoration:underline}
-nav .lien[aria-current]{text-decoration:underline;text-decoration-thickness:2px}
+.moi{margin-right:auto;font-weight:680;font-stretch:118%;font-size:1.1rem;letter-spacing:-.02em}
+nav .lien:hover,.langue:hover,nav .lien[aria-current]{text-decoration:underline}
+nav .lien[aria-current]{text-decoration-thickness:2px}
 
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px clamp(32px,6vw,90px);align-items:end;padding-block:clamp(20px,3.4vh,40px) clamp(22px,3.4vh,36px)}
-.hero p{font-size:17px;max-width:46ch;margin-bottom:18px}
-.defile{overflow-x:auto;scrollbar-width:none}.defile::-webkit-scrollbar{display:none}
-.piste{display:flex;width:max-content}
-.vig{flex:none;margin-right:var(--ec)}
-.vig .media{height:clamp(300px,calc(100svh - 312px),520px);aspect-ratio:var(--r)}
+/* Une seule grille : le texte à gauche, les images à droite */
+.hero .wrap,.bloc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.35fr);column-gap:clamp(2rem,3.6vw,4.5rem)}
+.hero .wrap{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding-block:1rem 0}
+.hero p{font-size:1.15rem;max-width:40ch;margin:1.6rem 0 1.7rem}
+.actions{display:flex;flex-wrap:wrap;gap:.6rem}
+.reel{display:block;height:min(calc(100svh - 7.6rem),52rem);aspect-ratio:9/16;background:#1c1c1c}
+.reel video{width:100%;height:100%;object-fit:cover}
+figcaption{display:flex;justify-content:space-between;gap:1rem;margin-top:.6rem;font-size:.95rem;line-height:1.3;width:0;min-width:100%;white-space:nowrap}
+figcaption b{font-weight:620}figcaption span{color:var(--gris)}
 
 .media{display:block;position:relative;overflow:hidden;background:#1c1c1c;aspect-ratio:var(--r)}
 .media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .media video{opacity:0}.media video.on{opacity:1}
 
-section{padding-top:clamp(56px,6.4vw,88px)}
-.tete{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px clamp(32px,6vw,90px);align-items:end;margin-bottom:22px}
-.tete p,.note{color:var(--gris)}
-.tete a{color:#000}
-.note{margin-top:22px}
-.tuile{display:block;min-width:0;width:100%}
-.nom{display:block;margin-top:9px;font-weight:620;line-height:1.3}
-.info{display:block;color:var(--gris);font-size:14.5px;line-height:1.35}
-.tuile:hover .nom{text-decoration:underline;text-underline-offset:4px}
-.cinq{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px var(--ec);align-items:start}
+section{padding-block:clamp(3.2rem,5.4vw,5.6rem) 0}
+.noir{background:#000;color:#fff;margin-top:clamp(3.2rem,5.4vw,5.6rem);padding-bottom:clamp(3.2rem,5.4vw,5.6rem);--gris:#b4b4b4}
+.noir .btn{background:#fff;color:#000}.noir .btn:hover{background:#d6d6d6}
+.tete{margin-bottom:clamp(1.8rem,3vw,3rem)}
+.tete p{margin-top:.7rem;color:var(--gris);max-width:62ch}
+.bloc+.bloc{margin-top:clamp(2.6rem,4.2vw,4.6rem)}
+.rail{align-self:start;position:sticky;top:5rem}
+.rail p{margin-top:.8rem;max-width:44ch;color:var(--gris)}
+.rail .sous{margin-top:.35rem}.rail .role,.rail .sous,.rail a{color:inherit}.rail b{font-weight:620}
+.rail .btn{margin-top:1.3rem}
+.noir .rail .btn{color:#000}
+.quatre{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5rem var(--ec);align-items:start}
+.cinq{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.5rem var(--ec);align-items:start}
 .mixte{display:flex;align-items:flex-start;gap:var(--ec)}.mixte .tuile{flex:var(--r) 1 0}
+.tuile{display:block;min-width:0;width:100%}
+.nom{display:block;margin-top:.55rem;font-weight:620;line-height:1.3}
+.info{display:block;color:var(--gris);font-size:.9rem;line-height:1.35}
+.tuile:hover .nom{text-decoration:underline;text-underline-offset:4px}
 
 .comptes{list-style:none;border-top:1px solid #000}
-.comptes li{display:grid;grid-template-columns:1.1fr 2.1fr 1.2fr 1.5fr;gap:4px 24px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--trait)}
-.comptes b{font-weight:620}.quoi{color:var(--gris)}
-.comptes li:last-child{border:0}
-.fort{font-stretch:118%;font-weight:680;font-size:clamp(20px,2.05vw,29px);letter-spacing:-.025em;line-height:1.1;white-space:nowrap}
+.comptes li{display:grid;grid-template-columns:1fr auto;gap:.15rem 1.5rem;align-items:baseline;padding:1rem 0;border-bottom:1px solid var(--trait)}
+.comptes b{font-weight:620;font-size:1.1rem}.quoi{color:var(--gris);grid-row:2}
+.fort{font-stretch:118%;font-weight:680;font-size:clamp(1.3rem,2.3vw,2.1rem);letter-spacing:-.025em;line-height:1.1;white-space:nowrap;text-align:right}
+.plus{grid-row:2;grid-column:2;text-align:right}
 
-#contact{padding-bottom:56px}
-.fin{border-top:1px solid #000;padding-top:36px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px clamp(32px,6vw,90px)}
-.fin p{margin-top:10px}
-.mail{display:inline-block;margin-top:26px;font-size:clamp(20px,2.7vw,38px);font-weight:680;font-stretch:112%;letter-spacing:-.03em;line-height:1.2}
-.fin .liens{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:20px}
-dl{display:grid;gap:12px;align-content:start}dt{font-weight:620}dd{color:var(--gris)}
+#contact{padding-bottom:4rem}
+.fin{border-top:1px solid #000;padding-top:2.4rem}
+.mail{display:inline-block;font-size:clamp(1.3rem,3.6vw,3.4rem);font-weight:680;font-stretch:112%;letter-spacing:-.035em;line-height:1.15}
+.liens{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin-top:1.2rem}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 2rem;margin-top:2.4rem}dt{font-weight:620}dd{color:var(--gris)}
 
 dialog{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;background:#000;color:#fff}
-dialog{grid-template-columns:minmax(0,1fr) 380px}dialog[open]{display:grid}
-dialog :focus-visible{outline-color:#fff}
-dialog.vertical{grid-template-columns:minmax(0,1fr) minmax(400px,1fr)}
+dialog{grid-template-columns:minmax(0,1fr) 24rem}dialog[open]{display:grid}
+dialog.vertical{grid-template-columns:minmax(0,1fr) minmax(25rem,1fr)}
 .scene{display:flex;align-items:center;justify-content:center;min-height:0;min-width:0;padding:24px}.vertical .scene{justify-content:flex-end}
 .scene video{max-width:100%;max-height:calc(100dvh - 48px);aspect-ratio:var(--r,.5625);background:#000}
 .scene video.h,.scene video.l{width:min(100%,calc((100dvh - 48px)*var(--r)));height:auto}
 .cote{display:flex;flex-direction:column;padding:24px 32px 24px 8px;min-height:0}
-.fermer{align-self:flex-end;padding:9px 16px;background:#fff;color:#000;font-weight:600;font-size:15px}
-.vertical .cote{padding-left:32px}.vertical .fiche{max-width:440px}.vertical .pas{width:min(100%,440px)}
+.fermer{align-self:flex-end;padding:9px 16px;background:#fff;color:#000;font-weight:600;font-size:.95rem}
+.vertical .cote{padding-left:32px}.vertical .fiche{max-width:28rem}.vertical .pas{width:min(100%,28rem)}
 .fiche{margin-block:auto;overflow-y:auto;padding:12px 4px}
-.fiche h2{font-size:30px}.fiche p{margin-top:12px;color:#d0d0d0}.fiche p b{color:#fff;font-weight:620}
+.fiche h2{font-size:2rem}.fiche p{margin-top:12px;color:#d0d0d0}.fiche p b{color:#fff;font-weight:620}
 .fiche .lbInfo{margin-top:6px;color:#fff}
 .fiche a{display:inline-block;margin-top:18px}
 #parts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}#parts:empty{display:none}
-#parts button{padding:9px 14px;font-size:15px;font-weight:600;box-shadow:inset 0 0 0 1px #777}
+#parts button{padding:9px 14px;font-size:.95rem;font-weight:600;box-shadow:inset 0 0 0 1px #777}
 #parts button[aria-pressed=true]{background:#fff;color:#000;box-shadow:none}
 .pas{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .pas button{padding:13px 16px;font-weight:600;background:#262626;text-align:center}.pas button:hover{background:#3d3d3d}
 
 @media(max-width:900px){
   nav .lien{display:none}
-  .hero .wrap,.tete,.fin{grid-template-columns:minmax(0,1fr);gap:14px}
-  .fin{gap:36px}
-  .cinq{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .glisse{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:clamp(150px,30vw,230px);overflow-x:auto;margin-inline:calc(-1*var(--pad));padding-inline:var(--pad);scroll-padding-inline:var(--pad);scroll-snap-type:x proximity;scrollbar-width:none}
+  .bloc{grid-template-columns:minmax(0,1fr);row-gap:1.3rem}
+  .hero p{font-size:1.05rem;margin:1rem 0 1.2rem}
+  .reel{height:min(calc(100svh - 7rem),34rem)}
+  .rail{position:static}.rail p{max-width:60ch}
+  /* Projet sur téléphone : nom, images, puis texte */
+  article.bloc{display:flex;flex-direction:column;gap:0}
+  .bloc+.bloc{margin-top:3.4rem}
+  article .rail{display:contents}
+  article .rail p:not(.sous),article .rail .btn{order:2}
+  article .rail .btn{align-self:flex-start;margin-top:1rem}
+  article>.quatre,article>.tuile{order:1;margin-top:1rem}
+  .glisse{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:clamp(150px,34vw,300px);overflow-x:auto;margin-inline:calc(-1*var(--pad));padding-inline:var(--pad);scroll-padding-inline:var(--pad);scroll-snap-type:x proximity;scrollbar-width:none}
+  .glisse::-webkit-scrollbar{display:none}
   .glisse .tuile{scroll-snap-align:start}
-  .comptes li{grid-template-columns:1fr auto}.quoi{grid-column:1/-1;grid-row:2}.fort{grid-row:1;grid-column:2}.plus{grid-column:1/-1}
   dialog[open]{display:flex;flex-direction:column}
   .scene{order:2;flex:1;padding:0 12px}
   .scene video,.scene video.h,.scene video.l{width:auto;height:auto;max-width:100%;max-height:100%}
@@ -107,15 +126,20 @@ dialog.vertical{grid-template-columns:minmax(0,1fr) minmax(400px,1fr)}
   .pas{order:4;padding:0 12px 14px;flex:none}
 }
 @media(max-width:620px){
-  nav .wrap{gap:18px}
-  .hero p{font-size:16px}
-  .vig .media{height:clamp(260px,calc(100svh - 400px),420px)}
-  .cinq:not(.glisse){grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 8px}
-  .glisse{grid-auto-columns:44%}
-  .mixte{flex-wrap:wrap;gap:20px 8px}
-  #vfx .tuile{flex:none;width:100%}#vfx .tuile:first-child .media{aspect-ratio:4/5}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:.8rem;row-gap:1.6rem}
+  .hero figure{justify-self:center}
+  .reel{height:auto;width:min(calc(100vw - 2*var(--pad)),calc((100svh - 6.5rem)*.5625))}
+  nav .wrap{gap:1.1rem}
+  .actions .btn{flex:1;text-align:center;padding-inline:.6rem}
+  .quatre:not(.glisse){grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem 8px}
+  .quatre.glisse{grid-auto-columns:62vw}
+  .cinq.glisse{grid-auto-columns:44vw}
+  .mixte{flex-wrap:wrap;gap:1.25rem 8px}
   #montage .tuile:last-child{flex:none;width:100%}
+  .comptes li{grid-template-columns:1fr auto}.quoi{grid-row:2;grid-column:1/-1}.plus{grid-row:3;grid-column:1/-1;text-align:left}
+  dl{grid-template-columns:minmax(0,1fr)}
 }
+@media(max-height:500px){#quoi{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -123,32 +147,36 @@ dialog.vertical{grid-template-columns:minmax(0,1fr) minmax(400px,1fr)}
 <nav><div class="wrap"><a class="moi" href="#haut">Tao Le Gia</a>
 <a class="lien" href="#warner">Warner</a><a class="lien" href="#vfx">VFX IA</a><a class="lien" href="#tiktok">TikTok</a><a class="lien" href="#montage">Montage</a><a class="lien" href="#comptes">Comptes</a><a class="langue" href="en/" hreflang="en" lang="en" aria-label="English version">EN</a><a class="btn" href="mailto:tao.legia.pro@gmail.com">Me contacter</a></div></nav>
 <main id="haut">
-<header class="hero">
-<div class="wrap"><h1>Montage, motion design et VFX avec l’IA</h1><div><p>Je crée les vidéos de sortie de Doc Gynéco, IAM et Diam’s pour Warner Music France. Basé à Paris, disponible en freelance ou en CDI.</p><button type="button" class="btn grand" data-id="bande-demo">Voir la bande démo</button></div></div>
-<div class="defile" id="defile" role="group" aria-label="Extraits de mes vidéos"><div class="piste"><button type="button" class="vig" data-id="doc-gyneco" aria-label="Voir : Doc Gynéco"><span class="media" style="--r:0.5625"><img src="campagnes/doc-p.jpg" alt=""><video muted loop playsinline preload="none" data-src="campagnes/doc-apercu.mp4"></video></span></button><button type="button" class="vig" data-id="crevette" aria-label="Voir : La crevette géante"><span class="media" style="--r:0.5625"><img src="campagnes/crevette-p.jpg" alt=""><video muted loop playsinline preload="none" data-src="campagnes/crevette-apercu.mp4"></video></span></button><button type="button" class="vig" data-id="diams" aria-label="Voir : Diam’s"><span class="media" style="--r:0.5625"><img src="campagnes/diams.jpg" alt=""><video muted loop playsinline preload="none" data-src="campagnes/diams-apercu.mp4"></video></span></button><button type="button" class="vig" data-id="blobfish" aria-label="Voir : Le blobfish"><span class="media" style="--r:0.5625"><img src="campagnes/vfx-blob.jpg" alt=""><video muted loop playsinline preload="none" data-src="campagnes/vfx-blob-apercu.mp4"></video></span></button><button type="button" class="vig" data-id="zombies" aria-label="Voir : La course des zombies"><span class="media" style="--r:1.7778"><img src="campagnes/m-zombies-p.jpg" alt=""><video muted loop playsinline preload="none" data-src="campagnes/m-zombies-apercu.mp4"></video></span></button><button type="button" class="vig" data-id="telephone" aria-label="Voir : Téléphone"><span class="media" style="--r:0.5625"><img src="campagnes/telephone-couleur.jpg" alt=""><video muted loop playsinline preload="none" data-src="campagnes/telephone-couleur-apercu.mp4"></video></span></button><button type="button" class="vig" data-id="iam" aria-label="Voir : IAM"><span class="media" style="--r:0.5625"><img src="campagnes/iam-p.jpg" alt=""><video muted loop playsinline preload="none" data-src="campagnes/iam-apercu.mp4"></video></span></button><button type="button" class="vig" data-id="smilodon" aria-label="Voir : Le smilodon"><span class="media" style="--r:0.5625"><img src="campagnes/vfx-smilo.jpg" alt=""><video muted loop playsinline preload="none" data-src="campagnes/vfx-smilo-apercu.mp4"></video></span></button><button type="button" class="vig" data-id="rohff" aria-label="Voir : Rohff"><span class="media" style="--r:0.5625"><img src="campagnes/rohff.jpg" alt=""><video muted loop playsinline preload="none" data-src="campagnes/rohff-apercu.mp4"></video></span></button><button type="button" class="vig" data-id="souris" aria-label="Voir : La souris capitaine"><span class="media" style="--r:0.5625"><img src="campagnes/vfx-bateau.jpg" alt=""><video muted loop playsinline preload="none" data-src="campagnes/vfx-bateau-apercu.mp4"></video></span></button><button type="button" class="vig" data-id="aya-nakamura" aria-label="Voir : Aya Nakamura"><span class="media" style="--r:0.5625"><img src="campagnes/m-aya-p.jpg" alt=""><video muted loop playsinline preload="none" data-src="campagnes/m-aya-apercu.mp4"></video></span></button><button type="button" class="vig" data-id="sheila" aria-label="Voir : Sheila"><span class="media" style="--r:0.5625"><img src="campagnes/sheila.jpg" alt=""><video muted loop playsinline preload="none" data-src="campagnes/sheila-apercu.mp4"></video></span></button><button type="button" class="vig" data-id="doc-gyneco" aria-label="Voir : Doc Gynéco" tabindex="-1" aria-hidden="true"><span class="media" style="--r:0.5625"><img src="campagnes/doc-p.jpg" alt=""><video muted loop playsinline preload="none" data-src="campagnes/doc-apercu.mp4"></video></span></button><button type="button" class="vig" data-id="crevette" aria-label="Voir : La crevette géante" tabindex="-1" aria-hidden="true"><span class="media" style="--r:0.5625"><img src="campagnes/crevette-p.jpg" alt=""><video muted loop playsinline preload="none" data-src="campagnes/crevette-apercu.mp4"></video></span></button><button type="button" class="vig" data-id="diams" aria-label="Voir : Diam’s" tabindex="-1" aria-hidden="true"><span class="media" style="--r:0.5625"><img src="campagnes/diams.jpg" alt=""><video muted loop playsinline preload="none" data-src="campagnes/diams-apercu.mp4"></video></span></button><button type="button" class="vig" data-id="blobfish" aria-label="Voir : Le blobfish" tabindex="-1" aria-hidden="true"><span class="media" style="--r:0.5625"><img src="campagnes/vfx-blob.jpg" alt=""><video muted loop playsinline preload="none" data-src="campagnes/vfx-blob-apercu.mp4"></video></span></button><button type="button" class="vig" data-id="zombies" aria-label="Voir : La course des zombies" tabindex="-1" aria-hidden="true"><span class="media" style="--r:1.7778"><img src="campagnes/m-zombies-p.jpg" alt=""><video muted loop playsinline preload="none" data-src="campagnes/m-zombies-apercu.mp4"></video></span></button><button type="button" class="vig" data-id="telephone" aria-label="Voir : Téléphone" tabindex="-1" aria-hidden="true"><span class="media" style="--r:0.5625"><img src="campagnes/telephone-couleur.jpg" alt=""><video muted loop playsinline preload="none" data-src="campagnes/telephone-couleur-apercu.mp4"></video></span></button><button type="button" class="vig" data-id="iam" aria-label="Voir : IAM" tabindex="-1" aria-hidden="true"><span class="media" style="--r:0.5625"><img src="campagnes/iam-p.jpg" alt=""><video muted loop playsinline preload="none" data-src="campagnes/iam-apercu.mp4"></video></span></button><button type="button" class="vig" data-id="smilodon" aria-label="Voir : Le smilodon" tabindex="-1" aria-hidden="true"><span class="media" style="--r:0.5625"><img src="campagnes/vfx-smilo.jpg" alt=""><video muted loop playsinline preload="none" data-src="campagnes/vfx-smilo-apercu.mp4"></video></span></button><button type="button" class="vig" data-id="rohff" aria-label="Voir : Rohff" tabindex="-1" aria-hidden="true"><span class="media" style="--r:0.5625"><img src="campagnes/rohff.jpg" alt=""><video muted loop playsinline preload="none" data-src="campagnes/rohff-apercu.mp4"></video></span></button><button type="button" class="vig" data-id="souris" aria-label="Voir : La souris capitaine" tabindex="-1" aria-hidden="true"><span class="media" style="--r:0.5625"><img src="campagnes/vfx-bateau.jpg" alt=""><video muted loop playsinline preload="none" data-src="campagnes/vfx-bateau-apercu.mp4"></video></span></button><button type="button" class="vig" data-id="aya-nakamura" aria-label="Voir : Aya Nakamura" tabindex="-1" aria-hidden="true"><span class="media" style="--r:0.5625"><img src="campagnes/m-aya-p.jpg" alt=""><video muted loop playsinline preload="none" data-src="campagnes/m-aya-apercu.mp4"></video></span></button><button type="button" class="vig" data-id="sheila" aria-label="Voir : Sheila" tabindex="-1" aria-hidden="true"><span class="media" style="--r:0.5625"><img src="campagnes/sheila.jpg" alt=""><video muted loop playsinline preload="none" data-src="campagnes/sheila-apercu.mp4"></video></span></button></div></div>
-</header>
-<section id="warner"><div class="wrap"><div class="tete"><h2>Sorties d’albums pour Warner Music France</h2><p>Une vingtaine de vidéos en 2026, en motion design et montage, pour les précommandes, les éditions limitées et le merch.</p></div><div class="rang cinq"><button type="button" class="tuile" style="--r:0.5625" data-id="doc-gyneco"><span class="media" style="--r:0.5625"><img src="campagnes/doc-p.jpg" alt="" loading=lazy><video muted loop playsinline preload="none" data-src="campagnes/doc-apercu.mp4"></video></span><span class="nom">Doc Gynéco</span><span class="info">Première Consultation, 30 ans</span></button>
-<button type="button" class="tuile" style="--r:0.5625" data-id="iam"><span class="media" style="--r:0.5625"><img src="campagnes/iam-p.jpg" alt="" loading=lazy><video muted loop playsinline preload="none" data-src="campagnes/iam-apercu.mp4"></video></span><span class="nom">IAM</span><span class="info">Best of Hors Norme, 3 vidéos</span></button>
-<button type="button" class="tuile" style="--r:0.5625" data-id="diams"><span class="media" style="--r:0.5625"><img src="campagnes/diams.jpg" alt="" loading=lazy><video muted loop playsinline preload="none" data-src="campagnes/diams-apercu.mp4"></video></span><span class="nom">Diam’s</span><span class="info">Double vinyle or</span></button>
+<header class="hero"><div class="wrap">
+<div class="dit"><h1>Montage, motion design et VFX avec l’IA</h1><p>Je crée les vidéos de sortie de Doc Gynéco, IAM et Diam’s pour Warner Music France. Basé à Paris, disponible en freelance ou en CDI.</p><div class="actions"><button type="button" class="btn grand" data-id="bande-demo">Voir la bande démo</button><a class="btn grand clair" href="#warner">Voir mes travaux</a></div></div>
+<figure><button type="button" class="reel" data-id="bande-demo" aria-label="Voir la bande démo"><video id="demo" src="campagnes/demo.mp4" poster="campagnes/demo.jpg" autoplay muted loop playsinline></video></button><figcaption><b id="qui">Doc Gynéco</b><span id="quoi">Warner Music France</span></figcaption></figure>
+</div></header>
+<section id="warner"><div class="wrap"><div class="tete"><h2>Sorties d’albums pour Warner Music France</h2><p>Une vingtaine de vidéos en 2026.</p></div>
+<article class="bloc"><div class="rail"><h3>Doc Gynéco</h3><p class="sous">Première Consultation, 30 ans</p><p>Pour les 30 ans de Première Consultation, j’ai fait entrer Doc Gynéco dans sa propre pochette : la chambre recréée en IA, les personnages, puis l’animation sous Seedance.</p><p class="role"><b>Mon rôle :</b> concept, images IA, animation et montage, seul.</p><button type="button" class="btn" data-id="doc-gyneco">Voir la vidéo</button></div><div class="quatre glisse"><button type="button" class="tuile" data-id="doc-gyneco" aria-label="Voir : Doc Gynéco"><span class="media" style="--r:0.5625"><img src="campagnes/doc-m2.jpg" alt="" loading=lazy><video muted loop playsinline preload="none" data-src="campagnes/doc-m2.mp4"></video></span></button><button type="button" class="tuile" data-id="doc-gyneco" tabindex="-1" aria-hidden="true"><span class="media" style="--r:0.5625"><img src="campagnes/doc-m3.jpg" alt="" loading=lazy><video muted loop playsinline preload="none" data-src="campagnes/doc-m3.mp4"></video></span></button><button type="button" class="tuile" data-id="doc-gyneco" tabindex="-1" aria-hidden="true"><span class="media" style="--r:0.5625"><img src="campagnes/doc-m4.jpg" alt="" loading=lazy><video muted loop playsinline preload="none" data-src="campagnes/doc-m4.mp4"></video></span></button><button type="button" class="tuile" data-id="doc-gyneco" tabindex="-1" aria-hidden="true"><span class="media" style="--r:0.5625"><img src="campagnes/doc-m1.jpg" alt="" loading=lazy><video muted loop playsinline preload="none" data-src="campagnes/doc-m1.mp4"></video></span></button></div></article>
+<article class="bloc"><div class="rail"><h3>IAM</h3><p class="sous">Best of Hors Norme, 3 vidéos</p><p>Toute la sortie du best of en vidéo : un spot de 35 secondes pour lancer les précommandes, puis une story la veille et une autre le jour J.</p><p class="role"><b>Mon rôle :</b> motion design et montage.</p><button type="button" class="btn" data-id="iam">Voir les 3 vidéos</button></div><div class="quatre glisse"><button type="button" class="tuile" data-id="iam" aria-label="Voir : IAM"><span class="media" style="--r:0.5625"><img src="campagnes/iam-m1.jpg" alt="" loading=lazy><video muted loop playsinline preload="none" data-src="campagnes/iam-m1.mp4"></video></span></button><button type="button" class="tuile" data-id="iam" tabindex="-1" aria-hidden="true"><span class="media" style="--r:0.5625"><img src="campagnes/iam-m2.jpg" alt="" loading=lazy><video muted loop playsinline preload="none" data-src="campagnes/iam-m2.mp4"></video></span></button><button type="button" class="tuile" data-id="iam" tabindex="-1" aria-hidden="true"><span class="media" style="--r:0.5625"><img src="campagnes/iam-m3.jpg" alt="" loading=lazy><video muted loop playsinline preload="none" data-src="campagnes/iam-m3.mp4"></video></span></button><button type="button" class="tuile" data-id="iam" tabindex="-1" aria-hidden="true"><span class="media" style="--r:0.5625"><img src="campagnes/iam-m4.jpg" alt="" loading=lazy><video muted loop playsinline preload="none" data-src="campagnes/iam-m4.mp4"></video></span></button></div></article>
+<div class="bloc"><div class="rail"><h3>Huit autres artistes</h3><p>Précommandes, éditions limitées et merch. Motion design et montage.</p><p>Aussi pour Michel Polnareff, Gilbert Bécaud, Yann Tiersen et la compilation Hostile Hip Hop.</p></div><div class="quatre"><button type="button" class="tuile" style="--r:0.5625" data-id="diams"><span class="media" style="--r:0.5625"><img src="campagnes/diams.jpg" alt="" loading=lazy><video muted loop playsinline preload="none" data-src="campagnes/diams-apercu.mp4"></video></span><span class="nom">Diam’s</span><span class="info">Double vinyle or</span></button>
 <button type="button" class="tuile" style="--r:0.5625" data-id="telephone"><span class="media" style="--r:0.5625"><img src="campagnes/telephone-couleur.jpg" alt="" loading=lazy><video muted loop playsinline preload="none" data-src="campagnes/telephone-couleur-apercu.mp4"></video></span><span class="nom">Téléphone</span><span class="info">Vinyles couleur, 2 vidéos</span></button>
 <button type="button" class="tuile" style="--r:0.5625" data-id="rohff"><span class="media" style="--r:0.5625"><img src="campagnes/rohff.jpg" alt="" loading=lazy><video muted loop playsinline preload="none" data-src="campagnes/rohff-apercu.mp4"></video></span><span class="nom">Rohff</span><span class="info">Réédition des 25 ans</span></button>
 <button type="button" class="tuile" style="--r:0.5625" data-id="veronique-sanson"><span class="media" style="--r:0.5625"><img src="campagnes/sanson.jpg" alt="" loading=lazy><video muted loop playsinline preload="none" data-src="campagnes/sanson-apercu.mp4"></video></span><span class="nom">Véronique Sanson</span><span class="info">Vancouver, 50 ans</span></button>
 <button type="button" class="tuile" style="--r:0.5625" data-id="jeanne-mas"><span class="media" style="--r:0.5625"><img src="campagnes/jeanne.jpg" alt="" loading=lazy><video muted loop playsinline preload="none" data-src="campagnes/jeanne-apercu.mp4"></video></span><span class="nom">Jeanne Mas</span><span class="info">Coffret cassette et merch</span></button>
 <button type="button" class="tuile" style="--r:0.5625" data-id="renaud"><span class="media" style="--r:0.5625"><img src="campagnes/renaud.jpg" alt="" loading=lazy><video muted loop playsinline preload="none" data-src="campagnes/renaud-apercu.mp4"></video></span><span class="nom">Renaud</span><span class="info">Pochette animée</span></button>
 <button type="button" class="tuile" style="--r:0.5625" data-id="sheila"><span class="media" style="--r:0.5625"><img src="campagnes/sheila.jpg" alt="" loading=lazy><video muted loop playsinline preload="none" data-src="campagnes/sheila-apercu.mp4"></video></span><span class="nom">Sheila</span><span class="info">Au Zénith 85, vinyle couleur</span></button>
-<button type="button" class="tuile" style="--r:0.5625" data-id="mc-solaar"><span class="media" style="--r:0.5625"><img src="campagnes/solaar.jpg" alt="" loading=lazy><video muted loop playsinline preload="none" data-src="campagnes/solaar-apercu.mp4"></video></span><span class="nom">MC Solaar</span><span class="info">Cinquième As, édition limitée</span></button></div><p class="note">Aussi pour Michel Polnareff, Gilbert Bécaud, Yann Tiersen et la compilation Hostile Hip Hop.</p></div></section>
-<section id="vfx"><div class="wrap"><div class="tete"><h2>VFX avec l’IA, sur de vrais plans</h2><p>Je filme en vrai, puis j’ajoute en IA ce qu’on ne peut pas filmer : une créature, une explosion, un décor détruit.</p></div><div class="rang mixte"><button type="button" class="tuile" style="--r:0.5625" data-id="crevette"><span class="media" style="--r:0.5625"><img src="campagnes/crevette-p.jpg" alt="" loading=lazy><video muted loop playsinline preload="none" data-src="campagnes/crevette-apercu.mp4"></video></span><span class="nom">La crevette géante</span><span class="info">Combat de rue, de nuit, avec explosions et décor détruit</span></button>
-<button type="button" class="tuile" style="--r:1.7778" data-id="zombies"><span class="media" style="--r:1.7778"><img src="campagnes/m-zombies-p.jpg" alt="" loading=lazy><video muted loop playsinline preload="none" data-src="campagnes/m-zombies-apercu.mp4"></video></span><span class="nom">La course des zombies</span><span class="info">Course vraiment filmée, lumière refaite et zombies ajoutés</span></button></div></div></section>
-<section id="tiktok"><div class="wrap"><div class="tete"><h2>Mes créatures sur TikTok</h2><p>8,4 M de vues en 19 vidéos sur <a href="https://www.tiktok.com/@wota797" target="_blank" rel="noopener">mon compte</a>. J’ai l’idée, je joue, je filme, je monte.</p></div><div class="rang cinq glisse"><button type="button" class="tuile" style="--r:0.5625" data-id="blobfish"><span class="media" style="--r:0.5625"><img src="campagnes/vfx-blob.jpg" alt="" loading=lazy><video muted loop playsinline preload="none" data-src="campagnes/vfx-blob-apercu.mp4"></video></span><span class="nom">Le blobfish</span><span class="info">1,9 M de vues</span></button>
+<button type="button" class="tuile" style="--r:0.5625" data-id="mc-solaar"><span class="media" style="--r:0.5625"><img src="campagnes/solaar.jpg" alt="" loading=lazy><video muted loop playsinline preload="none" data-src="campagnes/solaar-apercu.mp4"></video></span><span class="nom">MC Solaar</span><span class="info">Cinquième As, édition limitée</span></button></div></div>
+</div></section>
+<section id="vfx" class="noir"><div class="wrap"><div class="tete"><h2>VFX avec l’IA, sur de vrais plans</h2><p>Je filme en vrai, puis j’ajoute en IA ce qu’on ne peut pas filmer : une créature, une explosion, un décor détruit.</p></div>
+<article class="bloc"><div class="rail"><h3>La crevette géante</h3><p class="sous">Combat de rue, de nuit, avec explosions et décor détruit</p><p>Je me bats contre une crevette géante en pleine rue. Les plans sont filmés en vrai ; la créature, l’explosion et le décor détruit sont ajoutés en IA.</p><p class="role"><b>Mon rôle :</b> idée, jeu, tournage, VFX en IA et montage.</p><button type="button" class="btn" data-id="crevette">Voir la vidéo</button></div><div class="quatre glisse"><button type="button" class="tuile" data-id="crevette" aria-label="Voir : La crevette géante"><span class="media" style="--r:0.5625"><img src="campagnes/vfx-m4.jpg" alt="" loading=lazy><video muted loop playsinline preload="none" data-src="campagnes/vfx-m4.mp4"></video></span></button><button type="button" class="tuile" data-id="crevette" tabindex="-1" aria-hidden="true"><span class="media" style="--r:0.5625"><img src="campagnes/vfx-m2.jpg" alt="" loading=lazy><video muted loop playsinline preload="none" data-src="campagnes/vfx-m2.mp4"></video></span></button><button type="button" class="tuile" data-id="crevette" tabindex="-1" aria-hidden="true"><span class="media" style="--r:0.5625"><img src="campagnes/vfx-m3.jpg" alt="" loading=lazy><video muted loop playsinline preload="none" data-src="campagnes/vfx-m3.mp4"></video></span></button><button type="button" class="tuile" data-id="crevette" tabindex="-1" aria-hidden="true"><span class="media" style="--r:0.5625"><img src="campagnes/vfx-m1.jpg" alt="" loading=lazy><video muted loop playsinline preload="none" data-src="campagnes/vfx-m1.mp4"></video></span></button></div></article>
+<article class="bloc"><div class="rail"><h3>La course des zombies</h3><p class="sous">Course vraiment filmée, lumière refaite et zombies ajoutés</p><p>J’ai vraiment couru devant la caméra. La lumière est refaite et les zombies sont ajoutés en IA.</p><p class="role"><b>Mon rôle :</b> idée, jeu, tournage, VFX en IA et montage.</p><button type="button" class="btn" data-id="zombies">Voir la vidéo</button></div><button type="button" class="tuile" data-id="zombies" aria-label="Voir : La course des zombies"><span class="media" style="--r:1.7778"><img src="campagnes/m-zombies-p.jpg" alt="" loading=lazy><video muted loop playsinline preload="none" data-src="campagnes/m-zombies-apercu.mp4"></video></span></button></article>
+</div></section>
+<section id="tiktok"><div class="wrap"><div class="bloc"><div class="rail"><h2>Mes créatures sur TikTok</h2><p>8,4 M de vues en 19 vidéos sur <a href="https://www.tiktok.com/@wota797" target="_blank" rel="noopener">mon compte</a>. J’ai l’idée, je joue, je filme, je monte.</p></div><div class="cinq glisse"><button type="button" class="tuile" style="--r:0.5625" data-id="blobfish"><span class="media" style="--r:0.5625"><img src="campagnes/vfx-blob.jpg" alt="" loading=lazy><video muted loop playsinline preload="none" data-src="campagnes/vfx-blob-apercu.mp4"></video></span><span class="nom">Le blobfish</span><span class="info">1,9 M de vues</span></button>
 <button type="button" class="tuile" style="--r:0.5625" data-id="dragon"><span class="media" style="--r:0.5625"><img src="campagnes/vfx-dragon-p.jpg" alt="" loading=lazy><video muted loop playsinline preload="none" data-src="campagnes/vfx-dragon-apercu.mp4"></video></span><span class="nom">Le dragon</span><span class="info">1,9 M de vues</span></button>
 <button type="button" class="tuile" style="--r:0.5625" data-id="dinosaure"><span class="media" style="--r:0.5625"><img src="campagnes/vfx-diplo-p.jpg" alt="" loading=lazy><video muted loop playsinline preload="none" data-src="campagnes/vfx-diplo-apercu.mp4"></video></span><span class="nom">Le dinosaure</span><span class="info">1 M de vues</span></button>
 <button type="button" class="tuile" style="--r:0.5625" data-id="smilodon"><span class="media" style="--r:0.5625"><img src="campagnes/vfx-smilo.jpg" alt="" loading=lazy><video muted loop playsinline preload="none" data-src="campagnes/vfx-smilo-apercu.mp4"></video></span><span class="nom">Le smilodon</span><span class="info">687 000 vues</span></button>
-<button type="button" class="tuile" style="--r:0.5625" data-id="souris"><span class="media" style="--r:0.5625"><img src="campagnes/vfx-bateau.jpg" alt="" loading=lazy><video muted loop playsinline preload="none" data-src="campagnes/vfx-bateau-apercu.mp4"></video></span><span class="nom">La souris capitaine</span><span class="info">569 000 vues</span></button></div></div></section>
-<section id="montage"><div class="wrap"><div class="tete"><h2>Montage d’edits et de clips</h2><p>Aussi des interviews d’artistes et des récaps de festivals, comme <a href="https://www.instagram.com/reel/C9XBdTVI8qF/" target="_blank" rel="noopener">Les Ardentes</a>.</p></div><div class="rang mixte"><button type="button" class="tuile" style="--r:0.5625" data-id="aya-nakamura"><span class="media" style="--r:0.5625"><img src="campagnes/m-aya-p.jpg" alt="" loading=lazy><video muted loop playsinline preload="none" data-src="campagnes/m-aya-apercu.mp4"></video></span><span class="nom">Aya Nakamura</span><span class="info">Vidéo pour Bangrz, 153 000 vues</span></button>
+<button type="button" class="tuile" style="--r:0.5625" data-id="souris"><span class="media" style="--r:0.5625"><img src="campagnes/vfx-bateau.jpg" alt="" loading=lazy><video muted loop playsinline preload="none" data-src="campagnes/vfx-bateau-apercu.mp4"></video></span><span class="nom">La souris capitaine</span><span class="info">569 000 vues</span></button></div></div></div></section>
+<section id="montage"><div class="wrap"><div class="bloc"><div class="rail"><h2>Montage d’edits et de clips</h2><p>Aussi des interviews d’artistes et des récaps de festivals, comme <a href="https://www.instagram.com/reel/C9XBdTVI8qF/" target="_blank" rel="noopener">Les Ardentes</a>.</p></div><div class="mixte"><button type="button" class="tuile" style="--r:0.5625" data-id="aya-nakamura"><span class="media" style="--r:0.5625"><img src="campagnes/m-aya-p.jpg" alt="" loading=lazy><video muted loop playsinline preload="none" data-src="campagnes/m-aya-apercu.mp4"></video></span><span class="nom">Aya Nakamura</span><span class="info">Vidéo pour Bangrz, 153 000 vues</span></button>
 <button type="button" class="tuile" style="--r:0.8000" data-id="brad-pitt-tom-cruise"><span class="media" style="--r:0.8000"><img src="campagnes/m-brad-p.jpg" alt="" loading=lazy><video muted loop playsinline preload="none" data-src="campagnes/m-brad-apercu.mp4"></video></span><span class="nom">Brad Pitt et Tom Cruise</span><span class="info">Edit, 8,9 M de vues</span></button>
-<button type="button" class="tuile" style="--r:1.3333" data-id="swift-guad"><span class="media" style="--r:1.3333"><img src="campagnes/m-swift-p.jpg" alt="" loading=lazy><video muted loop playsinline preload="none" data-src="campagnes/m-swift-apercu.mp4"></video></span><span class="nom">Swift Guad</span><span class="info">Clip réalisé et monté, 1,1 M de vues</span></button></div></div></section>
-<section id="comptes"><div class="wrap"><div class="tete"><h2>Des comptes que je fais grandir</h2><p>J’ai aussi refait l’identité visuelle et la ligne éditoriale de Parole Lyrics France, une chaîne de 696 000 abonnés.</p></div><ul class="comptes"><li><b>Bangrz</b><span class="quoi">Le média de Warner Music France sur TikTok, 40 vidéos</span><span class="fort">10,2 M de vues</span><span class="plus">30 000 abonnés gagnés en 3 mois</span></li><li><b>@sevenandseries</b><span class="quoi">Média cinéma sur Instagram, lancé de zéro</span><span class="fort">50 M de vues</span><span class="plus">76 000 abonnés en un an</span></li><li><b>@wota797</b><span class="quoi">Mes vidéos d’humour en VFX IA sur TikTok</span><span class="fort">8,4 M de vues</span><span class="plus">17 600 abonnés</span></li></ul></div></section>
-<section id="contact"><div class="wrap"><div class="fin"><div><h2>Une vidéo, un compte ou une campagne à lancer ?</h2><p>Sur place à Paris ou à distance, en français et en anglais.</p><a class="mail" href="mailto:tao.legia.pro@gmail.com">tao.legia.pro@gmail.com</a><p class="liens"><a href="cv/CV-Tao-Le-Gia.pdf" target="_blank">CV en PDF</a><a href="https://www.linkedin.com/in/tao-le-gia-685b1615b" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.tiktok.com/@wota797" target="_blank" rel="noopener">TikTok</a></p></div><dl><div><dt>Montage et motion</dt><dd>Premiere Pro, After Effects, Illustrator</dd></div><div><dt>Vidéo IA</dt><dd>Seedance, Kling, Higgsfield</dd></div><div><dt>Image IA</dt><dd>Midjourney, Nano Banana, GPT Image</dd></div><div><dt>Formation</dt><dd>Réalisation à l’ESRA, webmarketing à SupdeWeb</dd></div></dl></div></div></section>
+<button type="button" class="tuile" style="--r:1.3333" data-id="swift-guad"><span class="media" style="--r:1.3333"><img src="campagnes/m-swift-p.jpg" alt="" loading=lazy><video muted loop playsinline preload="none" data-src="campagnes/m-swift-apercu.mp4"></video></span><span class="nom">Swift Guad</span><span class="info">Clip réalisé et monté, 1,1 M de vues</span></button></div></div></div></section>
+<section id="comptes"><div class="wrap"><div class="bloc"><div class="rail"><h2>Des comptes que je fais grandir</h2><p>J’ai aussi refait l’identité visuelle et la ligne éditoriale de Parole Lyrics France, une chaîne de 696 000 abonnés.</p></div><ul class="comptes"><li><b>Bangrz</b><span class="quoi">Le média de Warner Music France sur TikTok, 40 vidéos</span><span class="fort">10,2 M de vues</span><span class="plus">30 000 abonnés gagnés en 3 mois</span></li><li><b>@sevenandseries</b><span class="quoi">Média cinéma sur Instagram, lancé de zéro</span><span class="fort">50 M de vues</span><span class="plus">76 000 abonnés en un an</span></li><li><b>@wota797</b><span class="quoi">Mes vidéos d’humour en VFX IA sur TikTok</span><span class="fort">8,4 M de vues</span><span class="plus">17 600 abonnés</span></li></ul></div></div></section>
+<section id="contact"><div class="wrap"><div class="bloc fin"><div class="rail"><h2>Une vidéo, un compte ou une campagne à lancer ?</h2><p>Sur place à Paris ou à distance, en français et en anglais.</p></div><div><a class="mail" href="mailto:tao.legia.pro@gmail.com">tao.legia.pro@gmail.com</a><p class="liens"><a href="cv/CV-Tao-Le-Gia.pdf" target="_blank">CV en PDF</a><a href="https://www.linkedin.com/in/tao-le-gia-685b1615b" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.tiktok.com/@wota797" target="_blank" rel="noopener">TikTok</a></p><dl><div><dt>Montage et motion</dt><dd>Premiere Pro, After Effects, Illustrator</dd></div><div><dt>Vidéo IA</dt><dd>Seedance, Kling, Higgsfield</dd></div><div><dt>Image IA</dt><dd>Midjourney, Nano Banana, GPT Image</dd></div><div><dt>Formation</dt><dd>Réalisation à l’ESRA, webmarketing à SupdeWeb</dd></div></dl></div></div></div></section>
 </main>
 <dialog id="lb" aria-labelledby="lbNom">
 <div class="scene"><video id="lbVideo" controls playsinline></video></div>
@@ -158,6 +186,7 @@ dialog.vertical{grid-template-columns:minmax(0,1fr) minmax(400px,1fr)}
 </dialog>
 <script>
 const P = [{"id": "bande-demo", "nom": "Bande démo", "texte": "Warner, VFX et montage en 20 secondes, sans le son.", "role": "", "info": "", "vids": [["campagnes/demo.mp4", ""]], "lien": null}, {"id": "doc-gyneco", "nom": "Doc Gynéco", "texte": "Pour les 30 ans de Première Consultation, j’ai fait entrer Doc Gynéco dans sa propre pochette : la chambre recréée en IA, les personnages, puis l’animation sous Seedance.", "role": "concept, images IA, animation et montage, seul.", "info": "Première Consultation, 30 ans", "vids": [["campagnes/doc-gyneco.mp4", ""]], "lien": null}, {"id": "iam", "nom": "IAM", "texte": "Toute la sortie du best of en vidéo : un spot de 35 secondes pour lancer les précommandes, puis une story la veille et une autre le jour J.", "role": "motion design et montage.", "info": "Best of Hors Norme, 3 vidéos", "vids": [["campagnes/iam-long.mp4", "Le spot"], ["campagnes/iam-demain.mp4", "La veille"], ["campagnes/iam-disponible.mp4", "Le jour J"]], "lien": null}, {"id": "diams", "nom": "Diam’s", "texte": "Édition anniversaire en double vinyle or, avec le merch.", "role": "motion design et montage.", "info": "Double vinyle or", "vids": [["campagnes/diams.mp4", ""]], "lien": null}, {"id": "telephone", "nom": "Téléphone", "texte": "Les éditions limitées en vinyle couleur, puis Rappels.", "role": "motion design et montage.", "info": "Vinyles couleur, 2 vidéos", "vids": [["campagnes/telephone-couleur.mp4", "Vinyles couleur"], ["campagnes/telephone-rappels.mp4", "Rappels"]], "lien": null}, {"id": "rohff", "nom": "Rohff", "texte": "La réédition des 25 ans, avec son vinyle bonus.", "role": "motion design et montage.", "info": "Réédition des 25 ans", "vids": [["campagnes/rohff.mp4", ""]], "lien": null}, {"id": "veronique-sanson", "nom": "Véronique Sanson", "texte": "Les 50 ans de l’album Vancouver, en picture disc.", "role": "motion design et montage.", "info": "Vancouver, 50 ans", "vids": [["campagnes/sanson.mp4", ""]], "lien": null}, {"id": "jeanne-mas", "nom": "Jeanne Mas", "texte": "Le coffret cassette et le merch.", "role": "motion design et montage.", "info": "Coffret cassette et merch", "vids": [["campagnes/jeanne.mp4", ""]], "lien": null}, {"id": "renaud", "nom": "Renaud", "texte": "La pochette dessinée, animée trait par trait.", "role": "motion design et montage.", "info": "Pochette animée", "vids": [["campagnes/renaud.mp4", ""]], "lien": null}, {"id": "sheila", "nom": "Sheila", "texte": "Le live Au Zénith 85 en vinyle couleur.", "role": "motion design et montage.", "info": "Au Zénith 85, vinyle couleur", "vids": [["campagnes/sheila.mp4", ""]], "lien": null}, {"id": "mc-solaar", "nom": "MC Solaar", "texte": "L’édition limitée de Cinquième As.", "role": "motion design et montage.", "info": "Cinquième As, édition limitée", "vids": [["campagnes/solaar.mp4", ""]], "lien": null}, {"id": "crevette", "nom": "La crevette géante", "texte": "Je me bats contre une crevette géante en pleine rue. Les plans sont filmés en vrai ; la créature, l’explosion et le décor détruit sont ajoutés en IA.", "role": "idée, jeu, tournage, VFX en IA et montage.", "info": "Combat de rue, de nuit, avec explosions et décor détruit", "vids": [["campagnes/vfx-crevette.mp4", ""]], "lien": null}, {"id": "zombies", "nom": "La course des zombies", "texte": "J’ai vraiment couru devant la caméra. La lumière est refaite et les zombies sont ajoutés en IA.", "role": "idée, jeu, tournage, VFX en IA et montage.", "info": "Course vraiment filmée, lumière refaite et zombies ajoutés", "vids": [["campagnes/vfx-zombies.mp4", ""]], "lien": null}, {"id": "blobfish", "nom": "Le blobfish", "texte": "Le bain du soir du blobfish, dans mon lavabo.", "role": "idée, jeu, tournage, VFX en IA et montage.", "info": "1,9 M de vues", "vids": [["campagnes/vfx-blob.mp4", ""]], "lien": null}, {"id": "dragon", "nom": "Le dragon", "texte": "La vie en appartement avec un dragon et un dinosaure miniatures.", "role": "idée, jeu, tournage, VFX en IA et montage.", "info": "1,9 M de vues", "vids": [["campagnes/vfx-dragon.mp4", ""]], "lien": null}, {"id": "dinosaure", "nom": "Le dinosaure", "texte": "Que faire quand votre diplodocus est patraque.", "role": "idée, jeu, tournage, VFX en IA et montage.", "info": "1 M de vues", "vids": [["campagnes/vfx-diplo.mp4", ""]], "lien": null}, {"id": "smilodon", "nom": "Le smilodon", "texte": "Un tigre à dents de sabre qui ronfle dans la chambre.", "role": "idée, jeu, tournage, VFX en IA et montage.", "info": "687 000 vues", "vids": [["campagnes/vfx-smilo.mp4", ""]], "lien": null}, {"id": "souris", "nom": "La souris capitaine", "texte": "Une souris prend la barre au jardin du Luxembourg.", "role": "idée, jeu, tournage, VFX en IA et montage.", "info": "569 000 vues", "vids": [["campagnes/vfx-bateau.mp4", ""]], "lien": null}, {"id": "aya-nakamura", "nom": "Aya Nakamura", "texte": "Une des 40 vidéos montées pour Bangrz, le média de Warner Music France.", "role": "montage.", "info": "Vidéo pour Bangrz, 153 000 vues", "vids": [["campagnes/m-aya.mp4", ""]], "lien": ["https://www.tiktok.com/@bangrzfr/video/7349234439219694880?lang=fr", "TikTok"]}, {"id": "brad-pitt-tom-cruise", "nom": "Brad Pitt et Tom Cruise", "texte": "Deux films de course montés en miroir, pour @sevenandseries.", "role": "idée et montage.", "info": "Edit, 8,9 M de vues", "vids": [["campagnes/m-brad.mp4", ""]], "lien": ["https://www.instagram.com/p/DLdGhehiI0s/", "Instagram"]}, {"id": "swift-guad", "nom": "Swift Guad", "texte": "Extrait du clip Petit Monstre.", "role": "réalisation et montage.", "info": "Clip réalisé et monté, 1,1 M de vues", "vids": [["campagnes/m-swift.mp4", ""]], "lien": ["https://www.youtube.com/watch?v=khQJB-26yi8", "YouTube"]}];
+const PLANS = [[0.0, "Doc Gynéco", "Warner Music France"], [2.917, "La crevette géante", "VFX avec l’IA"], [3.958, "IAM", "Warner Music France"], [7.792, "Rohff", "Warner Music France"], [8.792, "Diam’s", "Warner Music France"], [10.5, "Merch Diam’s", "Warner Music France"], [11.667, "Et les autres", "Warner, VFX et montage"], [15.125, "La course des zombies", "VFX avec l’IA"], [15.958, "La crevette géante", "VFX avec l’IA"]];
 const MOTS = {"role": "Mon rôle :", "sur": "Voir sur"};
 const $ = id => document.getElementById(id), lb = $('lb'), v = $('lbVideo');
 const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -226,25 +255,15 @@ if (!calme) {
   }), { threshold: .15 });
   document.querySelectorAll('.media video').forEach(p => vu.observe(p));
 
-  // Rangée du haut : défile doucement, s'arrête sous la souris ou le doigt
-  const d = $('defile'), piste = d.firstElementChild;
-  let pos = 0, avant = 0, tenu = false;
-  d.addEventListener('pointerenter', () => tenu = true);
-  d.addEventListener('pointerleave', () => tenu = false);
-  d.addEventListener('focusin', () => tenu = true);
-  d.addEventListener('focusout', () => tenu = false);
-  requestAnimationFrame(function va(t) {
-    const dt = Math.min(t - avant, 50); avant = t;
-    const tour = piste.scrollWidth / 2;
-    if (tenu || lb.open) pos = d.scrollLeft;
-    else {
-      if (Math.abs(d.scrollLeft - pos) > 2) pos = d.scrollLeft;
-      pos += dt * .028; if (pos >= tour) pos -= tour;
-      d.scrollLeft = pos;
-    }
-    requestAnimationFrame(va);
-  });
-}
+} else { $('demo').removeAttribute('autoplay'); $('demo').pause(); }
+
+// Légende de la bande démo : suit le plan à l'écran
+let plan = -1;
+setInterval(() => {
+  let i = PLANS.length - 1;
+  while (i > 0 && PLANS[i][0] > $('demo').currentTime + .05) i--;
+  if (i !== plan) { plan = i; $('qui').textContent = PLANS[i][1]; $('quoi').textContent = PLANS[i][2]; }
+}, 100);
 </script>
 </body>
 </html>
